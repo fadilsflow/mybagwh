@@ -1,4 +1,4 @@
-import 'package:fashion_ecommerce/features/product/domain/entities/product.dart';
+import 'package:mybagwh/features/product/domain/entities/product.dart';
 
 class ProductModel extends Product {
   const ProductModel({
@@ -15,10 +15,8 @@ class ProductModel extends Product {
   });
 
   static String _cleanName(String rawName) {
-    return rawName.replaceAll(RegExp(r'\s*\[Kicks?\.dev\]', caseSensitive: false), '').trim();
+    return rawName.trim();
   }
-
-
 
   factory ProductModel.fromJson(Map<String, dynamic> json) {
     double parsedPrice = (json['price'] ?? 0).toDouble();

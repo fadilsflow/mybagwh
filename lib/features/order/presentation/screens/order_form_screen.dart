@@ -2,20 +2,20 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:hugeicons/hugeicons.dart';
 import 'package:provider/provider.dart';
-import 'package:fashion_ecommerce/app/theme/app_colors.dart';
-import 'package:fashion_ecommerce/app/theme/app_text_styles.dart';
-import 'package:fashion_ecommerce/core/utils/validator.dart';
-import 'package:fashion_ecommerce/features/auth/presentation/providers/auth_provider.dart';
-import 'package:fashion_ecommerce/features/order/domain/entities/order.dart' as entity;
-import 'package:fashion_ecommerce/features/order/presentation/providers/cart_provider.dart';
-import 'package:fashion_ecommerce/features/order/presentation/providers/order_provider.dart';
-import 'package:fashion_ecommerce/features/order/presentation/providers/location_provider.dart';
-import 'package:fashion_ecommerce/features/order/presentation/widgets/gps_location_card.dart';
-import 'package:fashion_ecommerce/features/order/presentation/widgets/map_preview_widget.dart';
-import 'package:fashion_ecommerce/features/profile/data/models/address_item.dart';
-import 'package:fashion_ecommerce/features/profile/data/repositories/address_repository.dart';
-import 'package:fashion_ecommerce/shared/widgets/custom_button.dart';
-import 'package:fashion_ecommerce/shared/widgets/custom_text_field.dart';
+import 'package:mybagwh/app/theme/app_colors.dart';
+import 'package:mybagwh/app/theme/app_text_styles.dart';
+import 'package:mybagwh/core/utils/validator.dart';
+import 'package:mybagwh/features/auth/presentation/providers/auth_provider.dart';
+import 'package:mybagwh/features/order/domain/entities/order.dart' as entity;
+import 'package:mybagwh/features/order/presentation/providers/cart_provider.dart';
+import 'package:mybagwh/features/order/presentation/providers/order_provider.dart';
+import 'package:mybagwh/features/order/presentation/providers/location_provider.dart';
+import 'package:mybagwh/features/order/presentation/widgets/gps_location_card.dart';
+import 'package:mybagwh/features/order/presentation/widgets/map_preview_widget.dart';
+import 'package:mybagwh/features/profile/data/models/address_item.dart';
+import 'package:mybagwh/features/profile/data/repositories/address_repository.dart';
+import 'package:mybagwh/shared/widgets/custom_button.dart';
+import 'package:mybagwh/shared/widgets/custom_text_field.dart';
 
 class OrderFormScreen extends StatefulWidget {
   final CartItem? directItem;
@@ -44,7 +44,9 @@ class _OrderFormScreenState extends State<OrderFormScreen> {
     super.initState();
     WidgetsBinding.instance.addPostFrameCallback((_) async {
       final auth = context.read<AuthProvider>();
-      if (auth.isLoggedIn && auth.user != null && _nameController.text.isEmpty) {
+      if (auth.isLoggedIn &&
+          auth.user != null &&
+          _nameController.text.isEmpty) {
         _nameController.text = auth.user!.name;
       }
 
@@ -62,7 +64,9 @@ class _OrderFormScreenState extends State<OrderFormScreen> {
   }
 
   String _formatPrice(double price) {
-    return price.toStringAsFixed(0).replaceAllMapped(
+    return price
+        .toStringAsFixed(0)
+        .replaceAllMapped(
           RegExp(r'(\d{1,3})(?=(\d{3})+(?!\d))'),
           (Match m) => '${m[1]}.',
         );
@@ -74,7 +78,10 @@ class _OrderFormScreenState extends State<OrderFormScreen> {
 
     setState(() => _savedProfileAddresses = addresses);
     if (addresses.isNotEmpty) {
-      final defaultAddr = addresses.firstWhere((a) => a.isDefault, orElse: () => addresses.first);
+      final defaultAddr = addresses.firstWhere(
+        (a) => a.isDefault,
+        orElse: () => addresses.first,
+      );
       _selectSavedProfileAddress(defaultAddr, showToast: false);
     }
   }
@@ -87,10 +94,10 @@ class _OrderFormScreenState extends State<OrderFormScreen> {
 
     // Update location provider address & geocode coordinates to update map preview
     context.read<LocationProvider>().setAddressAndGeocode(
-          addr.fullAddress,
-          fallbackLat: addr.latitude ?? -6.2088,
-          fallbackLng: addr.longitude ?? 106.8456,
-        );
+      addr.fullAddress,
+      fallbackLat: addr.latitude ?? -6.2088,
+      fallbackLng: addr.longitude ?? 106.8456,
+    );
 
     if (showToast) {
       ScaffoldMessenger.of(context).hideCurrentSnackBar();
@@ -137,12 +144,17 @@ class _OrderFormScreenState extends State<OrderFormScreen> {
               const SizedBox(height: 16),
               Text(
                 'Pilih Alamat dari Profil Anda',
-                style: AppTextStyles.h3.copyWith(fontSize: 19, fontWeight: FontWeight.bold),
+                style: AppTextStyles.h3.copyWith(
+                  fontSize: 19,
+                  fontWeight: FontWeight.bold,
+                ),
               ),
               const SizedBox(height: 4),
               Text(
                 'Pilih alamat tersimpan atau gunakan GPS lokasi saat ini',
-                style: AppTextStyles.caption.copyWith(color: AppColors.textSecondary),
+                style: AppTextStyles.caption.copyWith(
+                  color: AppColors.textSecondary,
+                ),
               ),
               const SizedBox(height: 16),
 
@@ -152,7 +164,9 @@ class _OrderFormScreenState extends State<OrderFormScreen> {
                   child: Text(
                     'Belum ada alamat tersimpan. Tambahkan alamat dari menu Address profil terlebih dahulu.',
                     textAlign: TextAlign.center,
-                    style: AppTextStyles.bodyMedium.copyWith(color: AppColors.textSecondary),
+                    style: AppTextStyles.bodyMedium.copyWith(
+                      color: AppColors.textSecondary,
+                    ),
                   ),
                 ),
 
@@ -161,10 +175,14 @@ class _OrderFormScreenState extends State<OrderFormScreen> {
                 return Container(
                   margin: const EdgeInsets.only(bottom: 10),
                   decoration: BoxDecoration(
-                    color: isSelected ? AppColors.primary.withValues(alpha: 0.06) : Colors.white,
+                    color: isSelected
+                        ? AppColors.primary.withValues(alpha: 0.06)
+                        : Colors.white,
                     borderRadius: BorderRadius.circular(16),
                     border: Border.all(
-                      color: isSelected ? AppColors.primary : const Color(0xFFE2E8F0),
+                      color: isSelected
+                          ? AppColors.primary
+                          : const Color(0xFFE2E8F0),
                       width: isSelected ? 2 : 1,
                     ),
                   ),
@@ -176,12 +194,16 @@ class _OrderFormScreenState extends State<OrderFormScreen> {
                     leading: Container(
                       padding: const EdgeInsets.all(8),
                       decoration: BoxDecoration(
-                        color: isSelected ? AppColors.primary : const Color(0xFFF1F5F9),
+                        color: isSelected
+                            ? AppColors.primary
+                            : const Color(0xFFF1F5F9),
                         shape: BoxShape.circle,
                       ),
                       child: HugeIcon(
                         icon: HugeIcons.strokeRoundedHome01,
-                        color: isSelected ? Colors.white : AppColors.textSecondary,
+                        color: isSelected
+                            ? Colors.white
+                            : AppColors.textSecondary,
                         size: 20,
                       ),
                     ),
@@ -192,18 +214,29 @@ class _OrderFormScreenState extends State<OrderFormScreen> {
                           style: TextStyle(
                             fontWeight: FontWeight.bold,
                             fontSize: 15,
-                            color: isSelected ? AppColors.primary : AppColors.textPrimary,
+                            color: isSelected
+                                ? AppColors.primary
+                                : AppColors.textPrimary,
                           ),
                         ),
                         if (addr.isDefault) ...[
                           const SizedBox(width: 8),
                           Container(
-                            padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: 6,
+                              vertical: 2,
+                            ),
                             decoration: BoxDecoration(
                               color: Colors.grey.shade200,
                               borderRadius: BorderRadius.circular(6),
                             ),
-                            child: const Text('Utama', style: TextStyle(fontSize: 10, fontWeight: FontWeight.bold)),
+                            child: const Text(
+                              'Utama',
+                              style: TextStyle(
+                                fontSize: 10,
+                                fontWeight: FontWeight.bold,
+                              ),
+                            ),
                           ),
                         ],
                       ],
@@ -212,7 +245,10 @@ class _OrderFormScreenState extends State<OrderFormScreen> {
                       padding: const EdgeInsets.only(top: 4),
                       child: Text(
                         addr.fullAddress,
-                        style: const TextStyle(fontSize: 12, color: AppColors.textSecondary),
+                        style: const TextStyle(
+                          fontSize: 12,
+                          color: AppColors.textSecondary,
+                        ),
                         maxLines: 2,
                         overflow: TextOverflow.ellipsis,
                       ),
@@ -238,24 +274,42 @@ class _OrderFormScreenState extends State<OrderFormScreen> {
                     setState(() => _selectedProfileAddress = null);
                     final loc = context.read<LocationProvider>();
                     await loc.getCurrentLocation();
-                    if (loc.addressText != null && loc.addressText!.isNotEmpty) {
+                    if (loc.addressText != null &&
+                        loc.addressText!.isNotEmpty) {
                       _addressController.text = loc.addressText!;
                     }
                     if (mounted) {
                       ScaffoldMessenger.of(context).showSnackBar(
                         const SnackBar(
-                          content: Text('Lokasi GPS berhasil diperbarui ke posisi Anda saat ini.'),
+                          content: Text(
+                            'Lokasi GPS berhasil diperbarui ke posisi Anda saat ini.',
+                          ),
                           backgroundColor: AppColors.primary,
                         ),
                       );
                     }
                   },
                   style: OutlinedButton.styleFrom(
-                    side: const BorderSide(color: AppColors.primary, width: 1.5),
-                    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(100)),
+                    side: const BorderSide(
+                      color: AppColors.primary,
+                      width: 1.5,
+                    ),
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(100),
+                    ),
                   ),
-                  icon: const HugeIcon(icon: HugeIcons.strokeRoundedGps01, color: AppColors.primary, size: 18),
-                  label: const Text('Gunakan Lokasi GPS Saat Ini', style: TextStyle(color: AppColors.primary, fontWeight: FontWeight.bold)),
+                  icon: const HugeIcon(
+                    icon: HugeIcons.strokeRoundedGps01,
+                    color: AppColors.primary,
+                    size: 18,
+                  ),
+                  label: const Text(
+                    'Gunakan Lokasi GPS Saat Ini',
+                    style: TextStyle(
+                      color: AppColors.primary,
+                      fontWeight: FontWeight.bold,
+                    ),
+                  ),
                 ),
               ),
             ],
@@ -353,7 +407,13 @@ class _OrderFormScreenState extends State<OrderFormScreen> {
     return Scaffold(
       backgroundColor: AppColors.background,
       appBar: AppBar(
-        title: Text('Checkout Pemesanan', style: AppTextStyles.h2.copyWith(fontSize: 20, fontWeight: FontWeight.bold)),
+        title: Text(
+          'Checkout Pemesanan',
+          style: AppTextStyles.h2.copyWith(
+            fontSize: 20,
+            fontWeight: FontWeight.bold,
+          ),
+        ),
         leading: IconButton(
           onPressed: () => context.pop(),
           icon: const HugeIcon(
@@ -374,11 +434,28 @@ class _OrderFormScreenState extends State<OrderFormScreen> {
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  Text('Alamat Pengiriman', style: AppTextStyles.h3.copyWith(fontSize: 18, fontWeight: FontWeight.bold)),
+                  Text(
+                    'Alamat Pengiriman',
+                    style: AppTextStyles.h3.copyWith(
+                      fontSize: 18,
+                      fontWeight: FontWeight.bold,
+                    ),
+                  ),
                   TextButton.icon(
                     onPressed: () => _showSavedAddressPickerModal(context),
-                    icon: const HugeIcon(icon: HugeIcons.strokeRoundedHome01, color: AppColors.primary, size: 16),
-                    label: const Text('Ganti Alamat', style: TextStyle(color: AppColors.primary, fontWeight: FontWeight.bold, fontSize: 13)),
+                    icon: const HugeIcon(
+                      icon: HugeIcons.strokeRoundedHome01,
+                      color: AppColors.primary,
+                      size: 16,
+                    ),
+                    label: const Text(
+                      'Ganti Alamat',
+                      style: TextStyle(
+                        color: AppColors.primary,
+                        fontWeight: FontWeight.bold,
+                        fontSize: 13,
+                      ),
+                    ),
                   ),
                 ],
               ),
@@ -387,12 +464,15 @@ class _OrderFormScreenState extends State<OrderFormScreen> {
               // GPS / Selected Address Card Display
               Consumer<LocationProvider>(
                 builder: (context, location, _) {
-                  final String title = _selectedProfileAddress?.title ?? 'Lokasi GPS Saat Ini';
-                  final String currentDisplayAddress = _addressController.text.isNotEmpty
+                  final String title =
+                      _selectedProfileAddress?.title ?? 'Lokasi GPS Saat Ini';
+                  final String currentDisplayAddress =
+                      _addressController.text.isNotEmpty
                       ? _addressController.text
-                      : (location.addressText != null && location.addressText!.isNotEmpty
-                          ? location.addressText!
-                          : 'Jl. Sudirman No. 45, Jakarta Selatan, 12190');
+                      : (location.addressText != null &&
+                                location.addressText!.isNotEmpty
+                            ? location.addressText!
+                            : 'Jl. Sudirman No. 45, Jakarta Selatan, 12190');
 
                   return Column(
                     children: [
@@ -407,7 +487,8 @@ class _OrderFormScreenState extends State<OrderFormScreen> {
                       const SizedBox(height: 10),
 
                       // Interactive Map Preview
-                      if (location.latitude != null && location.longitude != null)
+                      if (location.latitude != null &&
+                          location.longitude != null)
                         MapPreviewWidget(
                           latitude: location.latitude!,
                           longitude: location.longitude!,
@@ -464,13 +545,20 @@ class _OrderFormScreenState extends State<OrderFormScreen> {
               const SizedBox(height: 24),
 
               // 2. Order List Summary Section
-              Text('Daftar Produk Sepatu', style: AppTextStyles.h3.copyWith(fontSize: 17, fontWeight: FontWeight.bold)),
+              Text(
+                'Daftar Produk Tas',
+                style: AppTextStyles.h3.copyWith(
+                  fontSize: 17,
+                  fontWeight: FontWeight.bold,
+                ),
+              ),
               const SizedBox(height: 12),
               ListView.separated(
                 shrinkWrap: true,
                 physics: const NeverScrollableScrollPhysics(),
                 itemCount: displayItems.length,
-                separatorBuilder: (context, index) => const SizedBox(height: 10),
+                separatorBuilder: (context, index) =>
+                    const SizedBox(height: 10),
                 itemBuilder: (context, index) {
                   final item = displayItems[index];
                   return Container(
@@ -498,18 +586,22 @@ class _OrderFormScreenState extends State<OrderFormScreen> {
                           ),
                           child: item.product.imageUrl != null
                               ? ColorFiltered(
-                                  colorFilter: const ColorFilter.mode(Color(0xFFF7F3F2), BlendMode.multiply),
+                                  colorFilter: const ColorFilter.mode(
+                                    Color(0xFFF7F3F2),
+                                    BlendMode.multiply,
+                                  ),
                                   child: Image.network(
                                     item.product.imageUrl!,
                                     fit: BoxFit.contain,
                                     errorBuilder: (c, e, s) => const HugeIcon(
-                                      icon: HugeIcons.strokeRoundedRunningShoes,
+                                      icon:
+                                          HugeIcons.strokeRoundedShoppingBag01,
                                       color: AppColors.primary,
                                     ),
                                   ),
                                 )
                               : const HugeIcon(
-                                  icon: HugeIcons.strokeRoundedRunningShoes,
+                                  icon: HugeIcons.strokeRoundedShoppingBag01,
                                   color: AppColors.primary,
                                 ),
                         ),
@@ -520,7 +612,9 @@ class _OrderFormScreenState extends State<OrderFormScreen> {
                             children: [
                               Text(
                                 item.product.name,
-                                style: AppTextStyles.labelLarge.copyWith(fontWeight: FontWeight.bold),
+                                style: AppTextStyles.labelLarge.copyWith(
+                                  fontWeight: FontWeight.bold,
+                                ),
                                 maxLines: 1,
                                 overflow: TextOverflow.ellipsis,
                               ),
@@ -542,13 +636,20 @@ class _OrderFormScreenState extends State<OrderFormScreen> {
               const SizedBox(height: 24),
 
               // 3. Choose Payment Method (Metode Pembayaran COD / Transfer / E-Wallet)
-              Text('Metode Pembayaran', style: AppTextStyles.h3.copyWith(fontSize: 17, fontWeight: FontWeight.bold)),
+              Text(
+                'Metode Pembayaran',
+                style: AppTextStyles.h3.copyWith(
+                  fontSize: 17,
+                  fontWeight: FontWeight.bold,
+                ),
+              ),
               const SizedBox(height: 12),
 
               _buildPaymentOptionCard(
                 value: 'COD',
                 title: 'COD (Bayar di Tempat)',
-                subtitle: 'Bayar tunai kepada kurir saat sepatu sampai di rumah Anda',
+                subtitle:
+                    'Bayar tunai kepada kurir saat tas sampai di rumah Anda',
                 icon: HugeIcons.strokeRoundedMoney01,
                 badge: 'Populer & Praktis',
               ),
@@ -557,7 +658,8 @@ class _OrderFormScreenState extends State<OrderFormScreen> {
               _buildPaymentOptionCard(
                 value: 'Transfer Bank (Virtual Account)',
                 title: 'Transfer Bank / Virtual Account',
-                subtitle: 'BCA, Bank Mandiri, BNI, BRI (Otomatis terverifikasi)',
+                subtitle:
+                    'BCA, Bank Mandiri, BNI, BRI (Otomatis terverifikasi)',
                 icon: HugeIcons.strokeRoundedCreditCard,
               ),
               const SizedBox(height: 10),
@@ -589,23 +691,48 @@ class _OrderFormScreenState extends State<OrderFormScreen> {
                     Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
-                        Text('Subtotal Produk', style: AppTextStyles.bodyMedium.copyWith(color: AppColors.textSecondary)),
-                        Text('Rp ${_formatPrice(cart.totalPrice)}', style: AppTextStyles.labelLarge),
+                        Text(
+                          'Subtotal Produk',
+                          style: AppTextStyles.bodyMedium.copyWith(
+                            color: AppColors.textSecondary,
+                          ),
+                        ),
+                        Text(
+                          'Rp ${_formatPrice(cart.totalPrice)}',
+                          style: AppTextStyles.labelLarge,
+                        ),
                       ],
                     ),
                     const SizedBox(height: 8),
                     Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
-                        Text('Ongkos Kirim', style: AppTextStyles.bodyMedium.copyWith(color: AppColors.textSecondary)),
-                        Text('GRATIS ONGKIR', style: AppTextStyles.labelLarge.copyWith(color: AppColors.success, fontWeight: FontWeight.bold)),
+                        Text(
+                          'Ongkos Kirim',
+                          style: AppTextStyles.bodyMedium.copyWith(
+                            color: AppColors.textSecondary,
+                          ),
+                        ),
+                        Text(
+                          'GRATIS ONGKIR',
+                          style: AppTextStyles.labelLarge.copyWith(
+                            color: AppColors.success,
+                            fontWeight: FontWeight.bold,
+                          ),
+                        ),
                       ],
                     ),
                     const Divider(height: 24, color: Color(0xFFE9ECEF)),
                     Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
-                        Text('Total Pembayaran', style: AppTextStyles.h3.copyWith(fontSize: 17, fontWeight: FontWeight.bold)),
+                        Text(
+                          'Total Pembayaran',
+                          style: AppTextStyles.h3.copyWith(
+                            fontSize: 17,
+                            fontWeight: FontWeight.bold,
+                          ),
+                        ),
                         Text(
                           'Rp ${_formatPrice(displayTotalPrice)}',
                           style: AppTextStyles.price.copyWith(fontSize: 20),
@@ -635,7 +762,9 @@ class _OrderFormScreenState extends State<OrderFormScreen> {
         ),
         child: SafeArea(
           child: CustomButton(
-            text: _isSubmitting ? 'Memproses Pesanan...' : 'Buat Pesanan Sekarang (${_selectedPaymentMethod == 'COD' ? 'COD' : 'Bayar'})',
+            text: _isSubmitting
+                ? 'Memproses Pesanan...'
+                : 'Buat Pesanan Sekarang (${_selectedPaymentMethod == 'COD' ? 'COD' : 'Bayar'})',
             icon: HugeIcons.strokeRoundedCheckmarkCircle02,
             isLoading: _isSubmitting,
             onPressed: _submitOrder,
@@ -659,7 +788,9 @@ class _OrderFormScreenState extends State<OrderFormScreen> {
       child: Container(
         padding: const EdgeInsets.all(16),
         decoration: BoxDecoration(
-          color: isSelected ? AppColors.primary.withValues(alpha: 0.05) : Colors.white,
+          color: isSelected
+              ? AppColors.primary.withValues(alpha: 0.05)
+              : Colors.white,
           borderRadius: BorderRadius.circular(16),
           border: Border.all(
             color: isSelected ? AppColors.primary : const Color(0xFFE2E8F0),
@@ -692,20 +823,29 @@ class _OrderFormScreenState extends State<OrderFormScreen> {
                         style: TextStyle(
                           fontWeight: FontWeight.bold,
                           fontSize: 14,
-                          color: isSelected ? AppColors.primary : AppColors.textPrimary,
+                          color: isSelected
+                              ? AppColors.primary
+                              : AppColors.textPrimary,
                         ),
                       ),
                       if (badge != null) ...[
                         const SizedBox(width: 8),
                         Container(
-                          padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 6,
+                            vertical: 2,
+                          ),
                           decoration: BoxDecoration(
                             color: AppColors.success.withValues(alpha: 0.15),
                             borderRadius: BorderRadius.circular(6),
                           ),
                           child: Text(
                             badge,
-                            style: const TextStyle(fontSize: 10, fontWeight: FontWeight.bold, color: AppColors.success),
+                            style: const TextStyle(
+                              fontSize: 10,
+                              fontWeight: FontWeight.bold,
+                              color: AppColors.success,
+                            ),
                           ),
                         ),
                       ],
@@ -714,7 +854,10 @@ class _OrderFormScreenState extends State<OrderFormScreen> {
                   const SizedBox(height: 2),
                   Text(
                     subtitle,
-                    style: const TextStyle(fontSize: 12, color: AppColors.textSecondary),
+                    style: const TextStyle(
+                      fontSize: 12,
+                      color: AppColors.textSecondary,
+                    ),
                   ),
                 ],
               ),

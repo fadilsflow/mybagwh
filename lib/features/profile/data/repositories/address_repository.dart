@@ -1,15 +1,13 @@
 import 'dart:convert';
 import 'package:cloud_firestore/cloud_firestore.dart';
-import 'package:fashion_ecommerce/features/profile/data/models/address_item.dart';
+import 'package:mybagwh/features/profile/data/models/address_item.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 class AddressRepository {
-  AddressRepository({
-    FirebaseAuth? auth,
-    FirebaseFirestore? firestore,
-  })  : _auth = auth ?? FirebaseAuth.instance,
-        _firestore = firestore ?? FirebaseFirestore.instance;
+  AddressRepository({FirebaseAuth? auth, FirebaseFirestore? firestore})
+    : _auth = auth ?? FirebaseAuth.instance,
+      _firestore = firestore ?? FirebaseFirestore.instance;
 
   final FirebaseAuth _auth;
   final FirebaseFirestore _firestore;
@@ -69,10 +67,9 @@ class AddressRepository {
         if (address.isDefault) {
           await _clearRemoteDefaults(remoteRef);
         }
-        await remoteRef.doc(address.id).set(
-          address.toFirestore(),
-          SetOptions(merge: true),
-        );
+        await remoteRef
+            .doc(address.id)
+            .set(address.toFirestore(), SetOptions(merge: true));
 
         // Update alamat default di profil utama user jika alamat utama
         if (address.isDefault) {
@@ -124,7 +121,8 @@ class AddressRepository {
     if (remoteRef != null) {
       try {
         final doc = await remoteRef.doc(id).get();
-        final wasRemoteDefault = doc.exists && doc.data()?['is_default'] == true;
+        final wasRemoteDefault =
+            doc.exists && doc.data()?['is_default'] == true;
         await remoteRef.doc(id).delete();
 
         if (wasRemoteDefault) {
@@ -142,9 +140,13 @@ class AddressRepository {
     await _deletePrefsAddress(id);
   }
 
-  Future<void> _clearRemoteDefaults(CollectionReference<Map<String, dynamic>> remoteRef) async {
+  Future<void> _clearRemoteDefaults(
+    CollectionReference<Map<String, dynamic>> remoteRef,
+  ) async {
     try {
-      final defaults = await remoteRef.where('is_default', isEqualTo: true).get();
+      final defaults = await remoteRef
+          .where('is_default', isEqualTo: true)
+          .get();
       final batch = _firestore.batch();
       for (final doc in defaults.docs) {
         batch.update(doc.reference, {'is_default': false});

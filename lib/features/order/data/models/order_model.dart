@@ -1,4 +1,4 @@
-import 'package:fashion_ecommerce/features/order/domain/entities/order.dart';
+import 'package:mybagwh/features/order/domain/entities/order.dart';
 
 class OrderModel extends Order {
   const OrderModel({
@@ -24,8 +24,8 @@ class OrderModel extends Order {
       longitude: (json['longitude'] ?? 0).toDouble(),
       items: json['items'] != null
           ? (json['items'] as List)
-              .map((item) => OrderItemModel.fromJson(item))
-              .toList()
+                .map((item) => OrderItemModel.fromJson(item))
+                .toList()
           : [],
       status: json['status'] ?? 'Baru',
       totalPrice: json['total_price'] != null
@@ -45,13 +45,15 @@ class OrderModel extends Order {
       'latitude': latitude,
       'longitude': longitude,
       'items': items
-          .map((item) => {
-                'product_id': item.productId,
-                'product_name': item.productName ?? '',
-                'quantity': item.quantity,
-                'price': item.price,
-                'image_url': item.imageUrl,
-              })
+          .map(
+            (item) => {
+              'product_id': item.productId,
+              'product_name': item.productName ?? '',
+              'quantity': item.quantity,
+              'price': item.price,
+              'image_url': item.imageUrl,
+            },
+          )
           .toList(),
     };
   }

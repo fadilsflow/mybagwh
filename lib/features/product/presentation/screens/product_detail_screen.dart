@@ -4,13 +4,13 @@ import 'package:hugeicons/hugeicons.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:provider/provider.dart';
 import 'package:cached_network_image/cached_network_image.dart';
-import 'package:fashion_ecommerce/app/theme/app_colors.dart';
-import 'package:fashion_ecommerce/app/theme/app_text_styles.dart';
-import 'package:fashion_ecommerce/features/product/presentation/providers/product_provider.dart';
-import 'package:fashion_ecommerce/features/order/presentation/providers/cart_provider.dart';
-import 'package:fashion_ecommerce/core/utils/auth_helper.dart';
-import 'package:fashion_ecommerce/shared/widgets/loading_indicator.dart';
-import 'package:fashion_ecommerce/shared/widgets/error_widget.dart';
+import 'package:mybagwh/app/theme/app_colors.dart';
+import 'package:mybagwh/app/theme/app_text_styles.dart';
+import 'package:mybagwh/features/product/presentation/providers/product_provider.dart';
+import 'package:mybagwh/features/order/presentation/providers/cart_provider.dart';
+import 'package:mybagwh/core/utils/auth_helper.dart';
+import 'package:mybagwh/shared/widgets/loading_indicator.dart';
+import 'package:mybagwh/shared/widgets/error_widget.dart';
 
 class ProductDetailScreen extends StatefulWidget {
   final String productId;
@@ -37,7 +37,9 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
   }
 
   String _formatPrice(double price) {
-    return price.toStringAsFixed(0).replaceAllMapped(
+    return price
+        .toStringAsFixed(0)
+        .replaceAllMapped(
           RegExp(r'(\d{1,3})(?=(\d{3})+(?!\d))'),
           (Match m) => '${m[1]}.',
         );
@@ -50,7 +52,7 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
       body: Consumer<ProductProvider>(
         builder: (context, provider, _) {
           if (provider.isLoading) {
-            return const LoadingIndicator(message: 'Memuat detail sepatu...');
+            return const LoadingIndicator(message: 'Memuat detail tas...');
           }
 
           if (provider.error != null) {
@@ -62,7 +64,7 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
 
           final product = provider.selectedProduct;
           if (product == null) {
-            return const AppErrorWidget(message: 'Sepatu tidak ditemukan');
+            return const AppErrorWidget(message: 'Tas tidak ditemukan');
           }
 
           return Stack(
@@ -124,11 +126,16 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
 
                               // Discount Badge Tag
                               Container(
-                                padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+                                padding: const EdgeInsets.symmetric(
+                                  horizontal: 8,
+                                  vertical: 3,
+                                ),
                                 decoration: BoxDecoration(
                                   color: const Color(0xFFFFEBEE),
                                   borderRadius: BorderRadius.circular(6),
-                                  border: Border.all(color: const Color(0xFFEF9A9A)),
+                                  border: Border.all(
+                                    color: const Color(0xFFEF9A9A),
+                                  ),
                                 ),
                                 child: const Text(
                                   '20% OFF',
@@ -168,19 +175,37 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
 
                           // Rating & Sold Row (Realtime Stream-driven)
                           StreamBuilder<QuerySnapshot>(
-                            stream: FirebaseFirestore.instance.collection('orders').snapshots(),
+                            stream: FirebaseFirestore.instance
+                                .collection('orders')
+                                .snapshots(),
                             builder: (context, ordersSnapshot) {
                               int realSoldCount = 0;
-                              if (ordersSnapshot.hasData && ordersSnapshot.data!.docs.isNotEmpty) {
+                              if (ordersSnapshot.hasData &&
+                                  ordersSnapshot.data!.docs.isNotEmpty) {
                                 for (var doc in ordersSnapshot.data!.docs) {
-                                  final data = doc.data() as Map<String, dynamic>;
+                                  final data =
+                                      doc.data() as Map<String, dynamic>;
                                   final items = (data['items'] as List?) ?? [];
                                   for (var item in items) {
                                     if (item is Map) {
-                                      final pId = (item['product_id'] ?? item['id'] ?? '').toString();
-                                      final pName = (item['product_name'] ?? item['name'] ?? '').toString();
-                                      if (pId == product.id || (pName.isNotEmpty && pName == product.name)) {
-                                        final qty = (item['quantity'] as num?)?.toInt() ?? (item['qty'] as num?)?.toInt() ?? 1;
+                                      final pId =
+                                          (item['product_id'] ??
+                                                  item['id'] ??
+                                                  '')
+                                              .toString();
+                                      final pName =
+                                          (item['product_name'] ??
+                                                  item['name'] ??
+                                                  '')
+                                              .toString();
+                                      if (pId == product.id ||
+                                          (pName.isNotEmpty &&
+                                              pName == product.name)) {
+                                        final qty =
+                                            (item['quantity'] as num?)
+                                                ?.toInt() ??
+                                            (item['qty'] as num?)?.toInt() ??
+                                            1;
                                         realSoldCount += qty;
                                       }
                                     }
@@ -189,37 +214,59 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
                               }
 
                               return StreamBuilder<QuerySnapshot>(
-                                stream: FirebaseFirestore.instance.collection('reviews').snapshots(),
+                                stream: FirebaseFirestore.instance
+                                    .collection('reviews')
+                                    .snapshots(),
                                 builder: (context, reviewsSnapshot) {
                                   double headerRating = product.rating;
 
-                                  if (reviewsSnapshot.hasData && reviewsSnapshot.data!.docs.isNotEmpty) {
-                                    final prodDocs = reviewsSnapshot.data!.docs.where((doc) {
-                                      final data = doc.data() as Map<String, dynamic>;
-                                      final pId = (data['product_id'] ?? '').toString();
-                                      final pName = (data['product_name'] ?? '').toString();
-                                      return pId == product.id || (pName.isNotEmpty && pName == product.name);
-                                    }).toList();
+                                  if (reviewsSnapshot.hasData &&
+                                      reviewsSnapshot.data!.docs.isNotEmpty) {
+                                    final prodDocs = reviewsSnapshot.data!.docs
+                                        .where((doc) {
+                                          final data =
+                                              doc.data()
+                                                  as Map<String, dynamic>;
+                                          final pId = (data['product_id'] ?? '')
+                                              .toString();
+                                          final pName =
+                                              (data['product_name'] ?? '')
+                                                  .toString();
+                                          return pId == product.id ||
+                                              (pName.isNotEmpty &&
+                                                  pName == product.name);
+                                        })
+                                        .toList();
 
                                     if (prodDocs.isNotEmpty) {
                                       final totalRating = prodDocs.fold<double>(
                                         0.0,
                                         (acc, d) {
-                                          final data = d.data() as Map<String, dynamic>;
-                                          return acc + ((data['rating'] as num?)?.toDouble() ?? 5.0);
+                                          final data =
+                                              d.data() as Map<String, dynamic>;
+                                          return acc +
+                                              ((data['rating'] as num?)
+                                                      ?.toDouble() ??
+                                                  5.0);
                                         },
                                       );
-                                      headerRating = totalRating / prodDocs.length;
+                                      headerRating =
+                                          totalRating / prodDocs.length;
                                     }
                                   }
 
                                   return Row(
                                     children: [
                                       Container(
-                                        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+                                        padding: const EdgeInsets.symmetric(
+                                          horizontal: 10,
+                                          vertical: 4,
+                                        ),
                                         decoration: BoxDecoration(
                                           color: const Color(0xFFE5E2E1),
-                                          borderRadius: BorderRadius.circular(8),
+                                          borderRadius: BorderRadius.circular(
+                                            8,
+                                          ),
                                         ),
                                         child: Text(
                                           '$realSoldCount terjual',
@@ -239,9 +286,10 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
                                       const SizedBox(width: 4),
                                       Text(
                                         '${headerRating.toStringAsFixed(1)} ',
-                                        style: AppTextStyles.bodyMedium.copyWith(
-                                          fontWeight: FontWeight.bold,
-                                        ),
+                                        style: AppTextStyles.bodyMedium
+                                            .copyWith(
+                                              fontWeight: FontWeight.bold,
+                                            ),
                                       ),
                                     ],
                                   );
@@ -254,7 +302,10 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
                           const SizedBox(height: 16),
 
                           // Description Section
-                          Text('Description', style: AppTextStyles.h3.copyWith(fontSize: 18)),
+                          Text(
+                            'Description',
+                            style: AppTextStyles.h3.copyWith(fontSize: 18),
+                          ),
                           const SizedBox(height: 8),
                           Text(
                             product.description,
@@ -270,13 +321,16 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
                           GestureDetector(
                             onTap: () {
                               setState(() {
-                                _isDescriptionExpanded = !_isDescriptionExpanded;
+                                _isDescriptionExpanded =
+                                    !_isDescriptionExpanded;
                               });
                             },
                             child: Padding(
                               padding: const EdgeInsets.only(top: 4),
                               child: Text(
-                                _isDescriptionExpanded ? 'view less' : 'view more..',
+                                _isDescriptionExpanded
+                                    ? 'view less'
+                                    : 'view more..',
                                 style: AppTextStyles.labelLarge.copyWith(
                                   color: AppColors.primary,
                                   fontWeight: FontWeight.bold,
@@ -295,20 +349,30 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
                                 child: Column(
                                   crossAxisAlignment: CrossAxisAlignment.start,
                                   children: [
-                                    Text('Size', style: AppTextStyles.h3.copyWith(fontSize: 16)),
+                                    Text(
+                                      'Size',
+                                      style: AppTextStyles.h3.copyWith(
+                                        fontSize: 16,
+                                      ),
+                                    ),
                                     const SizedBox(height: 10),
                                     Wrap(
                                       spacing: 8,
                                       runSpacing: 8,
                                       children: _availableSizes.map((size) {
-                                        final isSelected = _selectedSize == size;
+                                        final isSelected =
+                                            _selectedSize == size;
                                         return GestureDetector(
-                                          onTap: () => setState(() => _selectedSize = size),
+                                          onTap: () => setState(
+                                            () => _selectedSize = size,
+                                          ),
                                           child: Container(
                                             width: 42,
                                             height: 42,
                                             decoration: BoxDecoration(
-                                              color: isSelected ? AppColors.primary : Colors.white,
+                                              color: isSelected
+                                                  ? AppColors.primary
+                                                  : Colors.white,
                                               shape: BoxShape.circle,
                                               border: Border.all(
                                                 color: isSelected
@@ -321,7 +385,9 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
                                             child: Text(
                                               '$size',
                                               style: TextStyle(
-                                                color: isSelected ? Colors.white : AppColors.textPrimary,
+                                                color: isSelected
+                                                    ? Colors.white
+                                                    : AppColors.textPrimary,
                                                 fontWeight: FontWeight.bold,
                                                 fontSize: 14,
                                               ),
@@ -339,10 +405,18 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
                               Column(
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
-                                  Text('Quantity', style: AppTextStyles.h3.copyWith(fontSize: 16)),
+                                  Text(
+                                    'Quantity',
+                                    style: AppTextStyles.h3.copyWith(
+                                      fontSize: 16,
+                                    ),
+                                  ),
                                   const SizedBox(height: 10),
                                   Container(
-                                    padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 6),
+                                    padding: const EdgeInsets.symmetric(
+                                      horizontal: 14,
+                                      vertical: 6,
+                                    ),
                                     decoration: BoxDecoration(
                                       color: const Color(0xFFF7F3F2),
                                       borderRadius: BorderRadius.circular(100),
@@ -365,10 +439,14 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
                                           ),
                                         ),
                                         Padding(
-                                          padding: const EdgeInsets.symmetric(horizontal: 14),
+                                          padding: const EdgeInsets.symmetric(
+                                            horizontal: 14,
+                                          ),
                                           child: Text(
                                             '$_quantity',
-                                            style: AppTextStyles.h3.copyWith(fontSize: 15),
+                                            style: AppTextStyles.h3.copyWith(
+                                              fontSize: 15,
+                                            ),
                                           ),
                                         ),
                                         GestureDetector(
@@ -403,13 +481,19 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
                             builder: (context, snapshot) {
                               List<Map<String, dynamic>> productReviews = [];
 
-                              if (snapshot.hasData && snapshot.data!.docs.isNotEmpty) {
+                              if (snapshot.hasData &&
+                                  snapshot.data!.docs.isNotEmpty) {
                                 for (var doc in snapshot.data!.docs) {
-                                  final data = doc.data() as Map<String, dynamic>;
-                                  final docId = (data['product_id'] ?? '').toString();
-                                  final docName = (data['product_name'] ?? '').toString();
+                                  final data =
+                                      doc.data() as Map<String, dynamic>;
+                                  final docId = (data['product_id'] ?? '')
+                                      .toString();
+                                  final docName = (data['product_name'] ?? '')
+                                      .toString();
 
-                                  if (docId == product.id || (docName.isNotEmpty && docName == product.name)) {
+                                  if (docId == product.id ||
+                                      (docName.isNotEmpty &&
+                                          docName == product.name)) {
                                     productReviews.add(data);
                                   }
                                 }
@@ -419,9 +503,13 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
                               if (productReviews.isNotEmpty) {
                                 final totalRating = productReviews.fold<double>(
                                   0.0,
-                                  (acc, r) => acc + ((r['rating'] as num?)?.toDouble() ?? 5.0),
+                                  (acc, r) =>
+                                      acc +
+                                      ((r['rating'] as num?)?.toDouble() ??
+                                          5.0),
                                 );
-                                computedRating = totalRating / productReviews.length;
+                                computedRating =
+                                    totalRating / productReviews.length;
                               } else {
                                 computedRating = product.rating;
                               }
@@ -430,7 +518,8 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
                                   Row(
-                                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                    mainAxisAlignment:
+                                        MainAxisAlignment.spaceBetween,
                                     children: [
                                       Row(
                                         children: [
@@ -442,7 +531,9 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
                                           const SizedBox(width: 6),
                                           Text(
                                             '${computedRating.toStringAsFixed(1)} (${productReviews.length} Ulasan)',
-                                            style: AppTextStyles.h3.copyWith(fontSize: 17),
+                                            style: AppTextStyles.h3.copyWith(
+                                              fontSize: 17,
+                                            ),
                                           ),
                                         ],
                                       ),
@@ -456,10 +547,11 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
                                         ),
                                         child: Text(
                                           'See All',
-                                          style: AppTextStyles.labelLarge.copyWith(
-                                            color: AppColors.primary,
-                                            fontWeight: FontWeight.bold,
-                                          ),
+                                          style: AppTextStyles.labelLarge
+                                              .copyWith(
+                                                color: AppColors.primary,
+                                                fontWeight: FontWeight.bold,
+                                              ),
                                         ),
                                       ),
                                     ],
@@ -483,9 +575,11 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
                                           Expanded(
                                             child: Text(
                                               'Belum ada ulasan untuk produk ini.',
-                                              style: AppTextStyles.bodyMedium.copyWith(
-                                                color: AppColors.textSecondary,
-                                              ),
+                                              style: AppTextStyles.bodyMedium
+                                                  .copyWith(
+                                                    color:
+                                                        AppColors.textSecondary,
+                                                  ),
                                             ),
                                           ),
                                         ],
@@ -494,15 +588,28 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
                                   ] else ...[
                                     ...productReviews.take(3).map((rev) {
                                       return Padding(
-                                        padding: const EdgeInsets.only(bottom: 12),
+                                        padding: const EdgeInsets.only(
+                                          bottom: 12,
+                                        ),
                                         child: _buildReviewPreviewCard(
-                                          name: rev['user_name'] ?? 'Pelanggan Kixora',
-                                          avatarUrl: rev['avatar_url'] ??
+                                          name:
+                                              rev['user_name'] ??
+                                              'Pelanggan MyBagWH',
+                                          avatarUrl:
+                                              rev['avatar_url'] ??
                                               'https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=150',
-                                          rating: (rev['rating'] as num?)?.toInt() ?? 5,
-                                          comment: rev['comment'] ?? 'Ulasan memuaskan!',
-                                          likes: (rev['likes'] as num?)?.toInt() ?? 12,
-                                          timeAgo: rev['time_ago'] ?? 'Baru saja',
+                                          rating:
+                                              (rev['rating'] as num?)
+                                                  ?.toInt() ??
+                                              5,
+                                          comment:
+                                              rev['comment'] ??
+                                              'Ulasan memuaskan!',
+                                          likes:
+                                              (rev['likes'] as num?)?.toInt() ??
+                                              12,
+                                          timeAgo:
+                                              rev['time_ago'] ?? 'Baru saja',
                                         ),
                                       );
                                     }),
@@ -524,7 +631,10 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
                 right: 0,
                 bottom: 0,
                 child: Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 16),
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 20,
+                    vertical: 16,
+                  ),
                   decoration: BoxDecoration(
                     color: Colors.white,
                     border: const Border(
@@ -547,13 +657,16 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
                             onPressed: () {
                               AuthHelper.checkLoginAndExecute(
                                 context,
-                                message: 'Silakan masuk terlebih dahulu untuk menambahkan produk ke keranjang belanja Anda.',
+                                message:
+                                    'Silakan masuk terlebih dahulu untuk menambahkan produk ke keranjang belanja Anda.',
                                 onAuthenticated: () {
                                   context.read<CartProvider>().addItem(
-                                        product,
-                                        _quantity,
-                                      );
-                                  ScaffoldMessenger.of(context).hideCurrentSnackBar();
+                                    product,
+                                    _quantity,
+                                  );
+                                  ScaffoldMessenger.of(
+                                    context,
+                                  ).hideCurrentSnackBar();
                                   ScaffoldMessenger.of(context).showSnackBar(
                                     SnackBar(
                                       content: Text(
@@ -568,7 +681,10 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
                             },
                             style: OutlinedButton.styleFrom(
                               minimumSize: const Size(0, 56),
-                              side: const BorderSide(color: AppColors.primary, width: 2.0),
+                              side: const BorderSide(
+                                color: AppColors.primary,
+                                width: 2.0,
+                              ),
                               shape: RoundedRectangleBorder(
                                 borderRadius: BorderRadius.circular(100),
                               ),
@@ -596,13 +712,17 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
                             onPressed: () {
                               AuthHelper.checkLoginAndExecute(
                                 context,
-                                message: 'Silakan masuk terlebih dahulu untuk melakukan pembelian produk.',
+                                message:
+                                    'Silakan masuk terlebih dahulu untuk melakukan pembelian produk.',
                                 onAuthenticated: () {
                                   final directItem = CartItem(
                                     product: product,
                                     quantity: _quantity,
                                   );
-                                  context.push('/order-form', extra: directItem);
+                                  context.push(
+                                    '/order-form',
+                                    extra: directItem,
+                                  );
                                 },
                               );
                             },
@@ -643,7 +763,7 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
       color: const Color(0xFFF1EDEC),
       child: Stack(
         children: [
-          // Shoe Image (Transparent background via BlendMode.multiply)
+          // Product image
           Center(
             child: Padding(
               padding: const EdgeInsets.all(28),
@@ -652,20 +772,7 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
                   Color(0xFFF1EDEC),
                   BlendMode.multiply,
                 ),
-                child: CachedNetworkImage(
-                  imageUrl: product.imageUrl ?? '',
-                  fit: BoxFit.contain,
-                  placeholder: (_, __) => const HugeIcon(
-                    icon: HugeIcons.strokeRoundedRunningShoes,
-                    size: 80,
-                    color: AppColors.textHint,
-                  ),
-                  errorWidget: (_, __, ___) => const HugeIcon(
-                    icon: HugeIcons.strokeRoundedRunningShoes,
-                    size: 80,
-                    color: AppColors.textHint,
-                  ),
-                ),
+                child: _buildDetailImage(product.imageUrl),
               ),
             ),
           ),
@@ -691,7 +798,9 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
                 ),
                 Consumer2<ProductProvider, CartProvider>(
                   builder: (context, productProvider, cartProvider, _) {
-                    final isFav = productProvider.isFavorite(product.id as String);
+                    final isFav = productProvider.isFavorite(
+                      product.id as String,
+                    );
                     return Row(
                       children: [
                         // Cart Button with badge count
@@ -699,7 +808,9 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
                           clipBehavior: Clip.none,
                           children: [
                             CircleAvatar(
-                              backgroundColor: Colors.white.withValues(alpha: 0.9),
+                              backgroundColor: Colors.white.withValues(
+                                alpha: 0.9,
+                              ),
                               child: IconButton(
                                 onPressed: () => context.push('/cart'),
                                 icon: const HugeIcon(
@@ -737,18 +848,23 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
                         CircleAvatar(
                           backgroundColor: Colors.white.withValues(alpha: 0.9),
                           child: IconButton(
-                             onPressed: () {
-                               AuthHelper.checkLoginAndExecute(
-                                 context,
-                                 message: 'Silakan masuk terlebih dahulu untuk menambahkan produk ini ke daftar Wishlist Anda.',
-                                 onAuthenticated: () {
-                                   productProvider.toggleFavorite(product.id as String);
-                                 },
-                               );
-                             },
+                            onPressed: () {
+                              AuthHelper.checkLoginAndExecute(
+                                context,
+                                message:
+                                    'Silakan masuk terlebih dahulu untuk menambahkan produk ini ke daftar Wishlist Anda.',
+                                onAuthenticated: () {
+                                  productProvider.toggleFavorite(
+                                    product.id as String,
+                                  );
+                                },
+                              );
+                            },
                             icon: Icon(
                               isFav ? Icons.favorite : Icons.favorite_border,
-                              color: isFav ? AppColors.accent : AppColors.textPrimary,
+                              color: isFav
+                                  ? AppColors.accent
+                                  : AppColors.textPrimary,
                               size: 20,
                             ),
                           ),
@@ -797,6 +913,30 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
     );
   }
 
+  Widget _buildDetailImage(String? imageUrl) {
+    const fallback = Icon(
+      Icons.shopping_bag_outlined,
+      size: 80,
+      color: AppColors.textHint,
+    );
+    final source = imageUrl ?? '';
+
+    if (source.startsWith('assets/')) {
+      return Image.asset(
+        source,
+        fit: BoxFit.contain,
+        errorBuilder: (_, __, ___) => fallback,
+      );
+    }
+
+    return CachedNetworkImage(
+      imageUrl: source,
+      fit: BoxFit.contain,
+      placeholder: (_, __) => fallback,
+      errorWidget: (_, __, ___) => fallback,
+    );
+  }
+
   Widget _buildReviewPreviewCard({
     required String name,
     required String avatarUrl,
@@ -825,7 +965,9 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
               Expanded(
                 child: Text(
                   name,
-                  style: AppTextStyles.labelLarge.copyWith(fontWeight: FontWeight.bold),
+                  style: AppTextStyles.labelLarge.copyWith(
+                    fontWeight: FontWeight.bold,
+                  ),
                 ),
               ),
               Container(
@@ -840,7 +982,10 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
                     const SizedBox(width: 2),
                     Text(
                       '$rating',
-                      style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 11),
+                      style: const TextStyle(
+                        fontWeight: FontWeight.bold,
+                        fontSize: 11,
+                      ),
                     ),
                   ],
                 ),
@@ -850,18 +995,34 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
           const SizedBox(height: 8),
           Text(
             comment,
-            style: AppTextStyles.bodyMedium.copyWith(fontSize: 13, color: AppColors.textPrimary),
+            style: AppTextStyles.bodyMedium.copyWith(
+              fontSize: 13,
+              color: AppColors.textPrimary,
+            ),
             maxLines: 2,
             overflow: TextOverflow.ellipsis,
           ),
           const SizedBox(height: 8),
           Row(
             children: [
-              const Icon(Icons.favorite_border, size: 14, color: AppColors.textSecondary),
+              const Icon(
+                Icons.favorite_border,
+                size: 14,
+                color: AppColors.textSecondary,
+              ),
               const SizedBox(width: 4),
-              Text('$likes', style: AppTextStyles.caption.copyWith(fontSize: 11)),
+              Text(
+                '$likes',
+                style: AppTextStyles.caption.copyWith(fontSize: 11),
+              ),
               const SizedBox(width: 16),
-              Text(timeAgo, style: AppTextStyles.caption.copyWith(color: AppColors.textSecondary, fontSize: 11)),
+              Text(
+                timeAgo,
+                style: AppTextStyles.caption.copyWith(
+                  color: AppColors.textSecondary,
+                  fontSize: 11,
+                ),
+              ),
             ],
           ),
         ],

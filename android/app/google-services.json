@@ -1,0 +1,46 @@
+{
+  "project_info": {
+    "project_number": "118779504369",
+    "project_id": "liquid-virtue-406311",
+    "storage_bucket": "liquid-virtue-406311.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:118779504369:android:1a07d83298b6093ac66b50",
+        "android_client_info": {
+          "package_name": "com.fadilsflow.mybagwh"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "118779504369-rpmhn6ah5p6j6g96598bpmoma9af50bd.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDwOmOfCxYXPffIwoH1QloeG5nsTg_WNVM"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "118779504369-8adi83jegsvkttsgibhcqkibdoue3iav.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "118779504369-06vno0fghfpt5op3l7ltngk1ehvka6r0.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.fadilsflow.mybagwh"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

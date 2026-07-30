@@ -1,26 +1,26 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
-import 'package:fashion_ecommerce/features/splash/presentation/splash_screen.dart';
-import 'package:fashion_ecommerce/features/home/presentation/home_screen.dart';
-import 'package:fashion_ecommerce/features/product/presentation/screens/product_list_screen.dart';
-import 'package:fashion_ecommerce/features/product/presentation/screens/product_detail_screen.dart';
-import 'package:fashion_ecommerce/features/product/presentation/screens/wishlist_screen.dart';
-import 'package:fashion_ecommerce/features/product/presentation/screens/special_offers_screen.dart';
-import 'package:fashion_ecommerce/features/product/presentation/screens/customer_reviews_screen.dart';
-import 'package:fashion_ecommerce/features/profile/presentation/screens/address_list_screen.dart';
-import 'package:fashion_ecommerce/features/profile/presentation/screens/add_new_address_screen.dart';
-import 'package:fashion_ecommerce/features/order/presentation/screens/cart_screen.dart';
-import 'package:fashion_ecommerce/features/order/presentation/providers/cart_provider.dart';
-import 'package:fashion_ecommerce/features/order/presentation/screens/order_form_screen.dart';
-import 'package:fashion_ecommerce/features/order/presentation/screens/order_confirmation_screen.dart';
-import 'package:fashion_ecommerce/features/order/presentation/screens/order_success_screen.dart';
-import 'package:fashion_ecommerce/features/order/presentation/screens/order_tracking_screen.dart';
-import 'package:fashion_ecommerce/features/auth/presentation/screens/login_screen.dart';
-import 'package:fashion_ecommerce/features/auth/presentation/screens/register_screen.dart';
-import 'package:fashion_ecommerce/features/admin/presentation/screens/admin_dashboard_screen.dart';
-import 'package:fashion_ecommerce/features/admin/presentation/screens/add_product_screen.dart';
-import 'package:fashion_ecommerce/features/admin/presentation/screens/admin_order_detail_screen.dart';
-import 'package:fashion_ecommerce/features/order/domain/entities/order.dart' as entity;
+import 'package:mybagwh/features/splash/presentation/splash_screen.dart';
+import 'package:mybagwh/features/home/presentation/home_screen.dart';
+import 'package:mybagwh/features/product/presentation/screens/product_list_screen.dart';
+import 'package:mybagwh/features/product/presentation/screens/product_detail_screen.dart';
+import 'package:mybagwh/features/product/presentation/screens/wishlist_screen.dart';
+import 'package:mybagwh/features/product/presentation/screens/special_offers_screen.dart';
+import 'package:mybagwh/features/product/presentation/screens/customer_reviews_screen.dart';
+import 'package:mybagwh/features/profile/presentation/screens/address_list_screen.dart';
+import 'package:mybagwh/features/profile/presentation/screens/add_new_address_screen.dart';
+import 'package:mybagwh/features/order/presentation/screens/cart_screen.dart';
+import 'package:mybagwh/features/order/presentation/providers/cart_provider.dart';
+import 'package:mybagwh/features/order/presentation/screens/order_form_screen.dart';
+import 'package:mybagwh/features/order/presentation/screens/order_confirmation_screen.dart';
+import 'package:mybagwh/features/order/presentation/screens/order_success_screen.dart';
+import 'package:mybagwh/features/order/presentation/screens/order_tracking_screen.dart';
+import 'package:mybagwh/features/auth/presentation/screens/login_screen.dart';
+import 'package:mybagwh/features/auth/presentation/screens/register_screen.dart';
+import 'package:mybagwh/features/admin/presentation/screens/admin_dashboard_screen.dart';
+import 'package:mybagwh/features/admin/presentation/screens/add_product_screen.dart';
+import 'package:mybagwh/features/admin/presentation/screens/admin_order_detail_screen.dart';
+import 'package:mybagwh/features/order/domain/entities/order.dart' as entity;
 import 'package:hugeicons/hugeicons.dart';
 
 class AppRouter {
@@ -199,7 +199,11 @@ class AppRouter {
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            const HugeIcon(icon: HugeIcons.strokeRoundedAlertCircle, size: 64, color: Colors.red),
+            const HugeIcon(
+              icon: HugeIcons.strokeRoundedAlertCircle,
+              size: 64,
+              color: Colors.red,
+            ),
             const SizedBox(height: 16),
             Text(
               'Halaman tidak ditemukan',

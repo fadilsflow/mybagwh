@@ -1,12 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
-import 'package:fashion_ecommerce/app/theme/app_colors.dart';
-import 'package:fashion_ecommerce/app/theme/app_text_styles.dart';
-import 'package:fashion_ecommerce/features/product/presentation/providers/product_provider.dart';
-import 'package:fashion_ecommerce/shared/widgets/product_card.dart';
-import 'package:fashion_ecommerce/shared/widgets/loading_indicator.dart';
-import 'package:fashion_ecommerce/shared/widgets/error_widget.dart';
+import 'package:mybagwh/app/theme/app_colors.dart';
+import 'package:mybagwh/app/theme/app_text_styles.dart';
+import 'package:mybagwh/features/product/presentation/providers/product_provider.dart';
+import 'package:mybagwh/shared/widgets/product_card.dart';
+import 'package:mybagwh/shared/widgets/loading_indicator.dart';
+import 'package:mybagwh/shared/widgets/error_widget.dart';
 import 'package:hugeicons/hugeicons.dart';
 
 class ProductListScreen extends StatefulWidget {
@@ -20,7 +20,7 @@ class ProductListScreen extends StatefulWidget {
 
 class _ProductListScreenState extends State<ProductListScreen> {
   final TextEditingController _searchController = TextEditingController();
-  final List<String> _recentSearches = ['Nike Air Force', 'Adidas Yeezy', 'Jordan Retro'];
+  final List<String> _recentSearches = ['Tote kerja', 'Crossbody', 'Backpack'];
 
   String _selectedCategoryFilter = 'All';
   String _selectedGenderFilter = 'All';
@@ -33,7 +33,7 @@ class _ProductListScreenState extends State<ProductListScreen> {
       final provider = context.read<ProductProvider>();
       if (widget.brand != null) {
         provider.setCategory(widget.brand!);
-        provider.syncFromKicksDev(query: widget.brand!);
+        provider.fetchProducts();
       } else {
         provider.resetFilters();
         provider.fetchProducts();
@@ -69,7 +69,10 @@ class _ProductListScreenState extends State<ProductListScreen> {
                 bottom: MediaQuery.of(context).viewInsets.bottom,
               ),
               child: Container(
-                padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 16),
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 20,
+                  vertical: 16,
+                ),
                 child: Column(
                   mainAxisSize: MainAxisSize.min,
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -101,29 +104,48 @@ class _ProductListScreenState extends State<ProductListScreen> {
                     Wrap(
                       spacing: 8,
                       runSpacing: 8,
-                      children: ['All', 'Nike', 'Adidas', 'Puma'].map((cat) {
-                        final isSelected = _selectedCategoryFilter == cat;
-                        return GestureDetector(
-                          onTap: () {
-                            setModalState(() => _selectedCategoryFilter = cat);
-                          },
-                          child: Container(
-                            padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 8),
-                            decoration: BoxDecoration(
-                              color: isSelected ? AppColors.primary : Colors.white,
-                              borderRadius: BorderRadius.circular(100),
-                              border: Border.all(color: AppColors.primary, width: 1.5),
-                            ),
-                            child: Text(
-                              cat,
-                              style: AppTextStyles.labelMedium.copyWith(
-                                color: isSelected ? Colors.white : AppColors.primary,
-                                fontWeight: FontWeight.bold,
+                      children:
+                          [
+                            'All',
+                            'Tote',
+                            'Handbag',
+                            'Crossbody',
+                            'Backpack',
+                          ].map((cat) {
+                            final isSelected = _selectedCategoryFilter == cat;
+                            return GestureDetector(
+                              onTap: () {
+                                setModalState(
+                                  () => _selectedCategoryFilter = cat,
+                                );
+                              },
+                              child: Container(
+                                padding: const EdgeInsets.symmetric(
+                                  horizontal: 18,
+                                  vertical: 8,
+                                ),
+                                decoration: BoxDecoration(
+                                  color: isSelected
+                                      ? AppColors.primary
+                                      : Colors.white,
+                                  borderRadius: BorderRadius.circular(100),
+                                  border: Border.all(
+                                    color: AppColors.primary,
+                                    width: 1.5,
+                                  ),
+                                ),
+                                child: Text(
+                                  cat,
+                                  style: AppTextStyles.labelMedium.copyWith(
+                                    color: isSelected
+                                        ? Colors.white
+                                        : AppColors.primary,
+                                    fontWeight: FontWeight.bold,
+                                  ),
+                                ),
                               ),
-                            ),
-                          ),
-                        );
-                      }).toList(),
+                            );
+                          }).toList(),
                     ),
                     const SizedBox(height: 20),
 
@@ -140,16 +162,26 @@ class _ProductListScreenState extends State<ProductListScreen> {
                             setModalState(() => _selectedGenderFilter = g);
                           },
                           child: Container(
-                            padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 8),
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: 18,
+                              vertical: 8,
+                            ),
                             decoration: BoxDecoration(
-                              color: isSelected ? AppColors.primary : Colors.white,
+                              color: isSelected
+                                  ? AppColors.primary
+                                  : Colors.white,
                               borderRadius: BorderRadius.circular(100),
-                              border: Border.all(color: AppColors.primary, width: 1.5),
+                              border: Border.all(
+                                color: AppColors.primary,
+                                width: 1.5,
+                              ),
                             ),
                             child: Text(
                               g,
                               style: AppTextStyles.labelMedium.copyWith(
-                                color: isSelected ? Colors.white : AppColors.primary,
+                                color: isSelected
+                                    ? Colors.white
+                                    : AppColors.primary,
                                 fontWeight: FontWeight.bold,
                               ),
                             ),
@@ -165,27 +197,35 @@ class _ProductListScreenState extends State<ProductListScreen> {
                     Wrap(
                       spacing: 8,
                       runSpacing: 8,
-                      children: [
-                        'Popular',
-                        'Newest',
-                        'Price Low-High',
-                      ].map((sort) {
+                      children: ['Popular', 'Newest', 'Price Low-High'].map((
+                        sort,
+                      ) {
                         final isSelected = _selectedSortFilter == sort;
                         return GestureDetector(
                           onTap: () {
                             setModalState(() => _selectedSortFilter = sort);
                           },
                           child: Container(
-                            padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 8),
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: 18,
+                              vertical: 8,
+                            ),
                             decoration: BoxDecoration(
-                              color: isSelected ? AppColors.primary : Colors.white,
+                              color: isSelected
+                                  ? AppColors.primary
+                                  : Colors.white,
                               borderRadius: BorderRadius.circular(100),
-                              border: Border.all(color: AppColors.primary, width: 1.5),
+                              border: Border.all(
+                                color: AppColors.primary,
+                                width: 1.5,
+                              ),
                             ),
                             child: Text(
                               sort,
                               style: AppTextStyles.labelMedium.copyWith(
-                                color: isSelected ? Colors.white : AppColors.primary,
+                                color: isSelected
+                                    ? Colors.white
+                                    : AppColors.primary,
                                 fontWeight: FontWeight.bold,
                               ),
                             ),
@@ -209,7 +249,10 @@ class _ProductListScreenState extends State<ProductListScreen> {
                             },
                             style: OutlinedButton.styleFrom(
                               minimumSize: const Size.fromHeight(52),
-                              side: const BorderSide(color: AppColors.primary, width: 2),
+                              side: const BorderSide(
+                                color: AppColors.primary,
+                                width: 2,
+                              ),
                               shape: RoundedRectangleBorder(
                                 borderRadius: BorderRadius.circular(100),
                               ),
@@ -232,7 +275,9 @@ class _ProductListScreenState extends State<ProductListScreen> {
                               if (_selectedCategoryFilter == 'All') {
                                 provider.setCategory('Semua');
                               } else {
-                                provider.setSearchQuery(_selectedCategoryFilter);
+                                provider.setSearchQuery(
+                                  _selectedCategoryFilter,
+                                );
                               }
                               Navigator.pop(context);
                             },
@@ -270,23 +315,17 @@ class _ProductListScreenState extends State<ProductListScreen> {
     if (raw.trim().isEmpty) return raw;
     final lower = raw.trim().toLowerCase();
     switch (lower) {
-      case 'nike':
-        return 'Nike';
-      case 'adidas':
-        return 'Adidas';
-      case 'jordan':
-        return 'Jordan';
-      case 'puma':
-        return 'Puma';
-      case 'converse':
-        return 'Converse';
-      case 'vans':
-        return 'Vans';
-      case 'new balance':
-      case 'new_balance':
-        return 'New Balance';
-      case 'reebok':
-        return 'Reebok';
+      case 'tote':
+        return 'Tote';
+      case 'handbag':
+        return 'Handbag';
+      case 'crossbody':
+        return 'Crossbody';
+      case 'backpack':
+        return 'Backpack';
+      case 'shoulder bag':
+      case 'shoulder_bag':
+        return 'Shoulder Bag';
       default:
         return raw[0].toUpperCase() + raw.substring(1);
     }
@@ -374,14 +413,20 @@ class _ProductListScreenState extends State<ProductListScreen> {
               _handlePop();
               context.pop();
             },
-            icon: const HugeIcon(icon: HugeIcons.strokeRoundedArrowLeft01, color: AppColors.textPrimary),
+            icon: const HugeIcon(
+              icon: HugeIcons.strokeRoundedArrowLeft01,
+              color: AppColors.textPrimary,
+            ),
           ),
           const SizedBox(width: 4),
           if (widget.brand != null) ...[
             const Spacer(),
             IconButton(
               onPressed: () => context.push('/products'),
-              icon: const HugeIcon(icon: HugeIcons.strokeRoundedSearch01, color: AppColors.textPrimary),
+              icon: const HugeIcon(
+                icon: HugeIcons.strokeRoundedSearch01,
+                color: AppColors.textPrimary,
+              ),
               tooltip: 'Search',
             ),
           ] else ...[
@@ -400,7 +445,7 @@ class _ProductListScreenState extends State<ProductListScreen> {
                     fontSize: 14,
                   ),
                   decoration: InputDecoration(
-                    hintText: 'Cari sepatu favoritmu...',
+                    hintText: 'Cari tas favoritmu...',
                     hintStyle: AppTextStyles.bodyMedium.copyWith(
                       color: AppColors.textHint,
                       fontSize: 14,
@@ -427,7 +472,9 @@ class _ProductListScreenState extends State<ProductListScreen> {
                             onPressed: () {
                               _searchController.clear();
                               setState(() {});
-                              context.read<ProductProvider>().setSearchQuery('');
+                              context.read<ProductProvider>().setSearchQuery(
+                                '',
+                              );
                             },
                           )
                         : null,
@@ -444,7 +491,10 @@ class _ProductListScreenState extends State<ProductListScreen> {
                     ),
                     focusedBorder: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(16),
-                      borderSide: const BorderSide(color: AppColors.primary, width: 1.5),
+                      borderSide: const BorderSide(
+                        color: AppColors.primary,
+                        width: 1.5,
+                      ),
                     ),
                   ),
                 ),
@@ -454,7 +504,10 @@ class _ProductListScreenState extends State<ProductListScreen> {
           ],
           IconButton(
             onPressed: _showSortFilterBottomSheet,
-            icon: const HugeIcon(icon: HugeIcons.strokeRoundedFilter, color: AppColors.primary),
+            icon: const HugeIcon(
+              icon: HugeIcons.strokeRoundedFilter,
+              color: AppColors.primary,
+            ),
             tooltip: 'Filter',
           ),
         ],
@@ -471,7 +524,10 @@ class _ProductListScreenState extends State<ProductListScreen> {
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              Text('Recent Searches', style: AppTextStyles.h3.copyWith(fontSize: 18)),
+              Text(
+                'Recent Searches',
+                style: AppTextStyles.h3.copyWith(fontSize: 18),
+              ),
               GestureDetector(
                 onTap: () {
                   setState(() => _recentSearches.clear());
@@ -497,11 +553,17 @@ class _ProductListScreenState extends State<ProductListScreen> {
                   context.read<ProductProvider>().setSearchQuery(term);
                 },
                 child: Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 14,
+                    vertical: 8,
+                  ),
                   decoration: BoxDecoration(
                     color: Colors.white,
                     borderRadius: BorderRadius.circular(100),
-                    border: Border.all(color: const Color(0xFFE9ECEF), width: 2),
+                    border: Border.all(
+                      color: const Color(0xFFE9ECEF),
+                      width: 2,
+                    ),
                   ),
                   child: Row(
                     mainAxisSize: MainAxisSize.min,
@@ -543,11 +605,11 @@ class _ProductListScreenState extends State<ProductListScreen> {
 
         String title;
         if (widget.brand != null) {
-          title = '${widget.brand!} Shoes';
+          title = '${widget.brand!} Tas';
         } else if (query.isNotEmpty) {
           title = 'Results for "$query"';
         } else {
-          title = 'Katalog Sepatu';
+          title = 'Katalog Tas';
         }
 
         return Padding(
@@ -555,10 +617,7 @@ class _ProductListScreenState extends State<ProductListScreen> {
           child: Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              Text(
-                title,
-                style: AppTextStyles.h3.copyWith(fontSize: 18),
-              ),
+              Text(title, style: AppTextStyles.h3.copyWith(fontSize: 18)),
               Text(
                 '$count found',
                 style: AppTextStyles.bodySmall.copyWith(
@@ -578,7 +637,7 @@ class _ProductListScreenState extends State<ProductListScreen> {
         if (provider.isLoading) {
           return const Padding(
             padding: EdgeInsets.all(40),
-            child: LoadingIndicator(message: 'Searching sneakers...'),
+            child: LoadingIndicator(message: 'Searching bags...'),
           );
         }
 
@@ -604,7 +663,7 @@ class _ProductListScreenState extends State<ProductListScreen> {
                     shape: BoxShape.circle,
                   ),
                   child: const HugeIcon(
-                    icon: HugeIcons.strokeRoundedRunningShoes,
+                    icon: HugeIcons.strokeRoundedShoppingBag01,
                     size: 70,
                     color: AppColors.textHint,
                   ),

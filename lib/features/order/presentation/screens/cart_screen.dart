@@ -2,29 +2,32 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:hugeicons/hugeicons.dart';
 import 'package:provider/provider.dart';
-import 'package:fashion_ecommerce/app/theme/app_colors.dart';
-import 'package:fashion_ecommerce/app/theme/app_text_styles.dart';
-import 'package:fashion_ecommerce/features/order/presentation/providers/cart_provider.dart';
-import 'package:fashion_ecommerce/core/utils/auth_helper.dart';
-import 'package:fashion_ecommerce/shared/widgets/custom_button.dart';
-import 'package:fashion_ecommerce/shared/widgets/empty_state_widget.dart';
+import 'package:mybagwh/app/theme/app_colors.dart';
+import 'package:mybagwh/app/theme/app_text_styles.dart';
+import 'package:mybagwh/features/order/presentation/providers/cart_provider.dart';
+import 'package:mybagwh/core/utils/auth_helper.dart';
+import 'package:mybagwh/shared/widgets/custom_button.dart';
+import 'package:mybagwh/shared/widgets/empty_state_widget.dart';
 
 class CartScreen extends StatelessWidget {
   final bool showBackButton;
 
-  const CartScreen({
-    super.key,
-    this.showBackButton = true,
-  });
+  const CartScreen({super.key, this.showBackButton = true});
 
   String _formatPrice(double price) {
-    return price.toStringAsFixed(0).replaceAllMapped(
+    return price
+        .toStringAsFixed(0)
+        .replaceAllMapped(
           RegExp(r'(\d{1,3})(?=(\d{3})+(?!\d))'),
           (Match m) => '${m[1]}.',
         );
   }
 
-  void _showRemoveConfirmation(BuildContext context, String productId, String productName) {
+  void _showRemoveConfirmation(
+    BuildContext context,
+    String productId,
+    String productName,
+  ) {
     showModalBottomSheet(
       context: context,
       backgroundColor: Colors.white,
@@ -66,7 +69,10 @@ class CartScreen extends StatelessWidget {
                       onPressed: () => Navigator.pop(context),
                       style: OutlinedButton.styleFrom(
                         minimumSize: const Size.fromHeight(52),
-                        side: const BorderSide(color: AppColors.primary, width: 2),
+                        side: const BorderSide(
+                          color: AppColors.primary,
+                          width: 2,
+                        ),
                         shape: RoundedRectangleBorder(
                           borderRadius: BorderRadius.circular(100),
                         ),
@@ -148,10 +154,10 @@ class CartScreen extends StatelessWidget {
           if (cart.isEmpty) {
             return EmptyStateWidget(
               title: 'Keranjang Kosong',
-              subtitle: 'Tambahkan sepatu favoritmu dari katalog',
+              subtitle: 'Tambahkan tas favoritmu dari katalog',
               icon: HugeIcons.strokeRoundedShoppingBag01,
               action: CustomButton(
-                text: 'Lihat Katalog Sepatu',
+                text: 'Lihat Katalog Tas',
                 width: 220,
                 onPressed: () => context.go('/home'),
               ),
@@ -201,15 +207,17 @@ class CartScreen extends StatelessWidget {
                                   child: Image.network(
                                     item.product.imageUrl!,
                                     fit: BoxFit.contain,
-                                    errorBuilder: (_, __, ___) => const HugeIcon(
-                                      icon: HugeIcons.strokeRoundedRunningShoes,
-                                      color: AppColors.primary,
-                                      size: 32,
-                                    ),
+                                    errorBuilder: (_, __, ___) =>
+                                        const HugeIcon(
+                                          icon: HugeIcons
+                                              .strokeRoundedShoppingBag01,
+                                          color: AppColors.primary,
+                                          size: 32,
+                                        ),
                                   ),
                                 )
                               : const HugeIcon(
-                                  icon: HugeIcons.strokeRoundedRunningShoes,
+                                  icon: HugeIcons.strokeRoundedShoppingBag01,
                                   color: AppColors.primary,
                                   size: 32,
                                 ),
@@ -222,7 +230,8 @@ class CartScreen extends StatelessWidget {
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
                               Row(
-                                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                mainAxisAlignment:
+                                    MainAxisAlignment.spaceBetween,
                                 children: [
                                   Expanded(
                                     child: Text(
@@ -276,7 +285,8 @@ class CartScreen extends StatelessWidget {
 
                               // Price & Quantity Control
                               Row(
-                                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                mainAxisAlignment:
+                                    MainAxisAlignment.spaceBetween,
                                 children: [
                                   Text(
                                     'Rp ${_formatPrice(item.product.price)}',
@@ -289,7 +299,9 @@ class CartScreen extends StatelessWidget {
                                   // Qty Pill (- 1 +)
                                   Container(
                                     padding: const EdgeInsets.symmetric(
-                                        horizontal: 12, vertical: 4),
+                                      horizontal: 12,
+                                      vertical: 4,
+                                    ),
                                     decoration: BoxDecoration(
                                       color: const Color(0xFFF7F3F2),
                                       borderRadius: BorderRadius.circular(100),
@@ -322,7 +334,8 @@ class CartScreen extends StatelessWidget {
                                         ),
                                         Padding(
                                           padding: const EdgeInsets.symmetric(
-                                              horizontal: 14),
+                                            horizontal: 14,
+                                          ),
                                           child: Text(
                                             '${item.quantity}',
                                             style: AppTextStyles.labelLarge
@@ -408,7 +421,8 @@ class CartScreen extends StatelessWidget {
                           onPressed: () {
                             AuthHelper.checkLoginAndExecute(
                               context,
-                              message: 'Silakan masuk terlebih dahulu untuk melanjutkan ke proses checkout pemesanan.',
+                              message:
+                                  'Silakan masuk terlebih dahulu untuk melanjutkan ke proses checkout pemesanan.',
                               onAuthenticated: () {
                                 context.push('/order-form');
                               },

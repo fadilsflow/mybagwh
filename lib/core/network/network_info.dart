@@ -4,7 +4,7 @@ class NetworkInfo {
   final Connectivity _connectivity;
 
   NetworkInfo({Connectivity? connectivity})
-      : _connectivity = connectivity ?? Connectivity();
+    : _connectivity = connectivity ?? Connectivity();
 
   Future<bool> get isConnected async {
     final result = await _connectivity.checkConnectivity();

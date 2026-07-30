@@ -11,16 +11,16 @@ import 'package:hugeicons/hugeicons.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:provider/provider.dart';
-import 'package:fashion_ecommerce/app/theme/app_colors.dart';
-import 'package:fashion_ecommerce/app/theme/app_text_styles.dart';
-import 'package:fashion_ecommerce/features/product/presentation/providers/product_provider.dart';
-import 'package:fashion_ecommerce/features/order/presentation/providers/cart_provider.dart';
-import 'package:fashion_ecommerce/features/order/presentation/screens/cart_screen.dart';
-import 'package:fashion_ecommerce/features/auth/presentation/providers/auth_provider.dart';
-import 'package:fashion_ecommerce/features/auth/domain/entities/user.dart';
-import 'package:fashion_ecommerce/features/product/domain/entities/product.dart';
-import 'package:fashion_ecommerce/shared/widgets/product_card.dart';
-import 'package:fashion_ecommerce/shared/widgets/loading_indicator.dart';
+import 'package:mybagwh/app/theme/app_colors.dart';
+import 'package:mybagwh/app/theme/app_text_styles.dart';
+import 'package:mybagwh/features/product/presentation/providers/product_provider.dart';
+import 'package:mybagwh/features/order/presentation/providers/cart_provider.dart';
+import 'package:mybagwh/features/order/presentation/screens/cart_screen.dart';
+import 'package:mybagwh/features/auth/presentation/providers/auth_provider.dart';
+import 'package:mybagwh/features/auth/domain/entities/user.dart';
+import 'package:mybagwh/features/product/domain/entities/product.dart';
+import 'package:mybagwh/shared/widgets/product_card.dart';
+import 'package:mybagwh/shared/widgets/loading_indicator.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -42,43 +42,43 @@ class _HomeScreenState extends State<HomeScreen> {
   final List<Map<String, dynamic>> _homeBanners = [
     {
       'discount': '25%',
-      'title': "Today's Special!",
-      'subtitle': 'Get discount for every order, only valid for today',
-      'voucherCode': 'SPECIAL25',
-      'colors': [const Color(0xFFE53935), const Color(0xFFB71C1C)],
-      'image': 'https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=600&q=80',
+      'title': 'Pilihan Hari Ini',
+      'subtitle': 'Lengkapi gaya harianmu dengan tas favorit MyBagWH',
+      'voucherCode': 'MYBAG25',
+      'colors': [const Color(0xFFBE185D), const Color(0xFF831843)],
+      'image': 'assets/images/mybagwh_handbag.png',
     },
     {
       'discount': '20%',
-      'title': 'Weekends Deals',
-      'subtitle': 'Special weekend discounts for all premium sneakers',
-      'voucherCode': 'WEEKEND20',
-      'colors': [const Color(0xFF8D6E63), const Color(0xFF4E342E)],
-      'image': 'https://images.unsplash.com/photo-1552346154-21d32810aba3?auto=format&fit=crop&w=600&q=80',
+      'title': 'Weekend Deals',
+      'subtitle': 'Harga spesial untuk koleksi tote premium',
+      'voucherCode': 'TOTE20',
+      'colors': [const Color(0xFFD97706), const Color(0xFF92400E)],
+      'image': 'assets/images/mybagwh_tote.png',
     },
     {
       'discount': '15%',
-      'title': 'New Arrivals',
-      'subtitle': 'Explore latest releases & exclusive streetwear models',
+      'title': 'Koleksi Terbaru',
+      'subtitle': 'Crossbody ringkas untuk gaya aktif dan modern',
       'voucherCode': 'NEW15',
-      'colors': [const Color(0xFF4A6572), const Color(0xFF232F34)],
-      'image': 'https://images.unsplash.com/photo-1600185365483-26d7a4cc7519?auto=format&fit=crop&w=600&q=80',
+      'colors': [const Color(0xFFEC4899), const Color(0xFF9D174D)],
+      'image': 'assets/images/mybagwh_crossbody.png',
     },
     {
       'discount': '30%',
-      'title': 'Black Friday Sale',
-      'subtitle': 'Mega discounts on all top tier brands & limited editions',
-      'voucherCode': 'BLACK30',
-      'colors': [const Color(0xFF3F51B5), const Color(0xFF1A237E)],
-      'image': 'https://images.unsplash.com/photo-1608231387042-66d1773070a5?auto=format&fit=crop&w=600&q=80',
+      'title': 'Backpack Essentials',
+      'subtitle': 'Nyaman untuk kerja, kuliah, dan perjalanan',
+      'voucherCode': 'PACK30',
+      'colors': [const Color(0xFF334155), const Color(0xFF0F172A)],
+      'image': 'assets/images/mybagwh_backpack.png',
     },
     {
       'discount': '50%',
-      'title': 'Flash Sale Exclusive',
-      'subtitle': 'Limited time half-price deal on selected catalog',
+      'title': 'Flash Sale',
+      'subtitle': 'Diskon terbatas untuk tas pilihan MyBagWH',
       'voucherCode': 'FLASH50',
-      'colors': [const Color(0xFF8E24AA), const Color(0xFF4A148C)],
-      'image': 'https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?auto=format&fit=crop&w=600&q=80',
+      'colors': [const Color(0xFFA21CAF), const Color(0xFF701A75)],
+      'image': 'assets/images/mybagwh_handbag.png',
     },
   ];
 
@@ -103,7 +103,9 @@ class _HomeScreenState extends State<HomeScreen> {
   void _startBannerAutoSlide() {
     _bannerTimer?.cancel();
     _bannerTimer = Timer.periodic(const Duration(seconds: 5), (timer) {
-      if (mounted && _currentNavIndex == 0 && _bannerPageController.hasClients) {
+      if (mounted &&
+          _currentNavIndex == 0 &&
+          _bannerPageController.hasClients) {
         final nextIndex = (_currentBannerIndex + 1) % _homeBanners.length;
         _bannerPageController.animateToPage(
           nextIndex,
@@ -166,7 +168,9 @@ class _HomeScreenState extends State<HomeScreen> {
 
   Widget _buildNavItem(int index, List<List<dynamic>> iconData, String label) {
     final isSelected = _currentNavIndex == index;
-    final cartQuantity = index == 1 ? context.watch<CartProvider>().totalQuantity : 0;
+    final cartQuantity = index == 1
+        ? context.watch<CartProvider>().totalQuantity
+        : 0;
 
     return GestureDetector(
       onTap: () {
@@ -280,7 +284,6 @@ class _HomeScreenState extends State<HomeScreen> {
                 ),
                 const Spacer(),
 
-
                 IconButton(
                   onPressed: () => context.push('/wishlist'),
                   icon: HugeIcon(
@@ -393,6 +396,20 @@ class _HomeScreenState extends State<HomeScreen> {
                           ),
                           child: Stack(
                             children: [
+                              if (index == 0)
+                                Positioned.fill(
+                                  child: ClipRRect(
+                                    borderRadius: BorderRadius.circular(24),
+                                    child: Image.asset(
+                                      'assets/images/mybagwh_hero.png',
+                                      fit: BoxFit.cover,
+                                      color: Colors.black.withValues(
+                                        alpha: 0.38,
+                                      ),
+                                      colorBlendMode: BlendMode.darken,
+                                    ),
+                                  ),
+                                ),
                               // Background Decorative Circles
                               Positioned(
                                 right: -30,
@@ -423,9 +440,15 @@ class _HomeScreenState extends State<HomeScreen> {
                               Positioned.fill(
                                 right: 135,
                                 child: Padding(
-                                  padding: const EdgeInsets.fromLTRB(20, 16, 12, 16),
+                                  padding: const EdgeInsets.fromLTRB(
+                                    20,
+                                    16,
+                                    12,
+                                    16,
+                                  ),
                                   child: Column(
-                                    crossAxisAlignment: CrossAxisAlignment.start,
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.start,
                                     mainAxisAlignment: MainAxisAlignment.center,
                                     children: [
                                       Text(
@@ -454,7 +477,9 @@ class _HomeScreenState extends State<HomeScreen> {
                                         banner['subtitle'] as String,
                                         style: TextStyle(
                                           fontSize: 11,
-                                          color: Colors.white.withValues(alpha: 0.85),
+                                          color: Colors.white.withValues(
+                                            alpha: 0.85,
+                                          ),
                                           height: 1.25,
                                         ),
                                         maxLines: 2,
@@ -462,17 +487,29 @@ class _HomeScreenState extends State<HomeScreen> {
                                       ),
                                       const SizedBox(height: 8),
                                       Container(
-                                        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 3),
+                                        padding: const EdgeInsets.symmetric(
+                                          horizontal: 10,
+                                          vertical: 3,
+                                        ),
                                         decoration: BoxDecoration(
-                                          color: Colors.white.withValues(alpha: 0.2),
-                                          borderRadius: BorderRadius.circular(20),
-                                          border: Border.all(color: Colors.white.withValues(alpha: 0.4)),
+                                          color: Colors.white.withValues(
+                                            alpha: 0.2,
+                                          ),
+                                          borderRadius: BorderRadius.circular(
+                                            20,
+                                          ),
+                                          border: Border.all(
+                                            color: Colors.white.withValues(
+                                              alpha: 0.4,
+                                            ),
+                                          ),
                                         ),
                                         child: Row(
                                           mainAxisSize: MainAxisSize.min,
                                           children: [
                                             const HugeIcon(
-                                              icon: HugeIcons.strokeRoundedTicket01,
+                                              icon: HugeIcons
+                                                  .strokeRoundedTicket01,
                                               color: Colors.white,
                                               size: 12,
                                             ),
@@ -494,7 +531,7 @@ class _HomeScreenState extends State<HomeScreen> {
                                 ),
                               ),
 
-                              // Right Floating Rotated Shoe Card
+                              // Right floating product card
                               Positioned(
                                 right: 10,
                                 top: 14,
@@ -507,7 +544,9 @@ class _HomeScreenState extends State<HomeScreen> {
                                       borderRadius: BorderRadius.circular(20),
                                       boxShadow: [
                                         BoxShadow(
-                                          color: Colors.black.withValues(alpha: 0.25),
+                                          color: Colors.black.withValues(
+                                            alpha: 0.25,
+                                          ),
                                           blurRadius: 12,
                                           offset: const Offset(0, 5),
                                         ),
@@ -515,14 +554,14 @@ class _HomeScreenState extends State<HomeScreen> {
                                     ),
                                     child: ClipRRect(
                                       borderRadius: BorderRadius.circular(20),
-                                      child: Image.network(
+                                      child: Image.asset(
                                         banner['image'] as String,
                                         fit: BoxFit.cover,
-                                        errorBuilder: (context, error, stackTrace) => Container(
+                                        errorBuilder: (_, __, ___) => Container(
                                           color: Colors.white24,
                                           child: const Center(
-                                            child: HugeIcon(
-                                              icon: HugeIcons.strokeRoundedRunningShoes,
+                                            child: Icon(
+                                              Icons.shopping_bag_outlined,
                                               color: Colors.white,
                                               size: 40,
                                             ),
@@ -552,7 +591,9 @@ class _HomeScreenState extends State<HomeScreen> {
                     width: isSelected ? 24 : 8,
                     height: 8,
                     decoration: BoxDecoration(
-                      color: isSelected ? AppColors.primary : Colors.grey.shade300,
+                      color: isSelected
+                          ? AppColors.primary
+                          : Colors.grey.shade300,
                       borderRadius: BorderRadius.circular(100),
                     ),
                   );
@@ -568,23 +609,17 @@ class _HomeScreenState extends State<HomeScreen> {
               scrollDirection: Axis.horizontal,
               padding: const EdgeInsets.symmetric(horizontal: 20),
               children: [
-                _buildBrandItem('Nike', svgAsset: 'assets/images/nike.svg'),
+                _buildBrandItem('Tote'),
                 const SizedBox(width: 16),
-                _buildBrandItem('Adidas', svgAsset: 'assets/images/adidas.svg'),
+                _buildBrandItem('Handbag'),
                 const SizedBox(width: 16),
-                _buildBrandItem('Puma', svgAsset: 'assets/images/puma.svg'),
+                _buildBrandItem('Crossbody'),
                 const SizedBox(width: 16),
-                _buildBrandItem(
-                  'Converse',
-                  svgAsset: 'assets/images/converse.svg',
-                ),
+                _buildBrandItem('Backpack'),
                 const SizedBox(width: 16),
-                _buildBrandItem(
-                  'New Balance',
-                  svgAsset: 'assets/images/new_balance.svg',
-                ),
+                _buildBrandItem('Shoulder Bag'),
                 const SizedBox(width: 16),
-                _buildBrandItem('Reebok', svgAsset: 'assets/images/reebok.svg'),
+                _buildBrandItem('Travel'),
               ],
             ),
           ),
@@ -620,14 +655,12 @@ class _HomeScreenState extends State<HomeScreen> {
               children:
                   [
                     'All',
-                    'Nike',
-                    'Adidas',
-                    'Jordan',
-                    'Puma',
-                    'Converse',
-                    'Vans',
-                    'New Balance',
-                    'Reebok',
+                    'Tote',
+                    'Handbag',
+                    'Crossbody',
+                    'Backpack',
+                    'Shoulder Bag',
+                    'Travel',
                   ].map((brand) {
                     final isSelected = _selectedBrandFilter == brand;
                     return Padding(
@@ -641,7 +674,6 @@ class _HomeScreenState extends State<HomeScreen> {
                             provider.fetchProducts();
                           } else {
                             provider.setCategory(brand);
-                            provider.syncFromKicksDev(query: brand.toLowerCase());
                           }
                         },
                         child: Container(
@@ -685,24 +717,33 @@ class _HomeScreenState extends State<HomeScreen> {
                 return const Padding(
                   padding: EdgeInsets.all(32),
                   child: Center(
-                    child: Text('Belum ada sepatu untuk kategori ini'),
+                    child: Text('Belum ada tas untuk kategori ini'),
                   ),
                 );
               }
 
               return StreamBuilder<QuerySnapshot>(
-                stream: FirebaseFirestore.instance.collection('orders').snapshots(),
+                stream: FirebaseFirestore.instance
+                    .collection('orders')
+                    .snapshots(),
                 builder: (context, ordersSnapshot) {
                   Map<String, int> salesMap = {};
-                  if (ordersSnapshot.hasData && ordersSnapshot.data!.docs.isNotEmpty) {
+                  if (ordersSnapshot.hasData &&
+                      ordersSnapshot.data!.docs.isNotEmpty) {
                     for (var doc in ordersSnapshot.data!.docs) {
                       final data = doc.data() as Map<String, dynamic>;
                       final items = (data['items'] as List?) ?? [];
                       for (var item in items) {
                         if (item is Map) {
-                          final pId = (item['product_id'] ?? item['id'] ?? '').toString();
-                          final pName = (item['product_name'] ?? item['name'] ?? '').toString();
-                          final qty = (item['quantity'] as num?)?.toInt() ?? (item['qty'] as num?)?.toInt() ?? 1;
+                          final pId = (item['product_id'] ?? item['id'] ?? '')
+                              .toString();
+                          final pName =
+                              (item['product_name'] ?? item['name'] ?? '')
+                                  .toString();
+                          final qty =
+                              (item['quantity'] as num?)?.toInt() ??
+                              (item['qty'] as num?)?.toInt() ??
+                              1;
                           if (pId.isNotEmpty) {
                             salesMap[pId] = (salesMap[pId] ?? 0) + qty;
                           }
@@ -716,8 +757,14 @@ class _HomeScreenState extends State<HomeScreen> {
 
                   var sortedProducts = List<Product>.from(products);
                   sortedProducts.sort((a, b) {
-                    final salesA = (salesMap[a.id] ?? 0) + (salesMap[a.name] ?? 0) + a.soldCount;
-                    final salesB = (salesMap[b.id] ?? 0) + (salesMap[b.name] ?? 0) + b.soldCount;
+                    final salesA =
+                        (salesMap[a.id] ?? 0) +
+                        (salesMap[a.name] ?? 0) +
+                        a.soldCount;
+                    final salesB =
+                        (salesMap[b.id] ?? 0) +
+                        (salesMap[b.name] ?? 0) +
+                        b.soldCount;
                     final salesCompare = salesB.compareTo(salesA);
                     if (salesCompare != 0) return salesCompare;
                     return b.rating.compareTo(a.rating);
@@ -727,12 +774,13 @@ class _HomeScreenState extends State<HomeScreen> {
                     shrinkWrap: true,
                     physics: const NeverScrollableScrollPhysics(),
                     padding: const EdgeInsets.symmetric(horizontal: 20),
-                    gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-                      crossAxisCount: 2,
-                      childAspectRatio: 0.65,
-                      crossAxisSpacing: 16,
-                      mainAxisSpacing: 16,
-                    ),
+                    gridDelegate:
+                        const SliverGridDelegateWithFixedCrossAxisCount(
+                          crossAxisCount: 2,
+                          childAspectRatio: 0.65,
+                          crossAxisSpacing: 16,
+                          mainAxisSpacing: 16,
+                        ),
                     itemCount: sortedProducts.length,
                     itemBuilder: (context, index) {
                       final product = sortedProducts[index];
@@ -752,11 +800,18 @@ class _HomeScreenState extends State<HomeScreen> {
     );
   }
 
-  Widget _buildBrandItem(String label, {String? svgAsset, List<List<dynamic>>? icon}) {
+  Widget _buildBrandItem(
+    String label, {
+    String? svgAsset,
+    List<List<dynamic>>? icon,
+  }) {
     return GestureDetector(
       onTap: () async {
         final provider = context.read<ProductProvider>();
-        await context.push('/products/brand/${label.toLowerCase()}', extra: label);
+        await context.push(
+          '/products/brand/${label.toLowerCase()}',
+          extra: label,
+        );
         if (mounted) {
           setState(() => _selectedBrandFilter = 'All');
           provider.resetFilters();
@@ -772,7 +827,7 @@ class _HomeScreenState extends State<HomeScreen> {
               color: Color(0xFFF1EDEC),
               shape: BoxShape.circle,
             ),
-                    child: svgAsset != null
+            child: svgAsset != null
                 ? SvgPicture.asset(
                     svgAsset,
                     colorFilter: const ColorFilter.mode(
@@ -785,7 +840,11 @@ class _HomeScreenState extends State<HomeScreen> {
                       size: 24,
                     ),
                   )
-                : HugeIcon(icon: icon ?? HugeIcons.strokeRoundedSwatch, color: AppColors.primary, size: 26),
+                : HugeIcon(
+                    icon: icon ?? HugeIcons.strokeRoundedSwatch,
+                    color: AppColors.primary,
+                    size: 26,
+                  ),
           ),
           const SizedBox(height: 6),
           Text(
@@ -882,7 +941,7 @@ class _HomeScreenState extends State<HomeScreen> {
             Text(
               isCompletedFilter
                   ? 'Pesanan yang telah selesai akan tampil di sini'
-                  : 'Pesanan aktif sepatu Anda akan muncul di sini',
+                  : 'Pesanan aktif tas Anda akan muncul di sini',
               style: AppTextStyles.bodyMedium.copyWith(
                 color: AppColors.textSecondary,
               ),
@@ -919,21 +978,31 @@ class _HomeScreenState extends State<HomeScreen> {
         // Filter pesanan hanya untuk user yang sedang login (kecuali admin)
         final userDocs = allDocs.where((doc) {
           final data = doc.data() as Map<String, dynamic>;
-          final docUserEmail = (data['user_email'] ?? '').toString().trim().toLowerCase();
+          final docUserEmail = (data['user_email'] ?? '')
+              .toString()
+              .trim()
+              .toLowerCase();
           final docUserId = (data['user_id'] ?? '').toString();
-          final customerName = (data['customer_name'] ?? '').toString().trim().toLowerCase();
+          final customerName = (data['customer_name'] ?? '')
+              .toString()
+              .trim()
+              .toLowerCase();
 
           // Admin dapat melihat seluruh order
           if (auth.isAdmin) return true;
 
           // Customer biasa hanya melihat order miliknya
-          if (userEmail != null && userEmail.isNotEmpty && docUserEmail == userEmail) {
+          if (userEmail != null &&
+              userEmail.isNotEmpty &&
+              docUserEmail == userEmail) {
             return true;
           }
           if (userId != null && userId.isNotEmpty && docUserId == userId) {
             return true;
           }
-          if (user != null && customerName.isNotEmpty && customerName == user.name.trim().toLowerCase()) {
+          if (user != null &&
+              customerName.isNotEmpty &&
+              customerName == user.name.trim().toLowerCase()) {
             return true;
           }
 
@@ -941,7 +1010,8 @@ class _HomeScreenState extends State<HomeScreen> {
         }).toList();
 
         final filteredDocs = userDocs.where((doc) {
-          final status = (doc.data() as Map<String, dynamic>)['status'] ?? 'Baru';
+          final status =
+              (doc.data() as Map<String, dynamic>)['status'] ?? 'Baru';
           if (isCompletedFilter) {
             return status == 'Selesai';
           } else {
@@ -964,8 +1034,8 @@ class _HomeScreenState extends State<HomeScreen> {
             final totalPrice = (data['total_price'] as num?)?.toDouble() ?? 0;
             final items = (data['items'] as List?) ?? [];
             final firstItemName = items.isNotEmpty
-                ? (items.first['product_name'] ?? 'Sepatu')
-                : 'Sepatu Authentic';
+                ? (items.first['product_name'] ?? 'Tas')
+                : 'Tas Authentic';
             final String? firstItemImg = items.isNotEmpty
                 ? (items.first['image_url'] ?? items.first['imageUrl'])
                 : null;
@@ -995,7 +1065,9 @@ class _HomeScreenState extends State<HomeScreen> {
                       color: const Color(0xFFF7F3F2),
                       borderRadius: BorderRadius.circular(16),
                     ),
-                    child: (firstItemImg != null && firstItemImg.toString().trim().isNotEmpty)
+                    child:
+                        (firstItemImg != null &&
+                            firstItemImg.toString().trim().isNotEmpty)
                         ? ColorFiltered(
                             colorFilter: const ColorFilter.mode(
                               Color(0xFFF7F3F2),
@@ -1005,14 +1077,14 @@ class _HomeScreenState extends State<HomeScreen> {
                               firstItemImg.toString(),
                               fit: BoxFit.contain,
                               errorBuilder: (_, __, ___) => const HugeIcon(
-                                icon: HugeIcons.strokeRoundedRunningShoes,
+                                icon: HugeIcons.strokeRoundedShoppingBag01,
                                 color: AppColors.primary,
                                 size: 36,
                               ),
                             ),
                           )
                         : const HugeIcon(
-                            icon: HugeIcons.strokeRoundedRunningShoes,
+                            icon: HugeIcons.strokeRoundedShoppingBag01,
                             color: AppColors.primary,
                             size: 36,
                           ),
@@ -1040,9 +1112,14 @@ class _HomeScreenState extends State<HomeScreen> {
                             if (items.length > 1) ...[
                               const SizedBox(width: 6),
                               Container(
-                                padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
+                                padding: const EdgeInsets.symmetric(
+                                  horizontal: 8,
+                                  vertical: 2,
+                                ),
                                 decoration: BoxDecoration(
-                                  color: AppColors.primary.withValues(alpha: 0.1),
+                                  color: AppColors.primary.withValues(
+                                    alpha: 0.1,
+                                  ),
                                   borderRadius: BorderRadius.circular(12),
                                 ),
                                 child: Text(
@@ -1059,7 +1136,9 @@ class _HomeScreenState extends State<HomeScreen> {
                         ),
                         const SizedBox(height: 4),
                         Text(
-                          items.length > 1 ? '${items.length} Barang Dipesan' : 'Size: 42 | Color: Black',
+                          items.length > 1
+                              ? '${items.length} Barang Dipesan'
+                              : 'Size: 42 | Color: Black',
                           style: AppTextStyles.caption.copyWith(
                             color: AppColors.textSecondary,
                             fontSize: 12,
@@ -1091,7 +1170,8 @@ class _HomeScreenState extends State<HomeScreen> {
                             if (items.length > 1) ...[
                               const SizedBox(width: 10),
                               GestureDetector(
-                                onTap: () => _showAllOrderProductsSheet(context, data),
+                                onTap: () =>
+                                    _showAllOrderProductsSheet(context, data),
                                 child: const Text(
                                   'Lihat Produk',
                                   style: TextStyle(
@@ -1121,12 +1201,20 @@ class _HomeScreenState extends State<HomeScreen> {
                               Row(
                                 children: [
                                   OutlinedButton(
-                                    onPressed: () => context.push('/order-tracking/$docId'),
+                                    onPressed: () =>
+                                        context.push('/order-tracking/$docId'),
                                     style: OutlinedButton.styleFrom(
-                                      side: const BorderSide(color: AppColors.primary),
-                                      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+                                      side: const BorderSide(
+                                        color: AppColors.primary,
+                                      ),
+                                      padding: const EdgeInsets.symmetric(
+                                        horizontal: 12,
+                                        vertical: 6,
+                                      ),
                                       shape: RoundedRectangleBorder(
-                                        borderRadius: BorderRadius.circular(100),
+                                        borderRadius: BorderRadius.circular(
+                                          100,
+                                        ),
                                       ),
                                     ),
                                     child: const Text(
@@ -1140,12 +1228,18 @@ class _HomeScreenState extends State<HomeScreen> {
                                   ),
                                   const SizedBox(width: 6),
                                   ElevatedButton(
-                                    onPressed: () => context.push('/order-tracking/$docId'),
+                                    onPressed: () =>
+                                        context.push('/order-tracking/$docId'),
                                     style: ElevatedButton.styleFrom(
                                       backgroundColor: AppColors.primary,
-                                      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+                                      padding: const EdgeInsets.symmetric(
+                                        horizontal: 12,
+                                        vertical: 6,
+                                      ),
                                       shape: RoundedRectangleBorder(
-                                        borderRadius: BorderRadius.circular(100),
+                                        borderRadius: BorderRadius.circular(
+                                          100,
+                                        ),
                                       ),
                                     ),
                                     child: const Text(
@@ -1197,7 +1291,10 @@ class _HomeScreenState extends State<HomeScreen> {
     );
   }
 
-  void _showAllOrderProductsSheet(BuildContext context, Map<String, dynamic> data) {
+  void _showAllOrderProductsSheet(
+    BuildContext context,
+    Map<String, dynamic> data,
+  ) {
     final items = (data['items'] as List?) ?? [];
     final status = data['status'] ?? 'Baru';
 
@@ -1239,7 +1336,10 @@ class _HomeScreenState extends State<HomeScreen> {
                         style: AppTextStyles.h2.copyWith(fontSize: 20),
                       ),
                       Container(
-                        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 10,
+                          vertical: 4,
+                        ),
                         decoration: BoxDecoration(
                           color: AppColors.primary.withValues(alpha: 0.1),
                           borderRadius: BorderRadius.circular(8),
@@ -1265,8 +1365,9 @@ class _HomeScreenState extends State<HomeScreen> {
                       separatorBuilder: (_, __) => const Divider(height: 24),
                       itemBuilder: (context, idx) {
                         final item = items[idx] as Map<String, dynamic>;
-                        final name = item['product_name'] ?? 'Sepatu Authentic';
-                        final price = (item['price'] as num?)?.toDouble() ?? 0.0;
+                        final name = item['product_name'] ?? 'Tas Authentic';
+                        final price =
+                            (item['price'] as num?)?.toDouble() ?? 0.0;
                         final qty = (item['quantity'] as num?)?.toInt() ?? 1;
                         final img = item['image_url'] ?? item['imageUrl'];
 
@@ -1289,15 +1390,18 @@ class _HomeScreenState extends State<HomeScreen> {
                                       child: Image.network(
                                         img.toString(),
                                         fit: BoxFit.contain,
-                                        errorBuilder: (_, __, ___) => const HugeIcon(
-                                          icon: HugeIcons.strokeRoundedRunningShoes,
-                                          color: AppColors.primary,
-                                          size: 32,
-                                        ),
+                                        errorBuilder: (_, __, ___) =>
+                                            const HugeIcon(
+                                              icon: HugeIcons
+                                                  .strokeRoundedShoppingBag01,
+                                              color: AppColors.primary,
+                                              size: 32,
+                                            ),
                                       ),
                                     )
                                   : const HugeIcon(
-                                      icon: HugeIcons.strokeRoundedRunningShoes,
+                                      icon:
+                                          HugeIcons.strokeRoundedShoppingBag01,
                                       color: AppColors.primary,
                                       size: 32,
                                     ),
@@ -1370,7 +1474,10 @@ class _HomeScreenState extends State<HomeScreen> {
 
                 // 2. Profile User Info Card (Stitch style)
                 Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 24),
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 24,
+                    vertical: 24,
+                  ),
                   child: Column(
                     children: [
                       GestureDetector(
@@ -1416,13 +1523,17 @@ class _HomeScreenState extends State<HomeScreen> {
 
                 // 3. Settings List
                 Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 12),
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 24,
+                    vertical: 12,
+                  ),
                   child: Column(
                     children: [
                       _buildSettingsItem(
                         icon: HugeIcons.strokeRoundedUser,
                         title: 'Edit Profile',
-                        onTap: () => _showEditProfileDialog(context, auth, user.name),
+                        onTap: () =>
+                            _showEditProfileDialog(context, auth, user.name),
                       ),
                       _buildSettingsItem(
                         icon: HugeIcons.strokeRoundedLocation01,
@@ -1500,10 +1611,10 @@ class _HomeScreenState extends State<HomeScreen> {
                   ),
                 ),
                 const SizedBox(height: 20),
-                Text('Kixora Sneakers', style: AppTextStyles.h3),
+                Text('MyBagWH', style: AppTextStyles.h3),
                 const SizedBox(height: 8),
                 Text(
-                  'Login atau daftar akun untuk kemudahan memesan sepatu favoritmu',
+                  'Login atau daftar akun untuk kemudahan memesan tas favoritmu',
                   style: AppTextStyles.bodyMedium.copyWith(
                     color: AppColors.textSecondary,
                   ),
@@ -1523,7 +1634,9 @@ class _HomeScreenState extends State<HomeScreen> {
                   width: 220,
                   child: OutlinedButton.icon(
                     onPressed: () => context.push('/register'),
-                    icon: const HugeIcon(icon: HugeIcons.strokeRoundedUserAdd01),
+                    icon: const HugeIcon(
+                      icon: HugeIcons.strokeRoundedUserAdd01,
+                    ),
                     label: const Text('Daftar Akun Baru'),
                   ),
                 ),
@@ -1535,20 +1648,28 @@ class _HomeScreenState extends State<HomeScreen> {
     );
   }
 
-  void _showEditProfileDialog(BuildContext context, AuthProvider auth, String currentName) {
+  void _showEditProfileDialog(
+    BuildContext context,
+    AuthProvider auth,
+    String currentName,
+  ) {
     final controller = TextEditingController(text: currentName);
     showDialog(
       context: context,
       builder: (context) {
         return AlertDialog(
-          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(20),
+          ),
           title: Text('Edit Nama Profil', style: AppTextStyles.h3),
           content: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
               Text(
-                'Ubah nama tampilan profil Anda di Kixora Sneakers.',
-                style: AppTextStyles.bodyMedium.copyWith(color: AppColors.textSecondary),
+                'Ubah nama tampilan profil Anda di MyBagWH.',
+                style: AppTextStyles.bodyMedium.copyWith(
+                  color: AppColors.textSecondary,
+                ),
               ),
               const SizedBox(height: 16),
               TextField(
@@ -1560,7 +1681,10 @@ class _HomeScreenState extends State<HomeScreen> {
                   ),
                   focusedBorder: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(12),
-                    borderSide: const BorderSide(color: AppColors.primary, width: 2),
+                    borderSide: const BorderSide(
+                      color: AppColors.primary,
+                      width: 2,
+                    ),
                   ),
                 ),
               ),
@@ -1569,7 +1693,10 @@ class _HomeScreenState extends State<HomeScreen> {
           actions: [
             TextButton(
               onPressed: () => Navigator.pop(context),
-              child: const Text('Batal', style: TextStyle(color: AppColors.textSecondary)),
+              child: const Text(
+                'Batal',
+                style: TextStyle(color: AppColors.textSecondary),
+              ),
             ),
             ElevatedButton(
               onPressed: () async {
@@ -1589,9 +1716,14 @@ class _HomeScreenState extends State<HomeScreen> {
               },
               style: ElevatedButton.styleFrom(
                 backgroundColor: AppColors.primary,
-                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(12),
+                ),
               ),
-              child: const Text('Simpan', style: TextStyle(color: Colors.white)),
+              child: const Text(
+                'Simpan',
+                style: TextStyle(color: Colors.white),
+              ),
             ),
           ],
         );
@@ -1633,10 +1765,7 @@ class _HomeScreenState extends State<HomeScreen> {
         shape: BoxShape.circle,
         border: Border.all(color: Colors.grey.shade200, width: 2),
         image: avatarImage != null
-            ? DecorationImage(
-                image: avatarImage,
-                fit: BoxFit.cover,
-              )
+            ? DecorationImage(image: avatarImage, fit: BoxFit.cover)
             : null,
       ),
       child: avatarImage == null
@@ -1688,7 +1817,10 @@ class _HomeScreenState extends State<HomeScreen> {
                       color: AppColors.primary,
                     ),
                   ),
-                  title: const Text('Pilih dari Galeri HP', style: TextStyle(fontWeight: FontWeight.bold)),
+                  title: const Text(
+                    'Pilih dari Galeri HP',
+                    style: TextStyle(fontWeight: FontWeight.bold),
+                  ),
                   subtitle: const Text('Buka galeri foto perangkat Anda'),
                   onTap: () {
                     Navigator.pop(context);
@@ -1708,15 +1840,20 @@ class _HomeScreenState extends State<HomeScreen> {
                       color: AppColors.primary,
                     ),
                   ),
-                  title: const Text('Ambil Foto Kamera', style: TextStyle(fontWeight: FontWeight.bold)),
+                  title: const Text(
+                    'Ambil Foto Kamera',
+                    style: TextStyle(fontWeight: FontWeight.bold),
+                  ),
                   subtitle: const Text('Gunakan kamera smartphone'),
                   onTap: () {
                     Navigator.pop(context);
                     _pickProfileImage(context, auth, ImageSource.camera);
                   },
                 ),
-                if ((_localAvatarPath != null && _localAvatarPath!.isNotEmpty) ||
-                    (auth.user?.photoUrl != null && auth.user!.photoUrl!.isNotEmpty)) ...[
+                if ((_localAvatarPath != null &&
+                        _localAvatarPath!.isNotEmpty) ||
+                    (auth.user?.photoUrl != null &&
+                        auth.user!.photoUrl!.isNotEmpty)) ...[
                   const SizedBox(height: 8),
                   ListTile(
                     leading: Container(
@@ -1730,7 +1867,13 @@ class _HomeScreenState extends State<HomeScreen> {
                         color: AppColors.error,
                       ),
                     ),
-                    title: const Text('Hapus Foto Profil', style: TextStyle(color: AppColors.error, fontWeight: FontWeight.bold)),
+                    title: const Text(
+                      'Hapus Foto Profil',
+                      style: TextStyle(
+                        color: AppColors.error,
+                        fontWeight: FontWeight.bold,
+                      ),
+                    ),
                     subtitle: const Text('Kembali ke foto profil bawaan'),
                     onTap: () async {
                       Navigator.pop(context);
@@ -1759,7 +1902,11 @@ class _HomeScreenState extends State<HomeScreen> {
     );
   }
 
-  Future<void> _pickProfileImage(BuildContext context, AuthProvider auth, ImageSource source) async {
+  Future<void> _pickProfileImage(
+    BuildContext context,
+    AuthProvider auth,
+    ImageSource source,
+  ) async {
     final messenger = ScaffoldMessenger.of(context);
 
     try {
@@ -1862,16 +2009,20 @@ class _HomeScreenState extends State<HomeScreen> {
                 ),
               ),
               const SizedBox(height: 24),
-              Text('Kebijakan Privasi Kixora Sneakers', style: AppTextStyles.h2),
+              Text('Kebijakan Privasi MyBagWH', style: AppTextStyles.h2),
               const SizedBox(height: 16),
               Text(
-                'Privasi Anda adalah prioritas kami. Di Kixora Sneakers, kami berkomitmen untuk melindungi informasi pribadi Anda.',
-                style: AppTextStyles.bodyMedium.copyWith(fontWeight: FontWeight.bold),
+                'Privasi Anda adalah prioritas kami. Di MyBagWH, kami berkomitmen untuk melindungi informasi pribadi Anda.',
+                style: AppTextStyles.bodyMedium.copyWith(
+                  fontWeight: FontWeight.bold,
+                ),
               ),
               const SizedBox(height: 12),
               Text(
                 'Kami hanya mengambil koordinat GPS perangkat Anda untuk keperluan pengiriman pesanan yang presisi dan melacak pengantaran kurir. Informasi Anda dienkripsi dengan aman dan tidak akan pernah dibagikan kepada pihak ketiga.',
-                style: AppTextStyles.bodyMedium.copyWith(color: AppColors.textSecondary),
+                style: AppTextStyles.bodyMedium.copyWith(
+                  color: AppColors.textSecondary,
+                ),
               ),
               const SizedBox(height: 24),
               ElevatedButton(
@@ -1879,9 +2030,17 @@ class _HomeScreenState extends State<HomeScreen> {
                 style: ElevatedButton.styleFrom(
                   minimumSize: const Size.fromHeight(50),
                   backgroundColor: AppColors.primary,
-                  shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(100)),
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(100),
+                  ),
                 ),
-                child: const Text('Saya Mengerti', style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold)),
+                child: const Text(
+                  'Saya Mengerti',
+                  style: TextStyle(
+                    color: Colors.white,
+                    fontWeight: FontWeight.bold,
+                  ),
+                ),
               ),
             ],
           ),
@@ -1918,29 +2077,47 @@ class _HomeScreenState extends State<HomeScreen> {
               Text('Customer Care & Help Center', style: AppTextStyles.h2),
               const SizedBox(height: 16),
               Text(
-                'Butuh bantuan dengan pesanan sepatu Anda?',
-                style: AppTextStyles.bodyMedium.copyWith(fontWeight: FontWeight.bold),
+                'Butuh bantuan dengan pesanan tas Anda?',
+                style: AppTextStyles.bodyMedium.copyWith(
+                  fontWeight: FontWeight.bold,
+                ),
               ),
               const SizedBox(height: 12),
               Row(
                 children: [
-                  const HugeIcon(icon: HugeIcons.strokeRoundedCall, color: AppColors.primary, size: 20),
+                  const HugeIcon(
+                    icon: HugeIcons.strokeRoundedCall,
+                    color: AppColors.primary,
+                    size: 20,
+                  ),
                   const SizedBox(width: 12),
-                  Text('WhatsApp CS: 0812-3456-7890', style: AppTextStyles.bodyMedium),
+                  Text(
+                    'WhatsApp CS: 0812-3456-7890',
+                    style: AppTextStyles.bodyMedium,
+                  ),
                 ],
               ),
               const SizedBox(height: 8),
               Row(
                 children: [
-                  const HugeIcon(icon: HugeIcons.strokeRoundedMailAtSign01, color: AppColors.primary, size: 20),
+                  const HugeIcon(
+                    icon: HugeIcons.strokeRoundedMailAtSign01,
+                    color: AppColors.primary,
+                    size: 20,
+                  ),
                   const SizedBox(width: 12),
-                  Text('Email: support@kixora.com', style: AppTextStyles.bodyMedium),
+                  Text(
+                    'Email: support@mybagwh.com',
+                    style: AppTextStyles.bodyMedium,
+                  ),
                 ],
               ),
               const SizedBox(height: 16),
               Text(
-                'Semua produk yang dijual di aplikasi Kixora Sneakers dijamin 100% Original & Authentic langsung terintegrasi dengan KicksDB Catalog.',
-                style: AppTextStyles.caption.copyWith(color: AppColors.textSecondary),
+                'Semua tas MyBagWH dikurasi berdasarkan kualitas material, fungsi, dan detail produk yang transparan.',
+                style: AppTextStyles.caption.copyWith(
+                  color: AppColors.textSecondary,
+                ),
               ),
               const SizedBox(height: 24),
               ElevatedButton(
@@ -1948,9 +2125,17 @@ class _HomeScreenState extends State<HomeScreen> {
                 style: ElevatedButton.styleFrom(
                   minimumSize: const Size.fromHeight(50),
                   backgroundColor: AppColors.primary,
-                  shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(100)),
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(100),
+                  ),
                 ),
-                child: const Text('Tutup', style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold)),
+                child: const Text(
+                  'Tutup',
+                  style: TextStyle(
+                    color: Colors.white,
+                    fontWeight: FontWeight.bold,
+                  ),
+                ),
               ),
             ],
           ),
@@ -1964,16 +2149,23 @@ class _HomeScreenState extends State<HomeScreen> {
       context: context,
       builder: (context) {
         return AlertDialog(
-          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(20),
+          ),
           title: Text('Konfirmasi Logout', style: AppTextStyles.h3),
           content: Text(
             'Apakah Anda yakin ingin keluar dari akun Anda?',
-            style: AppTextStyles.bodyMedium.copyWith(color: AppColors.textSecondary),
+            style: AppTextStyles.bodyMedium.copyWith(
+              color: AppColors.textSecondary,
+            ),
           ),
           actions: [
             TextButton(
               onPressed: () => Navigator.pop(context),
-              child: const Text('Batal', style: TextStyle(color: AppColors.textSecondary)),
+              child: const Text(
+                'Batal',
+                style: TextStyle(color: AppColors.textSecondary),
+              ),
             ),
             ElevatedButton(
               onPressed: () async {
@@ -1993,9 +2185,14 @@ class _HomeScreenState extends State<HomeScreen> {
               },
               style: ElevatedButton.styleFrom(
                 backgroundColor: AppColors.error,
-                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(12),
+                ),
               ),
-              child: const Text('Keluar', style: TextStyle(color: Colors.white)),
+              child: const Text(
+                'Keluar',
+                style: TextStyle(color: Colors.white),
+              ),
             ),
           ],
         );
@@ -2049,7 +2246,10 @@ class _HomeScreenState extends State<HomeScreen> {
     );
   }
 
-  void _showHomePromoDetailSheet(BuildContext context, Map<String, dynamic> banner) {
+  void _showHomePromoDetailSheet(
+    BuildContext context,
+    Map<String, dynamic> banner,
+  ) {
     final colors = banner['colors'] as List<Color>;
     final voucherCode = banner['voucherCode'] as String;
     final discount = banner['discount'] as String;
@@ -2183,10 +2383,7 @@ class _HomeScreenState extends State<HomeScreen> {
                           ),
                           child: ClipRRect(
                             borderRadius: BorderRadius.circular(16),
-                            child: Image.network(
-                              image,
-                              fit: BoxFit.cover,
-                            ),
+                            child: Image.network(image, fit: BoxFit.cover),
                           ),
                         ),
                       ),
@@ -2199,22 +2396,35 @@ class _HomeScreenState extends State<HomeScreen> {
               Text('Detail Promo & Syarat Ketentuan', style: AppTextStyles.h3),
               const SizedBox(height: 8),
               Text(
-                'Gunakan voucher diskon $discount ini untuk menghemat transaksi pembelian sepatu impian Anda.',
-                style: AppTextStyles.bodyMedium.copyWith(color: AppColors.textSecondary),
+                'Gunakan voucher diskon $discount ini untuk menghemat transaksi pembelian tas impian Anda.',
+                style: AppTextStyles.bodyMedium.copyWith(
+                  color: AppColors.textSecondary,
+                ),
               ),
               const SizedBox(height: 12),
-              _buildHomeTnCItem('Diskon $discount berlaku untuk semua katalog sepatu.'),
-              _buildHomeTnCItem('Masukkan kode "$voucherCode" pada halaman pesanan.'),
-              _buildHomeTnCItem('Voucher aktif & dapat langsung digunakan hari ini.'),
+              _buildHomeTnCItem(
+                'Diskon $discount berlaku untuk semua katalog tas.',
+              ),
+              _buildHomeTnCItem(
+                'Masukkan kode "$voucherCode" pada halaman pesanan.',
+              ),
+              _buildHomeTnCItem(
+                'Voucher aktif & dapat langsung digunakan hari ini.',
+              ),
               const SizedBox(height: 20),
 
               // Voucher Code Container & Salin Button
               Container(
-                padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 16,
+                  vertical: 12,
+                ),
                 decoration: BoxDecoration(
                   color: AppColors.surfaceVariant.withValues(alpha: 0.5),
                   borderRadius: BorderRadius.circular(16),
-                  border: Border.all(color: AppColors.primary.withValues(alpha: 0.2)),
+                  border: Border.all(
+                    color: AppColors.primary.withValues(alpha: 0.2),
+                  ),
                 ),
                 child: Row(
                   children: [
@@ -2252,7 +2462,9 @@ class _HomeScreenState extends State<HomeScreen> {
                         ScaffoldMessenger.of(context).hideCurrentSnackBar();
                         ScaffoldMessenger.of(context).showSnackBar(
                           SnackBar(
-                            content: Text('🎟️ Kode Voucher "$voucherCode" berhasil disalin!'),
+                            content: Text(
+                              '🎟️ Kode Voucher "$voucherCode" berhasil disalin!',
+                            ),
                             backgroundColor: AppColors.success,
                             duration: const Duration(seconds: 2),
                           ),
@@ -2266,12 +2478,21 @@ class _HomeScreenState extends State<HomeScreen> {
                       ),
                       label: const Text(
                         'Salin Kode',
-                        style: TextStyle(color: Colors.white, fontSize: 12, fontWeight: FontWeight.bold),
+                        style: TextStyle(
+                          color: Colors.white,
+                          fontSize: 12,
+                          fontWeight: FontWeight.bold,
+                        ),
                       ),
                       style: ElevatedButton.styleFrom(
                         backgroundColor: AppColors.primary,
-                        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
-                        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(12),
+                        ),
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 12,
+                          vertical: 8,
+                        ),
                       ),
                     ),
                   ],
@@ -2288,17 +2509,26 @@ class _HomeScreenState extends State<HomeScreen> {
                     context.push('/products');
                   },
                   icon: const HugeIcon(
-                    icon: HugeIcons.strokeRoundedRunningShoes,
+                    icon: HugeIcons.strokeRoundedShoppingBag01,
                     color: AppColors.primary,
                     size: 20,
                   ),
                   label: const Text(
                     'Gunakan Promo & Belanja Sekarang',
-                    style: TextStyle(color: AppColors.primary, fontWeight: FontWeight.bold, fontSize: 14),
+                    style: TextStyle(
+                      color: AppColors.primary,
+                      fontWeight: FontWeight.bold,
+                      fontSize: 14,
+                    ),
                   ),
                   style: OutlinedButton.styleFrom(
-                    side: const BorderSide(color: AppColors.primary, width: 1.5),
-                    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(100)),
+                    side: const BorderSide(
+                      color: AppColors.primary,
+                      width: 1.5,
+                    ),
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(100),
+                    ),
                   ),
                 ),
               ),
@@ -2315,11 +2545,20 @@ class _HomeScreenState extends State<HomeScreen> {
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const Text('• ', style: TextStyle(fontWeight: FontWeight.bold, color: AppColors.primary)),
+          const Text(
+            '• ',
+            style: TextStyle(
+              fontWeight: FontWeight.bold,
+              color: AppColors.primary,
+            ),
+          ),
           Expanded(
             child: Text(
               text,
-              style: AppTextStyles.caption.copyWith(color: AppColors.textSecondary, fontSize: 12),
+              style: AppTextStyles.caption.copyWith(
+                color: AppColors.textSecondary,
+                fontSize: 12,
+              ),
             ),
           ),
         ],

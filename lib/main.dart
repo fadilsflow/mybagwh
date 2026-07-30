@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:firebase_core/firebase_core.dart';
-import 'package:fashion_ecommerce/app/app.dart';
-import 'package:fashion_ecommerce/firebase_options.dart';
-import 'package:fashion_ecommerce/core/database/seed_data.dart';
+import 'package:mybagwh/app/app.dart';
+import 'package:mybagwh/firebase_options.dart';
+import 'package:mybagwh/core/database/seed_data.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -16,9 +16,7 @@ void main() async {
   }
 
   // Initialize Firebase with generated options
-  await Firebase.initializeApp(
-    options: DefaultFirebaseOptions.currentPlatform,
-  );
+  await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
 
   // Auto seed data jika Firestore masih kosong
   try {

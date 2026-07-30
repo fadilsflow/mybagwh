@@ -2,11 +2,11 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:hugeicons/hugeicons.dart';
 import 'package:lottie/lottie.dart';
-import 'package:fashion_ecommerce/app/theme/app_colors.dart';
-import 'package:fashion_ecommerce/app/theme/app_text_styles.dart';
-import 'package:fashion_ecommerce/core/utils/receipt_helper.dart';
-import 'package:fashion_ecommerce/features/order/domain/entities/order.dart' as entity;
-import 'package:fashion_ecommerce/shared/widgets/custom_button.dart';
+import 'package:mybagwh/app/theme/app_colors.dart';
+import 'package:mybagwh/app/theme/app_text_styles.dart';
+import 'package:mybagwh/core/utils/receipt_helper.dart';
+import 'package:mybagwh/features/order/domain/entities/order.dart' as entity;
+import 'package:mybagwh/shared/widgets/custom_button.dart';
 
 class OrderSuccessScreen extends StatelessWidget {
   final entity.Order? order;
@@ -14,7 +14,9 @@ class OrderSuccessScreen extends StatelessWidget {
   const OrderSuccessScreen({super.key, this.order});
 
   String _formatPrice(double price) {
-    return price.toStringAsFixed(0).replaceAllMapped(
+    return price
+        .toStringAsFixed(0)
+        .replaceAllMapped(
           RegExp(r'(\d{1,3})(?=(\d{3})+(?!\d))'),
           (Match m) => '${m[1]}.',
         );
@@ -28,7 +30,7 @@ class OrderSuccessScreen extends StatelessWidget {
         : (orderId.isNotEmpty ? orderId.toUpperCase() : 'KIXORA-88');
 
     final double totalPay = order?.totalPrice ?? 0.0;
-    final String customerName = order?.customerName ?? 'Pelanggan Kixora';
+    final String customerName = order?.customerName ?? 'Pelanggan MyBagWH';
     final String customerPhone = order?.customerPhone ?? '081234567890';
     final String address = order?.address ?? 'Alamat Pemesanan';
 
@@ -83,7 +85,7 @@ class OrderSuccessScreen extends StatelessWidget {
               const SizedBox(height: 8),
 
               Text(
-                'Terima kasih telah berbelanja di Kixora Sneakers.\nPesanan Anda telah tersimpan dan siap diproses ke alamat tujuan.',
+                'Terima kasih telah berbelanja di MyBagWH.\nPesanan Anda telah tersimpan dan siap diproses ke alamat tujuan.',
                 style: AppTextStyles.bodyMedium.copyWith(
                   color: AppColors.textSecondary,
                   height: 1.4,
@@ -111,22 +113,47 @@ class OrderSuccessScreen extends StatelessWidget {
                     Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
-                        Text('Nomor Transaksi', style: AppTextStyles.bodySmall.copyWith(color: AppColors.textSecondary)),
-                        Text('#$displayId', style: AppTextStyles.labelLarge.copyWith(fontWeight: FontWeight.bold)),
+                        Text(
+                          'Nomor Transaksi',
+                          style: AppTextStyles.bodySmall.copyWith(
+                            color: AppColors.textSecondary,
+                          ),
+                        ),
+                        Text(
+                          '#$displayId',
+                          style: AppTextStyles.labelLarge.copyWith(
+                            fontWeight: FontWeight.bold,
+                          ),
+                        ),
                       ],
                     ),
                     const SizedBox(height: 8),
                     Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
-                        Text('Metode Pembayaran', style: AppTextStyles.bodySmall.copyWith(color: AppColors.textSecondary)),
+                        Text(
+                          'Metode Pembayaran',
+                          style: AppTextStyles.bodySmall.copyWith(
+                            color: AppColors.textSecondary,
+                          ),
+                        ),
                         Container(
-                          padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 8,
+                            vertical: 2,
+                          ),
                           decoration: BoxDecoration(
                             color: AppColors.success.withValues(alpha: 0.12),
                             borderRadius: BorderRadius.circular(6),
                           ),
-                          child: const Text('COD (Bayar di Tempat)', style: TextStyle(fontSize: 11, fontWeight: FontWeight.bold, color: AppColors.success)),
+                          child: const Text(
+                            'COD (Bayar di Tempat)',
+                            style: TextStyle(
+                              fontSize: 11,
+                              fontWeight: FontWeight.bold,
+                              color: AppColors.success,
+                            ),
+                          ),
                         ),
                       ],
                     ),
@@ -134,8 +161,17 @@ class OrderSuccessScreen extends StatelessWidget {
                     Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
-                        Text('Total Pembayaran', style: AppTextStyles.h3.copyWith(fontSize: 15, fontWeight: FontWeight.bold)),
-                        Text('Rp ${_formatPrice(totalPay)}', style: AppTextStyles.price.copyWith(fontSize: 18)),
+                        Text(
+                          'Total Pembayaran',
+                          style: AppTextStyles.h3.copyWith(
+                            fontSize: 15,
+                            fontWeight: FontWeight.bold,
+                          ),
+                        ),
+                        Text(
+                          'Rp ${_formatPrice(totalPay)}',
+                          style: AppTextStyles.price.copyWith(fontSize: 18),
+                        ),
                       ],
                     ),
                   ],
@@ -170,17 +206,22 @@ class OrderSuccessScreen extends StatelessWidget {
                     recipientPhone: customerPhone,
                     address: address,
                     totalPrice: totalPay,
-                    items: order?.items.map((i) => {
-                          'name': i.productName ?? 'Sepatu Authentic',
-                          'quantity': i.quantity,
-                          'price': i.price,
-                        }).toList() ??
+                    items:
+                        order?.items
+                            .map(
+                              (i) => {
+                                'name': i.productName ?? 'Tas Authentic',
+                                'quantity': i.quantity,
+                                'price': i.price,
+                              },
+                            )
+                            .toList() ??
                         [
                           {
-                            'name': 'Nike Air Jordan 1 High OG',
+                            'name': 'Aruna Structured Tote',
                             'quantity': 1,
                             'price': totalPay,
-                          }
+                          },
                         ],
                   );
                 },

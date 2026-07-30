@@ -2,17 +2,17 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
-import 'package:fashion_ecommerce/app/theme/app_colors.dart';
-import 'package:fashion_ecommerce/app/theme/app_text_styles.dart';
-import 'package:fashion_ecommerce/core/utils/receipt_helper.dart';
-import 'package:fashion_ecommerce/features/admin/presentation/providers/admin_provider.dart';
-import 'package:fashion_ecommerce/features/admin/presentation/widgets/admin_analytics_widget.dart';
-import 'package:fashion_ecommerce/features/admin/presentation/widgets/order_status_badge.dart';
-import 'package:fashion_ecommerce/features/auth/presentation/providers/auth_provider.dart';
-import 'package:fashion_ecommerce/features/product/presentation/providers/product_provider.dart';
-import 'package:fashion_ecommerce/shared/widgets/loading_indicator.dart';
-import 'package:fashion_ecommerce/shared/widgets/error_widget.dart';
-import 'package:fashion_ecommerce/shared/widgets/empty_state_widget.dart';
+import 'package:mybagwh/app/theme/app_colors.dart';
+import 'package:mybagwh/app/theme/app_text_styles.dart';
+import 'package:mybagwh/core/utils/receipt_helper.dart';
+import 'package:mybagwh/features/admin/presentation/providers/admin_provider.dart';
+import 'package:mybagwh/features/admin/presentation/widgets/admin_analytics_widget.dart';
+import 'package:mybagwh/features/admin/presentation/widgets/order_status_badge.dart';
+import 'package:mybagwh/features/auth/presentation/providers/auth_provider.dart';
+import 'package:mybagwh/features/product/presentation/providers/product_provider.dart';
+import 'package:mybagwh/shared/widgets/loading_indicator.dart';
+import 'package:mybagwh/shared/widgets/error_widget.dart';
+import 'package:mybagwh/shared/widgets/empty_state_widget.dart';
 import 'package:hugeicons/hugeicons.dart';
 
 class AdminDashboardScreen extends StatefulWidget {
@@ -27,8 +27,24 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> {
   String _selectedOrderStatus = 'Semua';
   String _selectedProductCategory = 'Semua';
 
-  static const List<String> _orderStatuses = ['Semua', 'Baru', 'Diproses', 'Dikirim', 'Selesai', 'Dibatalkan'];
-  static const List<String> _productCategories = ['Semua', 'Nike', 'Adidas', 'Jordan', 'Puma', 'Converse', 'Vans', 'New Balance', 'Reebok', 'Sneakers', 'Running', 'Casual', 'Formal'];
+  static const List<String> _orderStatuses = [
+    'Semua',
+    'Baru',
+    'Diproses',
+    'Dikirim',
+    'Selesai',
+    'Dibatalkan',
+  ];
+  static const List<String> _productCategories = [
+    'Semua',
+    'Tote',
+    'Handbag',
+    'Crossbody',
+    'Backpack',
+    'Shoulder Bag',
+    'Sling Bag',
+    'Travel',
+  ];
 
   void _showComingSoon(BuildContext context, String feature) {
     showDialog(
@@ -36,15 +52,22 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> {
       builder: (c) => AlertDialog(
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
         title: Text(feature),
-        content: const Text('Fitur ini sedang dalam pengembangan dan akan segera tersedia.'),
+        content: const Text(
+          'Fitur ini sedang dalam pengembangan dan akan segera tersedia.',
+        ),
         actions: [
           ElevatedButton(
             onPressed: () => Navigator.pop(c),
             style: ElevatedButton.styleFrom(
               backgroundColor: AppColors.primary,
-              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(100)),
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(100),
+              ),
             ),
-            child: const Text('Mengerti', style: TextStyle(color: Colors.white)),
+            child: const Text(
+              'Mengerti',
+              style: TextStyle(color: Colors.white),
+            ),
           ),
         ],
       ),
@@ -60,7 +83,9 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> {
   }
 
   String _formatPrice(double price) {
-    return price.toStringAsFixed(0).replaceAllMapped(
+    return price
+        .toStringAsFixed(0)
+        .replaceAllMapped(
           RegExp(r'(\d{1,3})(?=(\d{3})+(?!\d))'),
           (Match m) => '${m[1]}.',
         );
@@ -79,7 +104,10 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> {
         elevation: 0,
         title: Text(
           _getAppBarTitle(_currentIndex),
-          style: AppTextStyles.h2.copyWith(fontSize: 19, fontWeight: FontWeight.bold),
+          style: AppTextStyles.h2.copyWith(
+            fontSize: 19,
+            fontWeight: FontWeight.bold,
+          ),
         ),
         automaticallyImplyLeading: false,
         actions: [
@@ -87,7 +115,10 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> {
             onPressed: () {
               context.read<AdminProvider>().fetchOrders();
             },
-            icon: const HugeIcon(icon: HugeIcons.strokeRoundedRefresh, color: AppColors.textPrimary),
+            icon: const HugeIcon(
+              icon: HugeIcons.strokeRoundedRefresh,
+              color: AppColors.textPrimary,
+            ),
             tooltip: 'Refresh Data',
           ),
           PopupMenuButton<String>(
@@ -106,13 +137,19 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> {
                 router.go('/login');
               }
             },
-            icon: const HugeIcon(icon: HugeIcons.strokeRoundedMoreVertical, color: AppColors.textPrimary),
+            icon: const HugeIcon(
+              icon: HugeIcons.strokeRoundedMoreVertical,
+              color: AppColors.textPrimary,
+            ),
             itemBuilder: (context) => [
               const PopupMenuItem(
                 value: 'logout',
                 child: Row(
                   children: [
-                    HugeIcon(icon: HugeIcons.strokeRoundedLogout01, color: AppColors.error),
+                    HugeIcon(
+                      icon: HugeIcons.strokeRoundedLogout01,
+                      color: AppColors.error,
+                    ),
                     SizedBox(width: 8),
                     Text('Logout Admin'),
                   ],
@@ -141,7 +178,7 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> {
               // TAB 0: DASHBOARD (Ringkasan Eksekutif & KPI)
               _buildDashboardTab(admin),
 
-              // TAB 1: PRODUCT (Manajemen Katalog Sepatu)
+              // TAB 1: PRODUCT (Manajemen Katalog Tas)
               _buildProductTab(),
 
               // TAB 2: REPORT (Laporan Keuangan & Grafik fl_chart)
@@ -168,33 +205,54 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> {
           backgroundColor: Colors.white,
           selectedItemColor: AppColors.primary,
           unselectedItemColor: const Color(0xFF94A3B8),
-          selectedLabelStyle: const TextStyle(fontWeight: FontWeight.bold, fontSize: 11),
-          unselectedLabelStyle: const TextStyle(fontWeight: FontWeight.w500, fontSize: 11),
+          selectedLabelStyle: const TextStyle(
+            fontWeight: FontWeight.bold,
+            fontSize: 11,
+          ),
+          unselectedLabelStyle: const TextStyle(
+            fontWeight: FontWeight.w500,
+            fontSize: 11,
+          ),
           elevation: 0,
           items: const [
             BottomNavigationBarItem(
               icon: HugeIcon(icon: HugeIcons.strokeRoundedDashboardSquare01),
-              activeIcon: HugeIcon(icon: HugeIcons.strokeRoundedDashboardSquare01, color: AppColors.primary),
+              activeIcon: HugeIcon(
+                icon: HugeIcons.strokeRoundedDashboardSquare01,
+                color: AppColors.primary,
+              ),
               label: 'Dashboard',
             ),
             BottomNavigationBarItem(
-              icon: HugeIcon(icon: HugeIcons.strokeRoundedRunningShoes),
-              activeIcon: HugeIcon(icon: HugeIcons.strokeRoundedRunningShoes, color: AppColors.primary),
+              icon: HugeIcon(icon: HugeIcons.strokeRoundedShoppingBag01),
+              activeIcon: HugeIcon(
+                icon: HugeIcons.strokeRoundedShoppingBag01,
+                color: AppColors.primary,
+              ),
               label: 'Product',
             ),
             BottomNavigationBarItem(
               icon: HugeIcon(icon: HugeIcons.strokeRoundedAnalytics01),
-              activeIcon: HugeIcon(icon: HugeIcons.strokeRoundedAnalytics01, color: AppColors.primary),
+              activeIcon: HugeIcon(
+                icon: HugeIcons.strokeRoundedAnalytics01,
+                color: AppColors.primary,
+              ),
               label: 'Report',
             ),
             BottomNavigationBarItem(
               icon: HugeIcon(icon: HugeIcons.strokeRoundedReceiptText),
-              activeIcon: HugeIcon(icon: HugeIcons.strokeRoundedReceiptText, color: AppColors.primary),
+              activeIcon: HugeIcon(
+                icon: HugeIcons.strokeRoundedReceiptText,
+                color: AppColors.primary,
+              ),
               label: 'Order',
             ),
             BottomNavigationBarItem(
               icon: HugeIcon(icon: HugeIcons.strokeRoundedUser),
-              activeIcon: HugeIcon(icon: HugeIcons.strokeRoundedUser, color: AppColors.primary),
+              activeIcon: HugeIcon(
+                icon: HugeIcons.strokeRoundedUser,
+                color: AppColors.primary,
+              ),
               label: 'Profile',
             ),
           ],
@@ -222,8 +280,13 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> {
 
   // --- TAB 0: DASHBOARD ---
   Widget _buildDashboardTab(AdminProvider admin) {
-    final double totalRevenue = admin.orders.fold(0.0, (acc, o) => acc + o.totalPrice);
-    final int pendingOrders = admin.orders.where((o) => o.status == 'Baru' || o.status == 'Diproses').length;
+    final double totalRevenue = admin.orders.fold(
+      0.0,
+      (acc, o) => acc + o.totalPrice,
+    );
+    final int pendingOrders = admin.orders
+        .where((o) => o.status == 'Baru' || o.status == 'Diproses')
+        .length;
 
     return SingleChildScrollView(
       padding: const EdgeInsets.all(20),
@@ -245,14 +308,21 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> {
                     children: [
                       const Text(
                         'Selamat datang kembali, Admin.',
-                        style: TextStyle(color: Colors.white, fontSize: 18, fontWeight: FontWeight.bold),
+                        style: TextStyle(
+                          color: Colors.white,
+                          fontSize: 18,
+                          fontWeight: FontWeight.bold,
+                        ),
                       ),
                       const SizedBox(height: 6),
                       Text(
                         pendingOrders > 0
                             ? 'Ada $pendingOrders pesanan yang perlu segera diproses.'
                             : 'Semua pesanan sudah tertangani. Toko berjalan lancar.',
-                        style: const TextStyle(color: Color(0xFF94A3B8), fontSize: 13),
+                        style: const TextStyle(
+                          color: Color(0xFF94A3B8),
+                          fontSize: 13,
+                        ),
                       ),
                     ],
                   ),
@@ -263,7 +333,11 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> {
                     color: Colors.white.withValues(alpha: 0.1),
                     shape: BoxShape.circle,
                   ),
-                  child: const HugeIcon(icon: HugeIcons.strokeRoundedStore01, color: Color(0xFF4ADE80), size: 28),
+                  child: const HugeIcon(
+                    icon: HugeIcons.strokeRoundedStore01,
+                    color: Color(0xFF4ADE80),
+                    size: 28,
+                  ),
                 ),
               ],
             ),
@@ -295,7 +369,13 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> {
           const SizedBox(height: 24),
 
           // Quick Action Shortcuts
-          Text('Pintasan Cepat', style: AppTextStyles.h3.copyWith(fontSize: 16, fontWeight: FontWeight.bold)),
+          Text(
+            'Pintasan Cepat',
+            style: AppTextStyles.h3.copyWith(
+              fontSize: 16,
+              fontWeight: FontWeight.bold,
+            ),
+          ),
           const SizedBox(height: 12),
           Row(
             children: [
@@ -324,7 +404,13 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> {
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              Text('Pesanan Terbaru', style: AppTextStyles.h3.copyWith(fontSize: 16, fontWeight: FontWeight.bold)),
+              Text(
+                'Pesanan Terbaru',
+                style: AppTextStyles.h3.copyWith(
+                  fontSize: 16,
+                  fontWeight: FontWeight.bold,
+                ),
+              ),
               TextButton(
                 onPressed: () => setState(() => _currentIndex = 3),
                 child: const Text('Lihat Semua'),
@@ -336,7 +422,8 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> {
           admin.orders.isEmpty
               ? const EmptyStateWidget(
                   title: 'Belum Ada Pesanan',
-                  subtitle: 'Pesanan dari pelanggan akan muncul di sini setelah mereka checkout.',
+                  subtitle:
+                      'Pesanan dari pelanggan akan muncul di sini setelah mereka checkout.',
                   icon: HugeIcons.strokeRoundedReceiptText,
                 )
               : Column(
@@ -358,18 +445,34 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> {
                               Container(
                                 padding: const EdgeInsets.all(10),
                                 decoration: BoxDecoration(
-                                  color: AppColors.primary.withValues(alpha: 0.1),
+                                  color: AppColors.primary.withValues(
+                                    alpha: 0.1,
+                                  ),
                                   borderRadius: BorderRadius.circular(12),
                                 ),
-                                child: const HugeIcon(icon: HugeIcons.strokeRoundedShoppingBag01, color: AppColors.primary, size: 20),
+                                child: const HugeIcon(
+                                  icon: HugeIcons.strokeRoundedShoppingBag01,
+                                  color: AppColors.primary,
+                                  size: 20,
+                                ),
                               ),
                               const SizedBox(width: 12),
                               Expanded(
                                 child: Column(
                                   crossAxisAlignment: CrossAxisAlignment.start,
                                   children: [
-                                    Text(order.customerName, style: AppTextStyles.labelLarge.copyWith(fontWeight: FontWeight.bold)),
-                                    Text('#${order.id} • ${_formatDate(order.createdAt)}', style: AppTextStyles.caption.copyWith(color: AppColors.textSecondary)),
+                                    Text(
+                                      order.customerName,
+                                      style: AppTextStyles.labelLarge.copyWith(
+                                        fontWeight: FontWeight.bold,
+                                      ),
+                                    ),
+                                    Text(
+                                      '#${order.id} • ${_formatDate(order.createdAt)}',
+                                      style: AppTextStyles.caption.copyWith(
+                                        color: AppColors.textSecondary,
+                                      ),
+                                    ),
                                   ],
                                 ),
                               ),
@@ -392,7 +495,7 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> {
       stream: FirebaseFirestore.instance.collection('products').snapshots(),
       builder: (context, snapshot) {
         if (snapshot.connectionState == ConnectionState.waiting) {
-          return const LoadingIndicator(message: 'Memuat produk sepatu...');
+          return const LoadingIndicator(message: 'Memuat produk tas...');
         }
 
         final allDocs = snapshot.data?.docs ?? [];
@@ -424,24 +527,43 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> {
                             ? allDocs.length
                             : allDocs.where((doc) {
                                 final data = doc.data() as Map<String, dynamic>;
-                                final dcat = (data['category'] ?? '').toString().toLowerCase();
-                                return dcat.contains(cat.toLowerCase()) || cat.toLowerCase().contains(dcat);
+                                final dcat = (data['category'] ?? '')
+                                    .toString()
+                                    .toLowerCase();
+                                return dcat.contains(cat.toLowerCase()) ||
+                                    cat.toLowerCase().contains(dcat);
                               }).length;
                         return Padding(
                           padding: const EdgeInsets.only(right: 8),
                           child: GestureDetector(
-                            onTap: () => setState(() => _selectedProductCategory = cat),
+                            onTap: () =>
+                                setState(() => _selectedProductCategory = cat),
                             child: AnimatedContainer(
                               duration: const Duration(milliseconds: 200),
-                              padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
+                              padding: const EdgeInsets.symmetric(
+                                horizontal: 14,
+                                vertical: 8,
+                              ),
                               decoration: BoxDecoration(
-                                color: isSelected ? AppColors.primary : Colors.white,
+                                color: isSelected
+                                    ? AppColors.primary
+                                    : Colors.white,
                                 borderRadius: BorderRadius.circular(100),
                                 border: Border.all(
-                                  color: isSelected ? AppColors.primary : const Color(0xFFE2E8F0),
+                                  color: isSelected
+                                      ? AppColors.primary
+                                      : const Color(0xFFE2E8F0),
                                 ),
                                 boxShadow: isSelected
-                                    ? [BoxShadow(color: AppColors.primary.withValues(alpha: 0.25), blurRadius: 8, offset: const Offset(0, 2))]
+                                    ? [
+                                        BoxShadow(
+                                          color: AppColors.primary.withValues(
+                                            alpha: 0.25,
+                                          ),
+                                          blurRadius: 8,
+                                          offset: const Offset(0, 2),
+                                        ),
+                                      ]
                                     : [],
                               ),
                               child: Row(
@@ -450,19 +572,46 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> {
                                   Text(
                                     cat,
                                     style: TextStyle(
-                                      color: isSelected ? Colors.white : AppColors.textSecondary,
-                                      fontWeight: isSelected ? FontWeight.bold : FontWeight.w500,
+                                      color: isSelected
+                                          ? Colors.white
+                                          : AppColors.textSecondary,
+                                      fontWeight: isSelected
+                                          ? FontWeight.bold
+                                          : FontWeight.w500,
                                       fontSize: 13,
                                     ),
                                   ),
-                                  if (count > 0) ...[const SizedBox(width: 6), Container(
-                                    padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 2),
-                                    decoration: BoxDecoration(
-                                      color: isSelected ? Colors.white.withValues(alpha: 0.25) : AppColors.primary.withValues(alpha: 0.12),
-                                      borderRadius: BorderRadius.circular(100),
+                                  if (count > 0) ...[
+                                    const SizedBox(width: 6),
+                                    Container(
+                                      padding: const EdgeInsets.symmetric(
+                                        horizontal: 7,
+                                        vertical: 2,
+                                      ),
+                                      decoration: BoxDecoration(
+                                        color: isSelected
+                                            ? Colors.white.withValues(
+                                                alpha: 0.25,
+                                              )
+                                            : AppColors.primary.withValues(
+                                                alpha: 0.12,
+                                              ),
+                                        borderRadius: BorderRadius.circular(
+                                          100,
+                                        ),
+                                      ),
+                                      child: Text(
+                                        '$count',
+                                        style: TextStyle(
+                                          color: isSelected
+                                              ? Colors.white
+                                              : AppColors.primary,
+                                          fontWeight: FontWeight.bold,
+                                          fontSize: 11,
+                                        ),
+                                      ),
                                     ),
-                                    child: Text('$count', style: TextStyle(color: isSelected ? Colors.white : AppColors.primary, fontWeight: FontWeight.bold, fontSize: 11)),
-                                  )],
+                                  ],
                                 ],
                               ),
                             ),
@@ -477,22 +626,27 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> {
                 Expanded(
                   child: docs.isEmpty
                       ? EmptyStateWidget(
-                          title: _selectedProductCategory == 'Semua' ? 'Katalog Masih Kosong' : 'Tidak Ada Produk "$_selectedProductCategory"',
+                          title: _selectedProductCategory == 'Semua'
+                              ? 'Katalog Masih Kosong'
+                              : 'Tidak Ada Produk "$_selectedProductCategory"',
                           subtitle: _selectedProductCategory == 'Semua'
-                              ? 'Mulai tambahkan produk sepatu agar pelanggan dapat berbelanja.'
-                              : 'Belum ada produk dengan brand atau kategori ini.',
-                          icon: HugeIcons.strokeRoundedRunningShoes,
+                              ? 'Mulai tambahkan produk tas agar pelanggan dapat berbelanja.'
+                              : 'Belum ada produk dalam kategori ini.',
+                          icon: HugeIcons.strokeRoundedShoppingBag01,
                         )
                       : ListView.separated(
                           padding: const EdgeInsets.fromLTRB(20, 8, 20, 90),
                           itemCount: docs.length,
-                          separatorBuilder: (context, index) => const SizedBox(height: 12),
+                          separatorBuilder: (context, index) =>
+                              const SizedBox(height: 12),
                           itemBuilder: (context, index) {
-                            final data = docs[index].data() as Map<String, dynamic>;
+                            final data =
+                                docs[index].data() as Map<String, dynamic>;
                             final docId = docs[index].id;
-                            final String name = data['name'] ?? 'Sepatu Authentic';
-                            final double price = (data['price'] as num?)?.toDouble() ?? 0.0;
-                            final String category = data['category'] ?? 'Sneakers';
+                            final String name = data['name'] ?? 'Tas Authentic';
+                            final double price =
+                                (data['price'] as num?)?.toDouble() ?? 0.0;
+                            final String category = data['category'] ?? 'Bags';
                             final String? imageUrl = data['image_url'];
 
                             return Container(
@@ -500,7 +654,9 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> {
                               decoration: BoxDecoration(
                                 color: Colors.white,
                                 borderRadius: BorderRadius.circular(20),
-                                border: Border.all(color: const Color(0xFFE2E8F0)),
+                                border: Border.all(
+                                  color: const Color(0xFFE2E8F0),
+                                ),
                               ),
                               child: Row(
                                 children: [
@@ -512,27 +668,61 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> {
                                       color: const Color(0xFFF7F3F2),
                                       borderRadius: BorderRadius.circular(16),
                                     ),
-                                    child: imageUrl != null && imageUrl.isNotEmpty
+                                    child:
+                                        imageUrl != null && imageUrl.isNotEmpty
                                         ? ColorFiltered(
-                                            colorFilter: const ColorFilter.mode(Color(0xFFF7F3F2), BlendMode.multiply),
+                                            colorFilter: const ColorFilter.mode(
+                                              Color(0xFFF7F3F2),
+                                              BlendMode.multiply,
+                                            ),
                                             child: Image.network(
                                               imageUrl,
                                               fit: BoxFit.contain,
-                                              errorBuilder: (c, e, s) => const HugeIcon(icon: HugeIcons.strokeRoundedRunningShoes, color: AppColors.primary),
+                                              errorBuilder: (c, e, s) =>
+                                                  const HugeIcon(
+                                                    icon: HugeIcons
+                                                        .strokeRoundedShoppingBag01,
+                                                    color: AppColors.primary,
+                                                  ),
                                             ),
                                           )
-                                        : const HugeIcon(icon: HugeIcons.strokeRoundedRunningShoes, color: AppColors.primary),
+                                        : const HugeIcon(
+                                            icon: HugeIcons
+                                                .strokeRoundedShoppingBag01,
+                                            color: AppColors.primary,
+                                          ),
                                   ),
                                   const SizedBox(width: 14),
                                   Expanded(
                                     child: Column(
-                                      crossAxisAlignment: CrossAxisAlignment.start,
+                                      crossAxisAlignment:
+                                          CrossAxisAlignment.start,
                                       children: [
-                                        Text(name, style: AppTextStyles.labelLarge.copyWith(fontWeight: FontWeight.bold, fontSize: 15), maxLines: 1, overflow: TextOverflow.ellipsis),
+                                        Text(
+                                          name,
+                                          style: AppTextStyles.labelLarge
+                                              .copyWith(
+                                                fontWeight: FontWeight.bold,
+                                                fontSize: 15,
+                                              ),
+                                          maxLines: 1,
+                                          overflow: TextOverflow.ellipsis,
+                                        ),
                                         const SizedBox(height: 4),
-                                        Text(category, style: AppTextStyles.caption.copyWith(color: AppColors.textSecondary)),
+                                        Text(
+                                          category,
+                                          style: AppTextStyles.caption.copyWith(
+                                            color: AppColors.textSecondary,
+                                          ),
+                                        ),
                                         const SizedBox(height: 4),
-                                        Text('Rp ${_formatPrice(price)}', style: AppTextStyles.priceSmall.copyWith(fontWeight: FontWeight.bold)),
+                                        Text(
+                                          'Rp ${_formatPrice(price)}',
+                                          style: AppTextStyles.priceSmall
+                                              .copyWith(
+                                                fontWeight: FontWeight.bold,
+                                              ),
+                                        ),
                                       ],
                                     ),
                                   ),
@@ -540,34 +730,64 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> {
                                     mainAxisSize: MainAxisSize.min,
                                     children: [
                                       IconButton(
-                                        icon: const HugeIcon(icon: HugeIcons.strokeRoundedEdit02, color: AppColors.primary, size: 20),
+                                        icon: const HugeIcon(
+                                          icon: HugeIcons.strokeRoundedEdit02,
+                                          color: AppColors.primary,
+                                          size: 20,
+                                        ),
                                         onPressed: () {
-                                          context.push('/admin/add-product', extra: {'productId': docId, 'initialData': data});
+                                          context.push(
+                                            '/admin/add-product',
+                                            extra: {
+                                              'productId': docId,
+                                              'initialData': data,
+                                            },
+                                          );
                                         },
                                         tooltip: 'Edit Produk',
                                       ),
                                       IconButton(
-                                        icon: const HugeIcon(icon: HugeIcons.strokeRoundedDelete02, color: AppColors.error, size: 20),
+                                        icon: const HugeIcon(
+                                          icon: HugeIcons.strokeRoundedDelete02,
+                                          color: AppColors.error,
+                                          size: 20,
+                                        ),
                                         onPressed: () async {
                                           final confirm = await showDialog<bool>(
                                             context: context,
                                             builder: (c) => AlertDialog(
                                               title: const Text('Hapus Produk'),
-                                              content: Text('Apakah Anda yakin ingin menghapus produk "$name"?'),
+                                              content: Text(
+                                                'Apakah Anda yakin ingin menghapus produk "$name"?',
+                                              ),
                                               actions: [
-                                                TextButton(onPressed: () => Navigator.pop(c, false), child: const Text('Batal')),
+                                                TextButton(
+                                                  onPressed: () =>
+                                                      Navigator.pop(c, false),
+                                                  child: const Text('Batal'),
+                                                ),
                                                 ElevatedButton(
-                                                  onPressed: () => Navigator.pop(c, true),
-                                                  style: ElevatedButton.styleFrom(backgroundColor: AppColors.error),
+                                                  onPressed: () =>
+                                                      Navigator.pop(c, true),
+                                                  style:
+                                                      ElevatedButton.styleFrom(
+                                                        backgroundColor:
+                                                            AppColors.error,
+                                                      ),
                                                   child: const Text('Hapus'),
                                                 ),
                                               ],
                                             ),
                                           );
                                           if (confirm == true) {
-                                            await FirebaseFirestore.instance.collection('products').doc(docId).delete();
+                                            await FirebaseFirestore.instance
+                                                .collection('products')
+                                                .doc(docId)
+                                                .delete();
                                             if (context.mounted) {
-                                              await context.read<ProductProvider>().fetchProducts();
+                                              await context
+                                                  .read<ProductProvider>()
+                                                  .fetchProducts();
                                             }
                                           }
                                         },
@@ -590,8 +810,17 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> {
               bottom: 20,
               child: FloatingActionButton.extended(
                 onPressed: () => context.push('/admin/add-product'),
-                icon: const HugeIcon(icon: HugeIcons.strokeRoundedAdd01, color: Colors.white),
-                label: const Text('Tambah Produk', style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold)),
+                icon: const HugeIcon(
+                  icon: HugeIcons.strokeRoundedAdd01,
+                  color: Colors.white,
+                ),
+                label: const Text(
+                  'Tambah Produk',
+                  style: TextStyle(
+                    color: Colors.white,
+                    fontWeight: FontWeight.bold,
+                  ),
+                ),
                 backgroundColor: AppColors.primary,
               ),
             ),
@@ -603,7 +832,10 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> {
 
   // --- TAB 2: REPORT ---
   Widget _buildReportTab(AdminProvider admin) {
-    final double totalRevenue = admin.orders.fold(0.0, (acc, o) => acc + o.totalPrice);
+    final double totalRevenue = admin.orders.fold(
+      0.0,
+      (acc, o) => acc + o.totalPrice,
+    );
 
     return SingleChildScrollView(
       padding: const EdgeInsets.all(20),
@@ -624,11 +856,19 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text('Laporan Rekap Penjualan', style: AppTextStyles.h3.copyWith(fontSize: 16, fontWeight: FontWeight.bold)),
+                      Text(
+                        'Laporan Rekap Penjualan',
+                        style: AppTextStyles.h3.copyWith(
+                          fontSize: 16,
+                          fontWeight: FontWeight.bold,
+                        ),
+                      ),
                       const SizedBox(height: 4),
                       Text(
                         '${admin.orders.length} transaksi · Total Rp ${_formatPrice(totalRevenue)}',
-                        style: AppTextStyles.caption.copyWith(color: AppColors.textSecondary),
+                        style: AppTextStyles.caption.copyWith(
+                          color: AppColors.textSecondary,
+                        ),
                       ),
                     ],
                   ),
@@ -642,11 +882,27 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> {
                   },
                   style: ElevatedButton.styleFrom(
                     backgroundColor: AppColors.primary,
-                    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(100)),
-                    padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(100),
+                    ),
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 14,
+                      vertical: 10,
+                    ),
                   ),
-                  icon: const HugeIcon(icon: HugeIcons.strokeRoundedPrinter, color: Colors.white, size: 16),
-                  label: const Text('Cetak PDF', style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold, fontSize: 12)),
+                  icon: const HugeIcon(
+                    icon: HugeIcons.strokeRoundedPrinter,
+                    color: Colors.white,
+                    size: 16,
+                  ),
+                  label: const Text(
+                    'Cetak PDF',
+                    style: TextStyle(
+                      color: Colors.white,
+                      fontWeight: FontWeight.bold,
+                      fontSize: 12,
+                    ),
+                  ),
                 ),
               ],
             ),
@@ -687,15 +943,28 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> {
                     onTap: () => setState(() => _selectedOrderStatus = status),
                     child: AnimatedContainer(
                       duration: const Duration(milliseconds: 200),
-                      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 14,
+                        vertical: 8,
+                      ),
                       decoration: BoxDecoration(
                         color: isSelected ? AppColors.primary : Colors.white,
                         borderRadius: BorderRadius.circular(100),
                         border: Border.all(
-                          color: isSelected ? AppColors.primary : const Color(0xFFE2E8F0),
+                          color: isSelected
+                              ? AppColors.primary
+                              : const Color(0xFFE2E8F0),
                         ),
                         boxShadow: isSelected
-                            ? [BoxShadow(color: AppColors.primary.withValues(alpha: 0.25), blurRadius: 8, offset: const Offset(0, 2))]
+                            ? [
+                                BoxShadow(
+                                  color: AppColors.primary.withValues(
+                                    alpha: 0.25,
+                                  ),
+                                  blurRadius: 8,
+                                  offset: const Offset(0, 2),
+                                ),
+                              ]
                             : [],
                       ),
                       child: Row(
@@ -704,24 +973,34 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> {
                           Text(
                             status,
                             style: TextStyle(
-                              color: isSelected ? Colors.white : AppColors.textSecondary,
-                              fontWeight: isSelected ? FontWeight.bold : FontWeight.w500,
+                              color: isSelected
+                                  ? Colors.white
+                                  : AppColors.textSecondary,
+                              fontWeight: isSelected
+                                  ? FontWeight.bold
+                                  : FontWeight.w500,
                               fontSize: 13,
                             ),
                           ),
-                          if (count > 0) ...
-                          [
+                          if (count > 0) ...[
                             const SizedBox(width: 6),
                             Container(
-                              padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 2),
+                              padding: const EdgeInsets.symmetric(
+                                horizontal: 7,
+                                vertical: 2,
+                              ),
                               decoration: BoxDecoration(
-                                color: isSelected ? Colors.white.withValues(alpha: 0.25) : AppColors.primary.withValues(alpha: 0.12),
+                                color: isSelected
+                                    ? Colors.white.withValues(alpha: 0.25)
+                                    : AppColors.primary.withValues(alpha: 0.12),
                                 borderRadius: BorderRadius.circular(100),
                               ),
                               child: Text(
                                 '$count',
                                 style: TextStyle(
-                                  color: isSelected ? Colors.white : AppColors.primary,
+                                  color: isSelected
+                                      ? Colors.white
+                                      : AppColors.primary,
                                   fontWeight: FontWeight.bold,
                                   fontSize: 11,
                                 ),
@@ -756,7 +1035,8 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> {
                   child: ListView.separated(
                     padding: const EdgeInsets.fromLTRB(20, 8, 20, 20),
                     itemCount: filteredOrders.length,
-                    separatorBuilder: (context, index) => const SizedBox(height: 12),
+                    separatorBuilder: (context, index) =>
+                        const SizedBox(height: 12),
                     itemBuilder: (context, index) {
                       final order = filteredOrders[index];
                       return InkWell(
@@ -797,24 +1077,48 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> {
                               const SizedBox(height: 8),
                               Text(
                                 order.customerName,
-                                style: AppTextStyles.labelLarge.copyWith(fontWeight: FontWeight.bold),
+                                style: AppTextStyles.labelLarge.copyWith(
+                                  fontWeight: FontWeight.bold,
+                                ),
                               ),
                               const SizedBox(height: 4),
                               Row(
                                 children: [
-                                  const HugeIcon(icon: HugeIcons.strokeRoundedCall, size: 14, color: AppColors.textHint),
+                                  const HugeIcon(
+                                    icon: HugeIcons.strokeRoundedCall,
+                                    size: 14,
+                                    color: AppColors.textHint,
+                                  ),
                                   const SizedBox(width: 4),
-                                  Text(order.customerPhone, style: AppTextStyles.bodySmall),
+                                  Text(
+                                    order.customerPhone,
+                                    style: AppTextStyles.bodySmall,
+                                  ),
                                 ],
                               ),
                               const SizedBox(height: 12),
-                              const Divider(height: 1, color: Color(0xFFF1F5F9)),
+                              const Divider(
+                                height: 1,
+                                color: Color(0xFFF1F5F9),
+                              ),
                               const SizedBox(height: 12),
                               Row(
-                                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                mainAxisAlignment:
+                                    MainAxisAlignment.spaceBetween,
                                 children: [
-                                  Text(_formatDate(order.createdAt), style: AppTextStyles.caption.copyWith(color: AppColors.textSecondary)),
-                                  Text('Rp ${_formatPrice(order.totalPrice)}', style: AppTextStyles.priceSmall.copyWith(fontWeight: FontWeight.bold, fontSize: 15)),
+                                  Text(
+                                    _formatDate(order.createdAt),
+                                    style: AppTextStyles.caption.copyWith(
+                                      color: AppColors.textSecondary,
+                                    ),
+                                  ),
+                                  Text(
+                                    'Rp ${_formatPrice(order.totalPrice)}',
+                                    style: AppTextStyles.priceSmall.copyWith(
+                                      fontWeight: FontWeight.bold,
+                                      fontSize: 15,
+                                    ),
+                                  ),
                                 ],
                               ),
                             ],
@@ -848,20 +1152,45 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> {
                 const CircleAvatar(
                   radius: 38,
                   backgroundColor: AppColors.primary,
-                  child: HugeIcon(icon: HugeIcons.strokeRoundedUser, color: Colors.white, size: 36),
+                  child: HugeIcon(
+                    icon: HugeIcons.strokeRoundedUser,
+                    color: Colors.white,
+                    size: 36,
+                  ),
                 ),
                 const SizedBox(height: 12),
-                Text('Admin Kixora', style: AppTextStyles.h2.copyWith(fontSize: 18, fontWeight: FontWeight.bold)),
+                Text(
+                  'Admin MyBagWH',
+                  style: AppTextStyles.h2.copyWith(
+                    fontSize: 18,
+                    fontWeight: FontWeight.bold,
+                  ),
+                ),
                 const SizedBox(height: 4),
-                Text('admin@kixora.com', style: AppTextStyles.caption.copyWith(color: AppColors.textSecondary)),
+                Text(
+                  'admin@mybagwh.com',
+                  style: AppTextStyles.caption.copyWith(
+                    color: AppColors.textSecondary,
+                  ),
+                ),
                 const SizedBox(height: 10),
                 Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 12,
+                    vertical: 4,
+                  ),
                   decoration: BoxDecoration(
                     color: AppColors.primary.withValues(alpha: 0.12),
                     borderRadius: BorderRadius.circular(100),
                   ),
-                  child: const Text('Administrator', style: TextStyle(color: AppColors.primary, fontWeight: FontWeight.bold, fontSize: 12)),
+                  child: const Text(
+                    'Administrator',
+                    style: TextStyle(
+                      color: AppColors.primary,
+                      fontWeight: FontWeight.bold,
+                      fontSize: 12,
+                    ),
+                  ),
                 ),
               ],
             ),
@@ -869,10 +1198,26 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> {
           const SizedBox(height: 20),
 
           // Setting Options List
-          _buildProfileTile(title: 'Pengaturan Toko', icon: HugeIcons.strokeRoundedStore01, onTap: () => _showComingSoon(context, 'Pengaturan Toko')),
-          _buildProfileTile(title: 'Manajemen Akses Staff', icon: HugeIcons.strokeRoundedUserGroup, onTap: () => _showComingSoon(context, 'Manajemen Akses Staff')),
-          _buildProfileTile(title: 'Keamanan Akun', icon: HugeIcons.strokeRoundedLock, onTap: () => _showComingSoon(context, 'Keamanan Akun')),
-          _buildProfileTile(title: 'Kebijakan & Ketentuan', icon: HugeIcons.strokeRoundedDocumentCode, onTap: () => _showComingSoon(context, 'Kebijakan & Ketentuan')),
+          _buildProfileTile(
+            title: 'Pengaturan Toko',
+            icon: HugeIcons.strokeRoundedStore01,
+            onTap: () => _showComingSoon(context, 'Pengaturan Toko'),
+          ),
+          _buildProfileTile(
+            title: 'Manajemen Akses Staff',
+            icon: HugeIcons.strokeRoundedUserGroup,
+            onTap: () => _showComingSoon(context, 'Manajemen Akses Staff'),
+          ),
+          _buildProfileTile(
+            title: 'Keamanan Akun',
+            icon: HugeIcons.strokeRoundedLock,
+            onTap: () => _showComingSoon(context, 'Keamanan Akun'),
+          ),
+          _buildProfileTile(
+            title: 'Kebijakan & Ketentuan',
+            icon: HugeIcons.strokeRoundedDocumentCode,
+            onTap: () => _showComingSoon(context, 'Kebijakan & Ketentuan'),
+          ),
           const SizedBox(height: 16),
 
           // Logout Button
@@ -893,17 +1238,35 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> {
             style: ElevatedButton.styleFrom(
               minimumSize: const Size.fromHeight(52),
               backgroundColor: AppColors.error,
-              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(100)),
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(100),
+              ),
             ),
-            icon: const HugeIcon(icon: HugeIcons.strokeRoundedLogout01, color: Colors.white, size: 20),
-            label: const Text('Keluar dari Panel Admin', style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold, fontSize: 15)),
+            icon: const HugeIcon(
+              icon: HugeIcons.strokeRoundedLogout01,
+              color: Colors.white,
+              size: 20,
+            ),
+            label: const Text(
+              'Keluar dari Panel Admin',
+              style: TextStyle(
+                color: Colors.white,
+                fontWeight: FontWeight.bold,
+                fontSize: 15,
+              ),
+            ),
           ),
         ],
       ),
     );
   }
 
-  Widget _buildSummaryMiniCard({required String title, required String value, required dynamic icon, required Color color}) {
+  Widget _buildSummaryMiniCard({
+    required String title,
+    required String value,
+    required dynamic icon,
+    required Color color,
+  }) {
     return Container(
       padding: const EdgeInsets.all(14),
       decoration: BoxDecoration(
@@ -915,7 +1278,10 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> {
         children: [
           Container(
             padding: const EdgeInsets.all(10),
-            decoration: BoxDecoration(color: color.withValues(alpha: 0.12), borderRadius: BorderRadius.circular(12)),
+            decoration: BoxDecoration(
+              color: color.withValues(alpha: 0.12),
+              borderRadius: BorderRadius.circular(12),
+            ),
             child: HugeIcon(icon: icon, color: color, size: 20),
           ),
           const SizedBox(width: 10),
@@ -923,8 +1289,23 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(value, style: TextStyle(color: color, fontSize: 15, fontWeight: FontWeight.bold), maxLines: 1, overflow: TextOverflow.ellipsis),
-                Text(title, style: const TextStyle(color: AppColors.textSecondary, fontSize: 11)),
+                Text(
+                  value,
+                  style: TextStyle(
+                    color: color,
+                    fontSize: 15,
+                    fontWeight: FontWeight.bold,
+                  ),
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                ),
+                Text(
+                  title,
+                  style: const TextStyle(
+                    color: AppColors.textSecondary,
+                    fontSize: 11,
+                  ),
+                ),
               ],
             ),
           ),
@@ -933,7 +1314,12 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> {
     );
   }
 
-  Widget _buildShortcutButton({required String title, required dynamic icon, required Color color, required VoidCallback onTap}) {
+  Widget _buildShortcutButton({
+    required String title,
+    required dynamic icon,
+    required Color color,
+    required VoidCallback onTap,
+  }) {
     return InkWell(
       onTap: onTap,
       borderRadius: BorderRadius.circular(16),
@@ -949,14 +1335,25 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> {
           children: [
             HugeIcon(icon: icon, color: color, size: 18),
             const SizedBox(width: 8),
-            Text(title, style: TextStyle(color: color, fontWeight: FontWeight.bold, fontSize: 13)),
+            Text(
+              title,
+              style: TextStyle(
+                color: color,
+                fontWeight: FontWeight.bold,
+                fontSize: 13,
+              ),
+            ),
           ],
         ),
       ),
     );
   }
 
-  Widget _buildProfileTile({required String title, required dynamic icon, required VoidCallback onTap}) {
+  Widget _buildProfileTile({
+    required String title,
+    required dynamic icon,
+    required VoidCallback onTap,
+  }) {
     return Padding(
       padding: const EdgeInsets.only(bottom: 10),
       child: ListTile(
@@ -967,8 +1364,15 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> {
           side: const BorderSide(color: Color(0xFFE2E8F0)),
         ),
         leading: HugeIcon(icon: icon, color: AppColors.primary, size: 20),
-        title: Text(title, style: const TextStyle(fontWeight: FontWeight.w600, fontSize: 14)),
-        trailing: const HugeIcon(icon: HugeIcons.strokeRoundedArrowRight01, color: AppColors.textHint, size: 18),
+        title: Text(
+          title,
+          style: const TextStyle(fontWeight: FontWeight.w600, fontSize: 14),
+        ),
+        trailing: const HugeIcon(
+          icon: HugeIcons.strokeRoundedArrowRight01,
+          color: AppColors.textHint,
+          size: 18,
+        ),
       ),
     );
   }

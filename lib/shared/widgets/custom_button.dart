@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:fashion_ecommerce/app/theme/app_colors.dart';
+import 'package:mybagwh/app/theme/app_colors.dart';
 import 'package:hugeicons/hugeicons.dart';
 
 class CustomButton extends StatelessWidget {
@@ -33,9 +33,7 @@ class CustomButton extends StatelessWidget {
         child: OutlinedButton(
           onPressed: isLoading ? null : onPressed,
           style: OutlinedButton.styleFrom(
-            side: BorderSide(
-              color: backgroundColor ?? AppColors.primary,
-            ),
+            side: BorderSide(color: backgroundColor ?? AppColors.primary),
           ),
           child: _buildChild(textColor ?? AppColors.primary),
         ),
@@ -60,10 +58,7 @@ class CustomButton extends StatelessWidget {
       return SizedBox(
         height: 24,
         width: 24,
-        child: CircularProgressIndicator(
-          strokeWidth: 2.5,
-          color: color,
-        ),
+        child: CircularProgressIndicator(strokeWidth: 2.5, color: color),
       );
     }
 

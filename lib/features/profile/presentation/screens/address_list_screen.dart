@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:hugeicons/hugeicons.dart';
-import 'package:fashion_ecommerce/app/theme/app_colors.dart';
-import 'package:fashion_ecommerce/app/theme/app_text_styles.dart';
-import 'package:fashion_ecommerce/features/profile/data/models/address_item.dart';
-import 'package:fashion_ecommerce/features/profile/data/repositories/address_repository.dart';
+import 'package:mybagwh/app/theme/app_colors.dart';
+import 'package:mybagwh/app/theme/app_text_styles.dart';
+import 'package:mybagwh/features/profile/data/models/address_item.dart';
+import 'package:mybagwh/features/profile/data/repositories/address_repository.dart';
 
 class AddressListScreen extends StatefulWidget {
   const AddressListScreen({super.key});
@@ -51,8 +51,12 @@ class _AddressListScreenState extends State<AddressListScreen> {
   }
 
   void _showAddEditAddressDialog({AddressItem? itemToEdit}) {
-    final titleController = TextEditingController(text: itemToEdit?.title ?? '');
-    final addressController = TextEditingController(text: itemToEdit?.fullAddress ?? '');
+    final titleController = TextEditingController(
+      text: itemToEdit?.title ?? '',
+    );
+    final addressController = TextEditingController(
+      text: itemToEdit?.fullAddress ?? '',
+    );
 
     showModalBottomSheet(
       context: context,
@@ -97,10 +101,15 @@ class _AddressListScreenState extends State<AddressListScreen> {
                     icon: HugeIcons.strokeRoundedTag01,
                     color: AppColors.textSecondary,
                   ),
-                  border: OutlineInputBorder(borderRadius: BorderRadius.circular(16)),
+                  border: OutlineInputBorder(
+                    borderRadius: BorderRadius.circular(16),
+                  ),
                   focusedBorder: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(16),
-                    borderSide: const BorderSide(color: AppColors.primary, width: 2),
+                    borderSide: const BorderSide(
+                      color: AppColors.primary,
+                      width: 2,
+                    ),
                   ),
                 ),
               ),
@@ -117,10 +126,15 @@ class _AddressListScreenState extends State<AddressListScreen> {
                       color: AppColors.textSecondary,
                     ),
                   ),
-                  border: OutlineInputBorder(borderRadius: BorderRadius.circular(16)),
+                  border: OutlineInputBorder(
+                    borderRadius: BorderRadius.circular(16),
+                  ),
                   focusedBorder: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(16),
-                    borderSide: const BorderSide(color: AppColors.primary, width: 2),
+                    borderSide: const BorderSide(
+                      color: AppColors.primary,
+                      width: 2,
+                    ),
                   ),
                 ),
               ),
@@ -134,9 +148,11 @@ class _AddressListScreenState extends State<AddressListScreen> {
                     final fullAddr = addressController.text.trim();
 
                     if (title.isNotEmpty && fullAddr.isNotEmpty) {
-                      final address = itemToEdit ??
+                      final address =
+                          itemToEdit ??
                           AddressItem(
-                            id: DateTime.now().millisecondsSinceEpoch.toString(),
+                            id: DateTime.now().millisecondsSinceEpoch
+                                .toString(),
                             title: title,
                             fullAddress: fullAddr,
                             isDefault: _addresses.isEmpty,
@@ -151,7 +167,9 @@ class _AddressListScreenState extends State<AddressListScreen> {
                       ScaffoldMessenger.of(context).showSnackBar(
                         SnackBar(
                           content: Text(
-                            itemToEdit == null ? 'Alamat baru berhasil ditambahkan!' : 'Alamat berhasil diperbarui!',
+                            itemToEdit == null
+                                ? 'Alamat baru berhasil ditambahkan!'
+                                : 'Alamat berhasil diperbarui!',
                           ),
                           backgroundColor: AppColors.success,
                           duration: const Duration(seconds: 2),
@@ -161,7 +179,9 @@ class _AddressListScreenState extends State<AddressListScreen> {
                   },
                   style: ElevatedButton.styleFrom(
                     backgroundColor: AppColors.primary,
-                    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(100)),
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(100),
+                    ),
                   ),
                   child: Text(
                     itemToEdit == null ? 'Simpan Alamat' : 'Perbarui Alamat',
@@ -249,14 +269,19 @@ class _AddressListScreenState extends State<AddressListScreen> {
         ),
         title: Text(
           'Address',
-          style: AppTextStyles.h2.copyWith(fontSize: 22, fontWeight: FontWeight.bold),
+          style: AppTextStyles.h2.copyWith(
+            fontSize: 22,
+            fontWeight: FontWeight.bold,
+          ),
         ),
       ),
       body: Stack(
         children: [
           // Address Cards Scrollable List
           if (_isLoading)
-            const Center(child: CircularProgressIndicator(color: AppColors.primary))
+            const Center(
+              child: CircularProgressIndicator(color: AppColors.primary),
+            )
           else if (_addresses.isEmpty)
             Center(
               child: Padding(
@@ -264,18 +289,20 @@ class _AddressListScreenState extends State<AddressListScreen> {
                 child: Text(
                   'Belum ada alamat tersimpan. Tambahkan alamat agar bisa dipakai saat checkout.',
                   textAlign: TextAlign.center,
-                  style: AppTextStyles.bodyMedium.copyWith(color: AppColors.textSecondary),
+                  style: AppTextStyles.bodyMedium.copyWith(
+                    color: AppColors.textSecondary,
+                  ),
                 ),
               ),
             )
           else
             ListView.builder(
-            padding: const EdgeInsets.fromLTRB(20, 10, 20, 110),
-            itemCount: _addresses.length,
-            itemBuilder: (context, index) {
-              final address = _addresses[index];
-              return _buildAddressCard(address);
-            },
+              padding: const EdgeInsets.fromLTRB(20, 10, 20, 110),
+              itemCount: _addresses.length,
+              itemBuilder: (context, index) {
+                final address = _addresses[index];
+                return _buildAddressCard(address);
+              },
             ),
 
           // Sticky Footer Button
@@ -336,7 +363,9 @@ class _AddressListScreenState extends State<AddressListScreen> {
           color: Colors.white,
           borderRadius: BorderRadius.circular(24),
           border: Border.all(
-            color: address.isDefault ? AppColors.primary : const Color(0xFFFAFAFA),
+            color: address.isDefault
+                ? AppColors.primary
+                : const Color(0xFFFAFAFA),
             width: address.isDefault ? 1.8 : 1.0,
           ),
           boxShadow: [
@@ -384,7 +413,10 @@ class _AddressListScreenState extends State<AddressListScreen> {
                     children: [
                       Text(
                         address.title,
-                        style: AppTextStyles.h3.copyWith(fontSize: 17, fontWeight: FontWeight.bold),
+                        style: AppTextStyles.h3.copyWith(
+                          fontSize: 17,
+                          fontWeight: FontWeight.bold,
+                        ),
                       ),
                       if (address.isDefault) ...[
                         const SizedBox(width: 8),
@@ -442,7 +474,9 @@ class _AddressListScreenState extends State<AddressListScreen> {
       context: context,
       builder: (context) {
         return AlertDialog(
-          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(20),
+          ),
           title: Row(
             children: [
               const HugeIcon(
@@ -456,12 +490,17 @@ class _AddressListScreenState extends State<AddressListScreen> {
           ),
           content: Text(
             'Apakah Anda yakin ingin menghapus alamat "${address.title}"? Tindakan ini tidak dapat dibatalkan.',
-            style: AppTextStyles.bodyMedium.copyWith(color: AppColors.textSecondary),
+            style: AppTextStyles.bodyMedium.copyWith(
+              color: AppColors.textSecondary,
+            ),
           ),
           actions: [
             TextButton(
               onPressed: () => Navigator.pop(context),
-              child: const Text('Batal', style: TextStyle(color: AppColors.textSecondary)),
+              child: const Text(
+                'Batal',
+                style: TextStyle(color: AppColors.textSecondary),
+              ),
             ),
             ElevatedButton(
               onPressed: () async {
@@ -472,7 +511,9 @@ class _AddressListScreenState extends State<AddressListScreen> {
                 ScaffoldMessenger.of(context).hideCurrentSnackBar();
                 ScaffoldMessenger.of(context).showSnackBar(
                   SnackBar(
-                    content: Text('Alamat "${address.title}" berhasil dihapus.'),
+                    content: Text(
+                      'Alamat "${address.title}" berhasil dihapus.',
+                    ),
                     backgroundColor: AppColors.error,
                     duration: const Duration(seconds: 2),
                   ),
@@ -480,9 +521,17 @@ class _AddressListScreenState extends State<AddressListScreen> {
               },
               style: ElevatedButton.styleFrom(
                 backgroundColor: AppColors.error,
-                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(12),
+                ),
               ),
-              child: const Text('Hapus', style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold)),
+              child: const Text(
+                'Hapus',
+                style: TextStyle(
+                  color: Colors.white,
+                  fontWeight: FontWeight.bold,
+                ),
+              ),
             ),
           ],
         );

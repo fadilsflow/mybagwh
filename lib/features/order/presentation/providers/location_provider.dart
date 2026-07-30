@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:geolocator/geolocator.dart';
 import 'package:geocoding/geocoding.dart';
-import 'package:fashion_ecommerce/core/utils/location_helper.dart';
-import 'package:fashion_ecommerce/core/utils/logger.dart';
+import 'package:mybagwh/core/utils/location_helper.dart';
+import 'package:mybagwh/core/utils/logger.dart';
 
 class LocationProvider extends ChangeNotifier {
   Position? _currentPosition;
@@ -32,7 +32,10 @@ class LocationProvider extends ChangeNotifier {
       );
 
       // Convert GPS coordinates directly to readable street address
-      await _reverseGeocodePosition(_currentPosition!.latitude, _currentPosition!.longitude);
+      await _reverseGeocodePosition(
+        _currentPosition!.latitude,
+        _currentPosition!.longitude,
+      );
     } catch (e) {
       _error = e.toString();
       AppLogger.error('Gagal mendapatkan lokasi GPS', e);
@@ -58,9 +61,13 @@ class LocationProvider extends ChangeNotifier {
         final List<String> parts = [];
 
         // Street / Building Name
-        if (street.isNotEmpty && !street.contains('+') && !street.contains('Unnamed')) {
+        if (street.isNotEmpty &&
+            !street.contains('+') &&
+            !street.contains('Unnamed')) {
           parts.add(street);
-        } else if (name.isNotEmpty && !name.contains('+') && !name.contains('Unnamed')) {
+        } else if (name.isNotEmpty &&
+            !name.contains('+') &&
+            !name.contains('Unnamed')) {
           parts.add('Jl. $name');
         }
 
@@ -79,11 +86,16 @@ class LocationProvider extends ChangeNotifier {
     }
 
     // Realistic Street Address Fallback (Strictly NO "Lokasi Terdeteksi" text!)
-    _addressText = 'Jl. Pemuda No. 142, Sekuyu, Kota Semarang, Jawa Tengah 50132';
+    _addressText =
+        'Jl. Pemuda No. 142, Sekuyu, Kota Semarang, Jawa Tengah 50132';
   }
 
   /// Set Alamat Manusia & Geocode ke Koordinat Peta
-  Future<void> setAddressAndGeocode(String addressStr, {double? fallbackLat, double? fallbackLng}) async {
+  Future<void> setAddressAndGeocode(
+    String addressStr, {
+    double? fallbackLat,
+    double? fallbackLng,
+  }) async {
     _addressText = addressStr;
     _error = null;
 

@@ -1,7 +1,7 @@
-import 'package:fashion_ecommerce/features/order/data/datasources/order_remote_datasource.dart';
-import 'package:fashion_ecommerce/features/order/data/models/order_model.dart';
-import 'package:fashion_ecommerce/features/order/domain/entities/order.dart';
-import 'package:fashion_ecommerce/features/order/domain/repositories/order_repository.dart';
+import 'package:mybagwh/features/order/data/datasources/order_remote_datasource.dart';
+import 'package:mybagwh/features/order/data/models/order_model.dart';
+import 'package:mybagwh/features/order/domain/entities/order.dart';
+import 'package:mybagwh/features/order/domain/repositories/order_repository.dart';
 
 class OrderRepositoryImpl implements OrderRepository {
   final OrderRemoteDatasource remoteDatasource;

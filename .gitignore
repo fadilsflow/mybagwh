@@ -26,21 +26,22 @@ migrate_working_dir/
 .pub-cache/
 .pub/
 /build/
+/android/build/
 /coverage/
 
 # Environment files
 .env
 .env.*
+!.env.example
 
 # Secrets & Certificates
 *.keystore
 *.jks
 *.pem
 *.p12
-google-services.json
-GoogleService-Info.plist
-firebase_options.dart
-lib/firebase_options.dart
+
+# Firebase client configuration is intentionally versioned. Access control
+# belongs in Firestore rules; service-account credentials must never be added.
 
 # Symbolication related
 app.*.symbols

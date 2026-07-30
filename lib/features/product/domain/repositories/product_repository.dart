@@ -1,4 +1,4 @@
-import 'package:fashion_ecommerce/features/product/domain/entities/product.dart';
+import 'package:mybagwh/features/product/domain/entities/product.dart';
 
 abstract class ProductRepository {
   Future<List<Product>> getAllProducts();

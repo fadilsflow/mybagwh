@@ -3,32 +3,32 @@ import 'package:flutter/material.dart';
 class AppColors {
   AppColors._();
 
-  // Primary Theme: Minimalist Black & White / High Contrast (SoleStep Design System)
-  static const Color primary = Color(0xFF111111);        // Main dark surface / Primary CTA
-  static const Color primaryLight = Color(0xFF333333);   // Charcoal
-  static const Color primaryDark = Color(0xFF000000);    // Pure Black
+  // MyBagWH: warm editorial rose
+  static const Color primary = Color(0xFFBE185D);
+  static const Color primaryLight = Color(0xFFEC4899);
+  static const Color primaryDark = Color(0xFF831843);
 
   // Secondary
-  static const Color secondary = Color(0xFF6C757D);     // Cool grey
-  static const Color secondaryLight = Color(0xFFF8F9FA); // Container background
-  static const Color accent = Color(0xFFE53935);        // Accent Red / Sale badge
+  static const Color secondary = Color(0xFFD97706);
+  static const Color secondaryLight = Color(0xFFFDF2F8);
+  static const Color accent = Color(0xFFD97706);
 
   // Neutral
-  static const Color background = Color(0xFFFFFFFF);    // Clean White
+  static const Color background = Color(0xFFFDF2F8);
   static const Color surface = Color(0xFFFFFFFF);
-  static const Color surfaceVariant = Color(0xFFF8F9FA); // Light Grey container
+  static const Color surfaceVariant = Color(0xFFFBF1F5);
   static const Color cardColor = Color(0xFFFFFFFF);
 
   // Text
-  static const Color textPrimary = Color(0xFF111111);   // High contrast dark
-  static const Color textSecondary = Color(0xFF6C757D); // Subtitle / Grey text
-  static const Color textHint = Color(0xFF9E9E9E);      // Placeholder
+  static const Color textPrimary = Color(0xFF0F172A);
+  static const Color textSecondary = Color(0xFF475569);
+  static const Color textHint = Color(0xFF64748B);
   static const Color textOnPrimary = Color(0xFFFFFFFF);
 
   // Status
   static const Color success = Color(0xFF2E7D32);
   static const Color warning = Color(0xFFFFC107);
-  static const Color error = Color(0xFFE53935);
+  static const Color error = Color(0xFFDC2626);
   static const Color info = Color(0xFF1976D2);
 
   // Order Status Badge Colors
@@ -41,5 +41,5 @@ class AppColors {
   static const Color shimmerHighlight = Color(0xFFF5F5F5);
 
   // Shadow
-  static const Color shadow = Color(0x0F000000);
+  static const Color shadow = Color(0x1ABE185D);
 }

@@ -2,10 +2,10 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:go_router/go_router.dart';
 import 'package:hugeicons/hugeicons.dart';
-import 'package:fashion_ecommerce/app/theme/app_colors.dart';
-import 'package:fashion_ecommerce/app/theme/app_text_styles.dart';
-import 'package:fashion_ecommerce/features/product/presentation/providers/product_provider.dart';
-import 'package:fashion_ecommerce/shared/widgets/product_card.dart';
+import 'package:mybagwh/app/theme/app_colors.dart';
+import 'package:mybagwh/app/theme/app_text_styles.dart';
+import 'package:mybagwh/features/product/presentation/providers/product_provider.dart';
+import 'package:mybagwh/shared/widgets/product_card.dart';
 
 class WishlistScreen extends StatefulWidget {
   const WishlistScreen({super.key});
@@ -25,11 +25,20 @@ class _WishlistScreenState extends State<WishlistScreen> {
     // Filter by Brand category chip
     final filteredFavorites = allFavorites.where((p) {
       if (_selectedBrandFilter == 'All') return true;
-      return p.category.toLowerCase().contains(_selectedBrandFilter.toLowerCase()) ||
-             p.name.toLowerCase().contains(_selectedBrandFilter.toLowerCase());
+      return p.category.toLowerCase().contains(
+            _selectedBrandFilter.toLowerCase(),
+          ) ||
+          p.name.toLowerCase().contains(_selectedBrandFilter.toLowerCase());
     }).toList();
 
-    final brands = ['All', 'Nike', 'Adidas', 'Jordan', 'Puma', 'Converse', 'New Balance'];
+    final brands = [
+      'All',
+      'Tote',
+      'Handbag',
+      'Crossbody',
+      'Backpack',
+      'Travel',
+    ];
 
     return Scaffold(
       backgroundColor: AppColors.background,
@@ -79,7 +88,9 @@ class _WishlistScreenState extends State<WishlistScreen> {
                     label: Text(
                       brand,
                       style: TextStyle(
-                        color: isSelected ? Colors.white : AppColors.textPrimary,
+                        color: isSelected
+                            ? Colors.white
+                            : AppColors.textPrimary,
                         fontWeight: FontWeight.bold,
                         fontSize: 13,
                       ),
@@ -95,7 +106,9 @@ class _WishlistScreenState extends State<WishlistScreen> {
                     selectedColor: AppColors.primary,
                     backgroundColor: Colors.white,
                     side: BorderSide(
-                      color: isSelected ? Colors.transparent : Colors.grey.shade300,
+                      color: isSelected
+                          ? Colors.transparent
+                          : Colors.grey.shade300,
                       width: 1.5,
                     ),
                     shape: RoundedRectangleBorder(
@@ -113,26 +126,27 @@ class _WishlistScreenState extends State<WishlistScreen> {
             child: allFavorites.isEmpty
                 ? _buildEmptyState()
                 : filteredFavorites.isEmpty
-                    ? _buildFilteredEmptyState()
-                    : GridView.builder(
-                        padding: const EdgeInsets.all(20),
-                        gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+                ? _buildFilteredEmptyState()
+                : GridView.builder(
+                    padding: const EdgeInsets.all(20),
+                    gridDelegate:
+                        const SliverGridDelegateWithFixedCrossAxisCount(
                           crossAxisCount: 2,
                           crossAxisSpacing: 16,
                           mainAxisSpacing: 20,
                           childAspectRatio: 0.64,
                         ),
-                        itemCount: filteredFavorites.length,
-                        itemBuilder: (context, index) {
-                          final product = filteredFavorites[index];
-                          return ProductCard(
-                            product: product,
-                            onTap: () {
-                              context.push('/products/${product.id}');
-                            },
-                          );
+                    itemCount: filteredFavorites.length,
+                    itemBuilder: (context, index) {
+                      final product = filteredFavorites[index];
+                      return ProductCard(
+                        product: product,
+                        onTap: () {
+                          context.push('/products/${product.id}');
                         },
-                      ),
+                      );
+                    },
+                  ),
           ),
         ],
       ),
@@ -167,7 +181,7 @@ class _WishlistScreenState extends State<WishlistScreen> {
             ),
             const SizedBox(height: 12),
             Text(
-              'Jelajahi katalog kami dan ketuk ikon hati pada sepatu favorit Anda untuk menyimpannya di sini.',
+              'Jelajahi katalog kami dan ketuk ikon hati pada tas favorit Anda untuk menyimpannya di sini.',
               style: AppTextStyles.bodyMedium.copyWith(
                 color: AppColors.textSecondary,
               ),
@@ -177,7 +191,7 @@ class _WishlistScreenState extends State<WishlistScreen> {
             ElevatedButton.icon(
               onPressed: () => context.push('/products'),
               icon: const HugeIcon(
-                icon: HugeIcons.strokeRoundedRunningShoes,
+                icon: HugeIcons.strokeRoundedShoppingBag01,
                 color: Colors.white,
                 size: 20,
               ),
@@ -191,7 +205,10 @@ class _WishlistScreenState extends State<WishlistScreen> {
               ),
               style: ElevatedButton.styleFrom(
                 backgroundColor: AppColors.primary,
-                padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 14),
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 24,
+                  vertical: 14,
+                ),
                 shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(100),
                 ),
@@ -217,13 +234,13 @@ class _WishlistScreenState extends State<WishlistScreen> {
             ),
             const SizedBox(height: 16),
             Text(
-              'Tidak Ada Sepatu Favorit',
+              'Tidak Ada Tas Favorit',
               style: AppTextStyles.h3,
               textAlign: TextAlign.center,
             ),
             const SizedBox(height: 8),
             Text(
-              'Anda belum memfavoritkan produk sepatu dari brand $_selectedBrandFilter.',
+              'Anda belum memfavoritkan tas dari kategori $_selectedBrandFilter.',
               style: AppTextStyles.bodyMedium.copyWith(
                 color: AppColors.textSecondary,
               ),

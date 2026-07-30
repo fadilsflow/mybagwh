@@ -1,13 +1,13 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
-import 'package:fashion_ecommerce/core/errors/exceptions.dart';
-import 'package:fashion_ecommerce/features/order/data/models/order_model.dart';
+import 'package:mybagwh/core/errors/exceptions.dart';
+import 'package:mybagwh/features/order/data/models/order_model.dart';
 
 class OrderRemoteDatasource {
   final FirebaseFirestore _firestore;
 
   OrderRemoteDatasource({FirebaseFirestore? firestore})
-      : _firestore = firestore ?? FirebaseFirestore.instance;
+    : _firestore = firestore ?? FirebaseFirestore.instance;
 
   CollectionReference get _ordersRef => _firestore.collection('orders');
 
@@ -26,13 +26,17 @@ class OrderRemoteDatasource {
       }
 
       // Tambahkan info produk ke items
-      final items = order.items.map((item) => {
-        'product_id': item.productId,
-        'product_name': item.productName ?? '',
-        'quantity': item.quantity,
-        'price': item.price,
-        'image_url': item.imageUrl,
-      }).toList();
+      final items = order.items
+          .map(
+            (item) => {
+              'product_id': item.productId,
+              'product_name': item.productName ?? '',
+              'quantity': item.quantity,
+              'price': item.price,
+              'image_url': item.imageUrl,
+            },
+          )
+          .toList();
       data['items'] = items;
 
       final docRef = await _ordersRef.add(data);

@@ -1,4 +1,4 @@
-import 'package:fashion_ecommerce/features/auth/domain/repositories/auth_repository.dart';
+import 'package:mybagwh/features/auth/domain/repositories/auth_repository.dart';
 
 class Logout {
   final AuthRepository repository;

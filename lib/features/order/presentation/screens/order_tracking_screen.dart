@@ -2,9 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:go_router/go_router.dart';
 import 'package:hugeicons/hugeicons.dart';
-import 'package:fashion_ecommerce/app/theme/app_colors.dart';
-import 'package:fashion_ecommerce/app/theme/app_text_styles.dart';
-import 'package:fashion_ecommerce/core/utils/receipt_helper.dart';
+import 'package:mybagwh/app/theme/app_colors.dart';
+import 'package:mybagwh/app/theme/app_text_styles.dart';
+import 'package:mybagwh/core/utils/receipt_helper.dart';
 
 class OrderTrackingScreen extends StatefulWidget {
   final String orderId;
@@ -27,14 +27,19 @@ class _OrderTrackingScreenState extends State<OrderTrackingScreen> {
   }
 
   String _formatPrice(double price) {
-    return price.toStringAsFixed(0).replaceAllMapped(
+    return price
+        .toStringAsFixed(0)
+        .replaceAllMapped(
           RegExp(r'(\d{1,3})(?=(\d{3})+(?!\d))'),
           (Match m) => '${m[1]}.',
         );
   }
 
-  void _showLeaveReviewSheet(BuildContext context, Map<String, dynamic> orderData) {
-    final customerName = orderData['customer_name'] ?? 'Pelanggan Kixora';
+  void _showLeaveReviewSheet(
+    BuildContext context,
+    Map<String, dynamic> orderData,
+  ) {
+    final customerName = orderData['customer_name'] ?? 'Pelanggan MyBagWH';
     final List items = (orderData['items'] as List?) ?? [];
     int selectedProductIndex = 0;
 
@@ -48,10 +53,15 @@ class _OrderTrackingScreenState extends State<OrderTrackingScreen> {
       builder: (context) {
         return StatefulBuilder(
           builder: (context, setModalState) {
-            final Map currentProduct = items.isNotEmpty ? items[selectedProductIndex] : {};
-            final String productName = currentProduct['product_name'] ?? 'Sepatu Authentic';
-            final String? productId = currentProduct['product_id'] ?? currentProduct['id'];
-            final String? imgUrl = currentProduct['image_url'] ?? currentProduct['imageUrl'];
+            final Map currentProduct = items.isNotEmpty
+                ? items[selectedProductIndex]
+                : {};
+            final String productName =
+                currentProduct['product_name'] ?? 'Tas Authentic';
+            final String? productId =
+                currentProduct['product_id'] ?? currentProduct['id'];
+            final String? imgUrl =
+                currentProduct['image_url'] ?? currentProduct['imageUrl'];
 
             return Padding(
               padding: EdgeInsets.only(
@@ -79,7 +89,9 @@ class _OrderTrackingScreenState extends State<OrderTrackingScreen> {
                       alignment: Alignment.centerLeft,
                       child: Text(
                         'Pilih Produk yang Diulas:',
-                        style: AppTextStyles.labelLarge.copyWith(fontWeight: FontWeight.bold),
+                        style: AppTextStyles.labelLarge.copyWith(
+                          fontWeight: FontWeight.bold,
+                        ),
                       ),
                     ),
                     const SizedBox(height: 8),
@@ -98,8 +110,11 @@ class _OrderTrackingScreenState extends State<OrderTrackingScreen> {
                             return DropdownMenuItem<int>(
                               value: idx,
                               child: Text(
-                                item['product_name'] ?? 'Sepatu ${idx + 1}',
-                                style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w600),
+                                item['product_name'] ?? 'Tas ${idx + 1}',
+                                style: const TextStyle(
+                                  fontSize: 14,
+                                  fontWeight: FontWeight.w600,
+                                ),
                                 overflow: TextOverflow.ellipsis,
                               ),
                             );
@@ -143,15 +158,17 @@ class _OrderTrackingScreenState extends State<OrderTrackingScreen> {
                                   child: Image.network(
                                     imgUrl,
                                     fit: BoxFit.contain,
-                                    errorBuilder: (_, __, ___) => const HugeIcon(
-                                      icon: HugeIcons.strokeRoundedRunningShoes,
-                                      color: AppColors.primary,
-                                      size: 32,
-                                    ),
+                                    errorBuilder: (_, __, ___) =>
+                                        const HugeIcon(
+                                          icon: HugeIcons
+                                              .strokeRoundedShoppingBag01,
+                                          color: AppColors.primary,
+                                          size: 32,
+                                        ),
                                   ),
                                 )
                               : const HugeIcon(
-                                  icon: HugeIcons.strokeRoundedRunningShoes,
+                                  icon: HugeIcons.strokeRoundedShoppingBag01,
                                   color: AppColors.primary,
                                   size: 32,
                                 ),
@@ -187,13 +204,18 @@ class _OrderTrackingScreenState extends State<OrderTrackingScreen> {
                   const SizedBox(height: 20),
 
                   Text(
-                    'Bagaimana kualitas sepatu & layanan kami?',
-                    style: AppTextStyles.h3.copyWith(fontSize: 15, fontWeight: FontWeight.bold),
+                    'Bagaimana kualitas tas & layanan kami?',
+                    style: AppTextStyles.h3.copyWith(
+                      fontSize: 15,
+                      fontWeight: FontWeight.bold,
+                    ),
                   ),
                   const SizedBox(height: 4),
                   Text(
                     'Pilih bintang & tulis ulasan pengalaman Anda.',
-                    style: AppTextStyles.caption.copyWith(color: AppColors.textSecondary),
+                    style: AppTextStyles.caption.copyWith(
+                      color: AppColors.textSecondary,
+                    ),
                   ),
                   const SizedBox(height: 14),
 
@@ -224,8 +246,12 @@ class _OrderTrackingScreenState extends State<OrderTrackingScreen> {
                     controller: _reviewController,
                     maxLines: 3,
                     decoration: InputDecoration(
-                      hintText: 'Tulis ulasan Anda di sini (contoh: Sepatu sangat nyaman, ori, kiriman cepat!)...',
-                      hintStyle: const TextStyle(fontSize: 13, color: Colors.grey),
+                      hintText:
+                          'Tulis ulasan Anda di sini (contoh: Tas sangat nyaman, ori, kiriman cepat!)...',
+                      hintStyle: const TextStyle(
+                        fontSize: 13,
+                        color: Colors.grey,
+                      ),
                       fillColor: const Color(0xFFF7F3F2),
                       filled: true,
                       border: OutlineInputBorder(
@@ -246,25 +272,33 @@ class _OrderTrackingScreenState extends State<OrderTrackingScreen> {
 
                             try {
                               // Save Permanent Review for the selected product
-                              await FirebaseFirestore.instance.collection('reviews').add({
-                                'order_id': widget.orderId,
-                                'product_id': productId ?? '',
-                                'product_name': productName,
-                                'user_name': customerName,
-                                'rating': _userRating,
-                                'comment': _reviewController.text.trim().isEmpty
-                                    ? 'Sepatu sangat bagus, nyaman dipakai dan pengiriman cepat!'
-                                    : _reviewController.text.trim(),
-                                'created_at': DateTime.now().toIso8601String(),
-                                'time_ago': 'Baru saja',
-                              });
+                              await FirebaseFirestore.instance
+                                  .collection('reviews')
+                                  .add({
+                                    'order_id': widget.orderId,
+                                    'product_id': productId ?? '',
+                                    'product_name': productName,
+                                    'user_name': customerName,
+                                    'rating': _userRating,
+                                    'comment':
+                                        _reviewController.text.trim().isEmpty
+                                        ? 'Tas sangat bagus, nyaman dipakai dan pengiriman cepat!'
+                                        : _reviewController.text.trim(),
+                                    'created_at': DateTime.now()
+                                        .toIso8601String(),
+                                    'time_ago': 'Baru saja',
+                                  });
 
                               if (mounted) {
                                 Navigator.pop(context);
-                                ScaffoldMessenger.of(context).hideCurrentSnackBar();
+                                ScaffoldMessenger.of(
+                                  context,
+                                ).hideCurrentSnackBar();
                                 ScaffoldMessenger.of(context).showSnackBar(
                                   const SnackBar(
-                                    content: Text('Ulasan berhasil dikirim. Terima kasih!'),
+                                    content: Text(
+                                      'Ulasan berhasil dikirim. Terima kasih!',
+                                    ),
                                     backgroundColor: AppColors.success,
                                     duration: Duration(seconds: 3),
                                   ),
@@ -335,7 +369,10 @@ class _OrderTrackingScreenState extends State<OrderTrackingScreen> {
     return Scaffold(
       backgroundColor: AppColors.background,
       appBar: AppBar(
-        title: Text('Pelacakan Pesanan', style: AppTextStyles.h2.copyWith(fontSize: 20)),
+        title: Text(
+          'Pelacakan Pesanan',
+          style: AppTextStyles.h2.copyWith(fontSize: 20),
+        ),
         leading: IconButton(
           onPressed: () => context.pop(),
           icon: const HugeIcon(
@@ -348,14 +385,14 @@ class _OrderTrackingScreenState extends State<OrderTrackingScreen> {
       body: StreamBuilder<QuerySnapshot>(
         stream: widget.orderId.trim().isNotEmpty
             ? FirebaseFirestore.instance
-                .collection('orders')
-                .where(FieldPath.documentId, isEqualTo: widget.orderId)
-                .snapshots()
+                  .collection('orders')
+                  .where(FieldPath.documentId, isEqualTo: widget.orderId)
+                  .snapshots()
             : FirebaseFirestore.instance
-                .collection('orders')
-                .orderBy('created_at', descending: true)
-                .limit(1)
-                .snapshots(),
+                  .collection('orders')
+                  .orderBy('created_at', descending: true)
+                  .limit(1)
+                  .snapshots(),
         builder: (context, snapshot) {
           if (snapshot.connectionState == ConnectionState.waiting) {
             return const Center(
@@ -372,15 +409,20 @@ class _OrderTrackingScreenState extends State<OrderTrackingScreen> {
           }
 
           final String status = (orderData['status'] ?? 'Baru').toString();
-          final double totalPrice = (orderData['total_price'] as num?)?.toDouble() ?? 0.0;
+          final double totalPrice =
+              (orderData['total_price'] as num?)?.toDouble() ?? 0.0;
           final List items = (orderData['items'] as List?) ?? [];
-          final String recipientName = orderData['customer_name'] ?? 'Pelanggan Kixora';
-          final String recipientPhone = orderData['customer_phone'] ?? '081234567890';
+          final String recipientName =
+              orderData['customer_name'] ?? 'Pelanggan MyBagWH';
+          final String recipientPhone =
+              orderData['customer_phone'] ?? '081234567890';
           final String address = orderData['address'] ?? 'Alamat Pemesanan';
 
           final displayId = currentDocId.length > 8
               ? currentDocId.substring(0, 8).toUpperCase()
-              : (currentDocId.isNotEmpty ? currentDocId.toUpperCase() : 'KIXORA-88');
+              : (currentDocId.isNotEmpty
+                    ? currentDocId.toUpperCase()
+                    : 'KIXORA-88');
 
           final bool isShipped = status == 'Dikirim' || status == 'Selesai';
           final bool isCompleted = status == 'Selesai';
@@ -417,17 +459,25 @@ class _OrderTrackingScreenState extends State<OrderTrackingScreen> {
                             children: [
                               Text(
                                 'Pesanan #${displayId}',
-                                style: AppTextStyles.h3.copyWith(fontSize: 16, fontWeight: FontWeight.bold),
+                                style: AppTextStyles.h3.copyWith(
+                                  fontSize: 16,
+                                  fontWeight: FontWeight.bold,
+                                ),
                               ),
                               const SizedBox(height: 2),
                               Text(
                                 '${items.length} Barang Dipesan',
-                                style: AppTextStyles.caption.copyWith(color: AppColors.textSecondary),
+                                style: AppTextStyles.caption.copyWith(
+                                  color: AppColors.textSecondary,
+                                ),
                               ),
                             ],
                           ),
                           Container(
-                            padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: 10,
+                              vertical: 4,
+                            ),
                             decoration: BoxDecoration(
                               color: isCompleted
                                   ? AppColors.success.withValues(alpha: 0.12)
@@ -437,7 +487,9 @@ class _OrderTrackingScreenState extends State<OrderTrackingScreen> {
                             child: Text(
                               status.toUpperCase(),
                               style: TextStyle(
-                                color: isCompleted ? AppColors.success : AppColors.primary,
+                                color: isCompleted
+                                    ? AppColors.success
+                                    : AppColors.primary,
                                 fontSize: 11,
                                 fontWeight: FontWeight.bold,
                               ),
@@ -451,8 +503,9 @@ class _OrderTrackingScreenState extends State<OrderTrackingScreen> {
 
                       // Products List
                       ...items.map((it) {
-                        final itName = it['product_name'] ?? 'Sepatu Authentic';
-                        final itPrice = (it['price'] as num?)?.toDouble() ?? 0.0;
+                        final itName = it['product_name'] ?? 'Tas Authentic';
+                        final itPrice =
+                            (it['price'] as num?)?.toDouble() ?? 0.0;
                         final itQty = (it['quantity'] as num?)?.toInt() ?? 1;
                         final itImg = it['image_url'] ?? it['imageUrl'];
 
@@ -468,7 +521,9 @@ class _OrderTrackingScreenState extends State<OrderTrackingScreen> {
                                   color: const Color(0xFFF7F3F2),
                                   borderRadius: BorderRadius.circular(12),
                                 ),
-                                child: (itImg != null && itImg.toString().isNotEmpty)
+                                child:
+                                    (itImg != null &&
+                                        itImg.toString().isNotEmpty)
                                     ? ColorFiltered(
                                         colorFilter: const ColorFilter.mode(
                                           Color(0xFFF7F3F2),
@@ -477,15 +532,18 @@ class _OrderTrackingScreenState extends State<OrderTrackingScreen> {
                                         child: Image.network(
                                           itImg.toString(),
                                           fit: BoxFit.contain,
-                                          errorBuilder: (_, __, ___) => const HugeIcon(
-                                            icon: HugeIcons.strokeRoundedRunningShoes,
-                                            color: AppColors.primary,
-                                            size: 24,
-                                          ),
+                                          errorBuilder: (_, __, ___) =>
+                                              const HugeIcon(
+                                                icon: HugeIcons
+                                                    .strokeRoundedShoppingBag01,
+                                                color: AppColors.primary,
+                                                size: 24,
+                                              ),
                                         ),
                                       )
                                     : const HugeIcon(
-                                        icon: HugeIcons.strokeRoundedRunningShoes,
+                                        icon: HugeIcons
+                                            .strokeRoundedShoppingBag01,
                                         color: AppColors.primary,
                                         size: 24,
                                       ),
@@ -558,20 +616,28 @@ class _OrderTrackingScreenState extends State<OrderTrackingScreen> {
                 const SizedBox(height: 24),
 
                 // 2. Timeline Progress Steps (Real Status Synchronized)
-                Text('Status Pengiriman & Pelacakan', style: AppTextStyles.h3.copyWith(fontSize: 17, fontWeight: FontWeight.bold)),
+                Text(
+                  'Status Pengiriman & Pelacakan',
+                  style: AppTextStyles.h3.copyWith(
+                    fontSize: 17,
+                    fontWeight: FontWeight.bold,
+                  ),
+                ),
                 const SizedBox(height: 16),
 
                 _buildTimelineItem(
                   title: 'Pesanan Dibuat',
                   time: 'Berhasil dikirim ke sistem',
-                  description: 'Data pesanan pelanggan $recipientName telah diterima.',
+                  description:
+                      'Data pesanan pelanggan $recipientName telah diterima.',
                   isCompleted: true,
                   isLast: false,
                 ),
                 _buildTimelineItem(
                   title: 'Diproses Gudang',
                   time: 'Persiapan Pengemasan',
-                  description: 'Sepatu disiapkan & diperiksa kualitasnya oleh tim gudang.',
+                  description:
+                      'Tas disiapkan & diperiksa kualitasnya oleh tim gudang.',
                   isCompleted: status != 'Baru',
                   isLast: false,
                 ),
@@ -586,7 +652,8 @@ class _OrderTrackingScreenState extends State<OrderTrackingScreen> {
                 _buildTimelineItem(
                   title: 'Pesanan Selesai & Diterima',
                   time: isCompleted ? 'Selesai' : 'Estimasi 1-2 Hari',
-                  description: 'Paket sepatu diterima dengan sukses & terverifikasi.',
+                  description:
+                      'Paket tas diterima dengan sukses & terverifikasi.',
                   isCompleted: isCompleted,
                   isLast: true,
                 ),
@@ -603,13 +670,18 @@ class _OrderTrackingScreenState extends State<OrderTrackingScreen> {
                   child: Column(
                     children: [
                       Text(
-                        isCompleted ? 'Pesanan Selesai' : 'Paket Sudah Diterima?',
-                        style: AppTextStyles.h3.copyWith(fontSize: 17, fontWeight: FontWeight.bold),
+                        isCompleted
+                            ? 'Pesanan Selesai'
+                            : 'Paket Sudah Diterima?',
+                        style: AppTextStyles.h3.copyWith(
+                          fontSize: 17,
+                          fontWeight: FontWeight.bold,
+                        ),
                       ),
                       const SizedBox(height: 6),
                       Text(
                         isCompleted
-                            ? 'Terima kasih atas ulasan & kepercayaan Anda pada Kixora Sneakers.'
+                            ? 'Terima kasih atas ulasan & kepercayaan Anda pada MyBagWH.'
                             : 'Konfirmasi penerimaan paket dan berikan ulasan serta bintang penilaian Anda.',
                         textAlign: TextAlign.center,
                         style: AppTextStyles.caption.copyWith(
@@ -620,7 +692,8 @@ class _OrderTrackingScreenState extends State<OrderTrackingScreen> {
 
                       if (isCompleted) ...[
                         ElevatedButton(
-                          onPressed: () => _showLeaveReviewSheet(context, orderData),
+                          onPressed: () =>
+                              _showLeaveReviewSheet(context, orderData),
                           style: ElevatedButton.styleFrom(
                             minimumSize: const Size.fromHeight(52),
                             backgroundColor: AppColors.primary,
@@ -646,9 +719,10 @@ class _OrderTrackingScreenState extends State<OrderTrackingScreen> {
                                 .collection('orders')
                                 .doc(currentDocId)
                                 .update({
-                              'status': 'Selesai',
-                              'updated_at': DateTime.now().toIso8601String(),
-                            });
+                                  'status': 'Selesai',
+                                  'updated_at': DateTime.now()
+                                      .toIso8601String(),
+                                });
                             messenger.showSnackBar(
                               const SnackBar(
                                 content: Text('Pesanan berhasil diselesaikan!'),
@@ -688,16 +762,22 @@ class _OrderTrackingScreenState extends State<OrderTrackingScreen> {
                             totalPrice: totalPrice,
                             items: items.map((it) {
                               return {
-                                'name': it['product_name'] ?? 'Sepatu Authentic',
-                                'quantity': (it['quantity'] as num?)?.toInt() ?? 1,
-                                'price': (it['price'] as num?)?.toDouble() ?? totalPrice,
+                                'name': it['product_name'] ?? 'Tas Authentic',
+                                'quantity':
+                                    (it['quantity'] as num?)?.toInt() ?? 1,
+                                'price':
+                                    (it['price'] as num?)?.toDouble() ??
+                                    totalPrice,
                               };
                             }).toList(),
                           );
                         },
                         style: OutlinedButton.styleFrom(
                           minimumSize: const Size.fromHeight(50),
-                          side: const BorderSide(color: AppColors.primary, width: 1.5),
+                          side: const BorderSide(
+                            color: AppColors.primary,
+                            width: 1.5,
+                          ),
                           shape: RoundedRectangleBorder(
                             borderRadius: BorderRadius.circular(100),
                           ),
@@ -740,12 +820,12 @@ class _OrderTrackingScreenState extends State<OrderTrackingScreen> {
               width: 24,
               height: 24,
               decoration: BoxDecoration(
-                color: isCompleted
-                    ? AppColors.primary
-                    : Colors.white,
+                color: isCompleted ? AppColors.primary : Colors.white,
                 shape: BoxShape.circle,
                 border: Border.all(
-                  color: isCompleted ? AppColors.primary : const Color(0xFFC4C7C7),
+                  color: isCompleted
+                      ? AppColors.primary
+                      : const Color(0xFFC4C7C7),
                   width: 2,
                 ),
               ),
@@ -761,7 +841,9 @@ class _OrderTrackingScreenState extends State<OrderTrackingScreen> {
               Container(
                 width: 2,
                 height: 50,
-                color: isCompleted ? AppColors.primary : const Color(0xFFE9ECEF),
+                color: isCompleted
+                    ? AppColors.primary
+                    : const Color(0xFFE9ECEF),
               ),
           ],
         ),
@@ -782,7 +864,9 @@ class _OrderTrackingScreenState extends State<OrderTrackingScreen> {
                       style: AppTextStyles.labelLarge.copyWith(
                         fontWeight: FontWeight.bold,
                         fontSize: 15,
-                        color: isCompleted ? AppColors.textPrimary : AppColors.textHint,
+                        color: isCompleted
+                            ? AppColors.textPrimary
+                            : AppColors.textHint,
                       ),
                     ),
                     Text(
@@ -798,7 +882,9 @@ class _OrderTrackingScreenState extends State<OrderTrackingScreen> {
                 Text(
                   description,
                   style: AppTextStyles.caption.copyWith(
-                    color: isCompleted ? AppColors.textSecondary : AppColors.textHint,
+                    color: isCompleted
+                        ? AppColors.textSecondary
+                        : AppColors.textHint,
                   ),
                 ),
               ],

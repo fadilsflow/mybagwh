@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:fashion_ecommerce/features/admin/data/datasources/admin_remote_datasource.dart';
-import 'package:fashion_ecommerce/features/admin/data/repositories/admin_repository_impl.dart';
-import 'package:fashion_ecommerce/features/admin/domain/entities/order_detail.dart';
+import 'package:mybagwh/features/admin/data/datasources/admin_remote_datasource.dart';
+import 'package:mybagwh/features/admin/data/repositories/admin_repository_impl.dart';
+import 'package:mybagwh/features/admin/domain/entities/order_detail.dart';
 
 class AdminProvider extends ChangeNotifier {
   late final AdminRepositoryImpl _repository;

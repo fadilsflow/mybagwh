@@ -1,5 +1,5 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
-import 'package:fashion_ecommerce/core/utils/logger.dart';
+import 'package:mybagwh/core/utils/logger.dart';
 
 Future<void> main() async {
   AppLogger.info('Menghapus semua produk dari Firestore...');
@@ -10,5 +10,7 @@ Future<void> main() async {
     batch.delete(doc.reference);
   }
   await batch.commit();
-  AppLogger.success('Berhasil menghapus ${snapshot.docs.length} produk dari Firestore');
+  AppLogger.success(
+    'Berhasil menghapus ${snapshot.docs.length} produk dari Firestore',
+  );
 }

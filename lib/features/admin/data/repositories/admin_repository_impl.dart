@@ -1,6 +1,6 @@
-import 'package:fashion_ecommerce/features/admin/data/datasources/admin_remote_datasource.dart';
-import 'package:fashion_ecommerce/features/admin/domain/entities/order_detail.dart';
-import 'package:fashion_ecommerce/features/admin/domain/repositories/admin_repository.dart';
+import 'package:mybagwh/features/admin/data/datasources/admin_remote_datasource.dart';
+import 'package:mybagwh/features/admin/domain/entities/order_detail.dart';
+import 'package:mybagwh/features/admin/domain/repositories/admin_repository.dart';
 
 class AdminRepositoryImpl implements AdminRepository {
   final AdminRemoteDatasource remoteDatasource;

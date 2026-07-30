@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:fashion_ecommerce/core/storage/secure_storage.dart';
-import 'package:fashion_ecommerce/features/auth/data/datasources/auth_remote_datasource.dart';
-import 'package:fashion_ecommerce/features/auth/data/repositories/auth_repository_impl.dart';
-import 'package:fashion_ecommerce/features/auth/domain/entities/user.dart';
+import 'package:mybagwh/core/storage/secure_storage.dart';
+import 'package:mybagwh/features/auth/data/datasources/auth_remote_datasource.dart';
+import 'package:mybagwh/features/auth/data/repositories/auth_repository_impl.dart';
+import 'package:mybagwh/features/auth/domain/entities/user.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 
 class AuthProvider extends ChangeNotifier {
@@ -17,9 +17,7 @@ class AuthProvider extends ChangeNotifier {
   String? _error;
   bool _isLoggedIn = false;
 
-  AuthProvider({
-    required this.secureStorage,
-  }) {
+  AuthProvider({required this.secureStorage}) {
     _remoteDatasource = AuthRemoteDatasource();
     _repository = AuthRepositoryImpl(
       remoteDatasource: _remoteDatasource,
@@ -48,11 +46,17 @@ class AuthProvider extends ChangeNotifier {
       // Jika SharedPreferences belum ada, cek dari Firestore
       if (localPhotoUrl == null || localPhotoUrl.isEmpty) {
         try {
-          final doc = await FirebaseFirestore.instance.collection('users').doc(firebaseUser.uid).get();
+          final doc = await FirebaseFirestore.instance
+              .collection('users')
+              .doc(firebaseUser.uid)
+              .get();
           if (doc.exists && doc.data() != null) {
             localPhotoUrl = doc.data()!['photoUrl'] as String?;
             if (localPhotoUrl != null && localPhotoUrl.isNotEmpty) {
-              await prefs.setString('user_photo_${firebaseUser.uid}', localPhotoUrl);
+              await prefs.setString(
+                'user_photo_${firebaseUser.uid}',
+                localPhotoUrl,
+              );
             }
           }
         } catch (_) {}
@@ -129,9 +133,10 @@ class AuthProvider extends ChangeNotifier {
       final fbUser = _remoteDatasource.currentUser;
       if (fbUser != null) {
         await fbUser.updateDisplayName(newName);
-        await FirebaseFirestore.instance.collection('users').doc(fbUser.uid).update({
-          'name': newName,
-        });
+        await FirebaseFirestore.instance
+            .collection('users')
+            .doc(fbUser.uid)
+            .update({'name': newName});
 
         // Update user di memori
         if (_user != null) {
@@ -179,9 +184,10 @@ class AuthProvider extends ChangeNotifier {
 
         // Simpan dokumen Firestore user
         try {
-          await FirebaseFirestore.instance.collection('users').doc(fbUser.uid).set({
-            'photoUrl': photoUrl,
-          }, SetOptions(merge: true));
+          await FirebaseFirestore.instance
+              .collection('users')
+              .doc(fbUser.uid)
+              .set({'photoUrl': photoUrl}, SetOptions(merge: true));
         } catch (_) {}
 
         // Update objek _user di memori

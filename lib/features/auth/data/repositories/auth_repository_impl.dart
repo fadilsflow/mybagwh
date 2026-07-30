@@ -1,7 +1,7 @@
-import 'package:fashion_ecommerce/core/storage/secure_storage.dart';
-import 'package:fashion_ecommerce/features/auth/data/datasources/auth_remote_datasource.dart';
-import 'package:fashion_ecommerce/features/auth/domain/entities/user.dart';
-import 'package:fashion_ecommerce/features/auth/domain/repositories/auth_repository.dart';
+import 'package:mybagwh/core/storage/secure_storage.dart';
+import 'package:mybagwh/features/auth/data/datasources/auth_remote_datasource.dart';
+import 'package:mybagwh/features/auth/domain/entities/user.dart';
+import 'package:mybagwh/features/auth/domain/repositories/auth_repository.dart';
 
 class AuthRepositoryImpl implements AuthRepository {
   final AuthRemoteDatasource remoteDatasource;

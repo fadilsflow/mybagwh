@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:fashion_ecommerce/app/theme/app_colors.dart';
-import 'package:fashion_ecommerce/app/theme/app_text_styles.dart';
+import 'package:mybagwh/app/theme/app_colors.dart';
+import 'package:mybagwh/app/theme/app_text_styles.dart';
 
 class CategoryFilterChip extends StatelessWidget {
   final String label;
@@ -41,7 +41,9 @@ class CategoryFilterChip extends StatelessWidget {
           label,
           style: AppTextStyles.bodyMedium.copyWith(
             fontWeight: isSelected ? FontWeight.w600 : FontWeight.normal,
-            color: isSelected ? AppColors.textOnPrimary : AppColors.textSecondary,
+            color: isSelected
+                ? AppColors.textOnPrimary
+                : AppColors.textSecondary,
           ),
         ),
       ),

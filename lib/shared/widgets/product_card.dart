@@ -3,21 +3,17 @@ import 'package:provider/provider.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:hugeicons/hugeicons.dart';
-import 'package:fashion_ecommerce/app/theme/app_colors.dart';
-import 'package:fashion_ecommerce/app/theme/app_text_styles.dart';
-import 'package:fashion_ecommerce/features/product/domain/entities/product.dart';
-import 'package:fashion_ecommerce/features/product/presentation/providers/product_provider.dart';
-import 'package:fashion_ecommerce/core/utils/auth_helper.dart';
+import 'package:mybagwh/app/theme/app_colors.dart';
+import 'package:mybagwh/app/theme/app_text_styles.dart';
+import 'package:mybagwh/features/product/domain/entities/product.dart';
+import 'package:mybagwh/features/product/presentation/providers/product_provider.dart';
+import 'package:mybagwh/core/utils/auth_helper.dart';
 
 class ProductCard extends StatefulWidget {
   final Product product;
   final VoidCallback? onTap;
 
-  const ProductCard({
-    super.key,
-    required this.product,
-    this.onTap,
-  });
+  const ProductCard({super.key, required this.product, this.onTap});
 
   @override
   State<ProductCard> createState() => _ProductCardState();
@@ -25,7 +21,9 @@ class ProductCard extends StatefulWidget {
 
 class _ProductCardState extends State<ProductCard> {
   String _formatPrice(double price) {
-    return price.toStringAsFixed(0).replaceAllMapped(
+    return price
+        .toStringAsFixed(0)
+        .replaceAllMapped(
           RegExp(r'(\d{1,3})(?=(\d{3})+(?!\d))'),
           (Match m) => '${m[1]}.',
         );
@@ -60,27 +58,7 @@ class _ProductCardState extends State<ProductCard> {
                           Color(0xFFF8F9FA),
                           BlendMode.multiply,
                         ),
-                        child: CachedNetworkImage(
-                          imageUrl: widget.product.imageUrl ?? '',
-                          memCacheWidth: 400,
-                          memCacheHeight: 400,
-                          fit: BoxFit.contain,
-                          alignment: Alignment.center,
-                          placeholder: (context, url) => const Center(
-                            child: HugeIcon(
-                              icon: HugeIcons.strokeRoundedRunningShoes,
-                              size: 44,
-                              color: AppColors.textHint,
-                            ),
-                          ),
-                          errorWidget: (context, url, error) => const Center(
-                            child: HugeIcon(
-                              icon: HugeIcons.strokeRoundedRunningShoes,
-                              size: 44,
-                              color: AppColors.textHint,
-                            ),
-                          ),
-                        ),
+                        child: _buildProductImage(),
                       ),
                     ),
                   ),
@@ -93,7 +71,8 @@ class _ProductCardState extends State<ProductCard> {
                       onTap: () {
                         AuthHelper.checkLoginAndExecute(
                           context,
-                          message: 'Silakan masuk terlebih dahulu untuk menambahkan produk ini ke daftar Wishlist Anda.',
+                          message:
+                              'Silakan masuk terlebih dahulu untuk menambahkan produk ini ke daftar Wishlist Anda.',
                           onAuthenticated: () {
                             productProvider.toggleFavorite(widget.product.id);
                           },
@@ -107,7 +86,9 @@ class _ProductCardState extends State<ProductCard> {
                         ),
                         child: Icon(
                           isFavorite ? Icons.favorite : Icons.favorite_border,
-                          color: isFavorite ? AppColors.accent : AppColors.textPrimary,
+                          color: isFavorite
+                              ? AppColors.accent
+                              : AppColors.textPrimary,
                           size: 22,
                         ),
                       ),
@@ -136,16 +117,23 @@ class _ProductCardState extends State<ProductCard> {
             stream: FirebaseFirestore.instance.collection('orders').snapshots(),
             builder: (context, ordersSnapshot) {
               int realSoldCount = 0;
-              if (ordersSnapshot.hasData && ordersSnapshot.data!.docs.isNotEmpty) {
+              if (ordersSnapshot.hasData &&
+                  ordersSnapshot.data!.docs.isNotEmpty) {
                 for (var doc in ordersSnapshot.data!.docs) {
                   final data = doc.data() as Map<String, dynamic>;
                   final items = (data['items'] as List?) ?? [];
                   for (var item in items) {
                     if (item is Map) {
-                      final pId = (item['product_id'] ?? item['id'] ?? '').toString();
-                      final pName = (item['product_name'] ?? item['name'] ?? '').toString();
-                      if (pId == widget.product.id || (pName.isNotEmpty && pName == widget.product.name)) {
-                        final qty = (item['quantity'] as num?)?.toInt() ?? (item['qty'] as num?)?.toInt() ?? 1;
+                      final pId = (item['product_id'] ?? item['id'] ?? '')
+                          .toString();
+                      final pName = (item['product_name'] ?? item['name'] ?? '')
+                          .toString();
+                      if (pId == widget.product.id ||
+                          (pName.isNotEmpty && pName == widget.product.name)) {
+                        final qty =
+                            (item['quantity'] as num?)?.toInt() ??
+                            (item['qty'] as num?)?.toInt() ??
+                            1;
                         realSoldCount += qty;
                       }
                     }
@@ -154,26 +142,28 @@ class _ProductCardState extends State<ProductCard> {
               }
 
               return StreamBuilder<QuerySnapshot>(
-                stream: FirebaseFirestore.instance.collection('reviews').snapshots(),
+                stream: FirebaseFirestore.instance
+                    .collection('reviews')
+                    .snapshots(),
                 builder: (context, reviewsSnapshot) {
                   double cardRating = widget.product.rating;
 
-                  if (reviewsSnapshot.hasData && reviewsSnapshot.data!.docs.isNotEmpty) {
+                  if (reviewsSnapshot.hasData &&
+                      reviewsSnapshot.data!.docs.isNotEmpty) {
                     final prodDocs = reviewsSnapshot.data!.docs.where((doc) {
                       final data = doc.data() as Map<String, dynamic>;
                       final pId = (data['product_id'] ?? '').toString();
                       final pName = (data['product_name'] ?? '').toString();
-                      return pId == widget.product.id || (pName.isNotEmpty && pName == widget.product.name);
+                      return pId == widget.product.id ||
+                          (pName.isNotEmpty && pName == widget.product.name);
                     }).toList();
 
                     if (prodDocs.isNotEmpty) {
-                      final totalRating = prodDocs.fold<double>(
-                        0.0,
-                        (acc, d) {
-                          final data = d.data() as Map<String, dynamic>;
-                          return acc + ((data['rating'] as num?)?.toDouble() ?? 5.0);
-                        },
-                      );
+                      final totalRating = prodDocs.fold<double>(0.0, (acc, d) {
+                        final data = d.data() as Map<String, dynamic>;
+                        return acc +
+                            ((data['rating'] as num?)?.toDouble() ?? 5.0);
+                      });
                       cardRating = totalRating / prodDocs.length;
                     }
                   }
@@ -195,7 +185,10 @@ class _ProductCardState extends State<ProductCard> {
                         ),
                       ),
                       Container(
-                        padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 6,
+                          vertical: 2,
+                        ),
                         decoration: BoxDecoration(
                           color: const Color(0xFFF1EDEC),
                           borderRadius: BorderRadius.circular(6),
@@ -228,6 +221,36 @@ class _ProductCardState extends State<ProductCard> {
           ),
         ],
       ),
+    );
+  }
+
+  Widget _buildProductImage() {
+    final imageUrl = widget.product.imageUrl ?? '';
+    const fallback = Center(
+      child: Icon(
+        Icons.shopping_bag_outlined,
+        size: 44,
+        color: AppColors.textHint,
+      ),
+    );
+
+    if (imageUrl.startsWith('assets/')) {
+      return Image.asset(
+        imageUrl,
+        fit: BoxFit.contain,
+        alignment: Alignment.center,
+        errorBuilder: (_, __, ___) => fallback,
+      );
+    }
+
+    return CachedNetworkImage(
+      imageUrl: imageUrl,
+      memCacheWidth: 400,
+      memCacheHeight: 400,
+      fit: BoxFit.contain,
+      alignment: Alignment.center,
+      placeholder: (_, __) => fallback,
+      errorWidget: (_, __, ___) => fallback,
     );
   }
 }

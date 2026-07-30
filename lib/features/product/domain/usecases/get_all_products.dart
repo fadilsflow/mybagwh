@@ -1,5 +1,5 @@
-import 'package:fashion_ecommerce/features/product/domain/entities/product.dart';
-import 'package:fashion_ecommerce/features/product/domain/repositories/product_repository.dart';
+import 'package:mybagwh/features/product/domain/entities/product.dart';
+import 'package:mybagwh/features/product/domain/repositories/product_repository.dart';
 
 class GetAllProducts {
   final ProductRepository repository;

@@ -1,7 +1,7 @@
 class AppConstants {
   AppConstants._();
 
-  static const String appName = 'Kixora Sneakers';
+  static const String appName = 'MyBagWH';
   static const int connectionTimeout = 15000;
   static const int receiveTimeout = 15000;
   static const int cacheDuration = 3600;
@@ -19,15 +19,19 @@ class AppConstants {
   static const String statusDiproses = 'Diproses';
   static const String statusSelesai = 'Selesai';
 
-  // Product categories for shoes
-  static const String categorySneakers = 'Sneakers';
-  static const String categoryRunning = 'Running';
-  static const String categoryCasual = 'Casual';
-  static const String categoryFormal = 'Formal';
+  // Bag categories
+  static const String categoryTote = 'Tote';
+  static const String categoryHandbag = 'Handbag';
+  static const String categoryCrossbody = 'Crossbody';
+  static const String categoryBackpack = 'Backpack';
+  static const String categoryShoulderBag = 'Shoulder Bag';
+  static const String categoryTravel = 'Travel';
   static const List<String> categories = [
-    categorySneakers,
-    categoryRunning,
-    categoryCasual,
-    categoryFormal,
+    categoryTote,
+    categoryHandbag,
+    categoryCrossbody,
+    categoryBackpack,
+    categoryShoulderBag,
+    categoryTravel,
   ];
 }

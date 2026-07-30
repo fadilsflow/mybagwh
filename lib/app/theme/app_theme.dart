@@ -22,7 +22,7 @@ class AppTheme {
     );
 
     return baseTheme.copyWith(
-      textTheme: GoogleFonts.urbanistTextTheme(baseTheme.textTheme),
+      textTheme: GoogleFonts.interTextTheme(baseTheme.textTheme),
 
       // AppBar Theme
       appBarTheme: AppBarTheme(
@@ -30,7 +30,7 @@ class AppTheme {
         foregroundColor: AppColors.textPrimary,
         elevation: 0,
         centerTitle: true,
-        titleTextStyle: GoogleFonts.urbanist(
+        titleTextStyle: GoogleFonts.inter(
           fontSize: 18,
           fontWeight: FontWeight.bold,
           color: AppColors.textPrimary,
@@ -42,9 +42,7 @@ class AppTheme {
         color: AppColors.cardColor,
         elevation: 2,
         shadowColor: AppColors.shadow,
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(16),
-        ),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
       ),
 
       // Elevated Button Theme
@@ -57,7 +55,7 @@ class AppTheme {
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(100),
           ),
-          textStyle: GoogleFonts.urbanist(
+          textStyle: GoogleFonts.inter(
             fontSize: 16,
             fontWeight: FontWeight.bold,
           ),
@@ -73,7 +71,7 @@ class AppTheme {
             borderRadius: BorderRadius.circular(100),
           ),
           side: const BorderSide(color: AppColors.primary, width: 2),
-          textStyle: GoogleFonts.urbanist(
+          textStyle: GoogleFonts.inter(
             fontSize: 16,
             fontWeight: FontWeight.bold,
           ),
@@ -84,9 +82,12 @@ class AppTheme {
       inputDecorationTheme: InputDecorationTheme(
         filled: true,
         fillColor: AppColors.surfaceVariant,
-        contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
-        hintStyle: GoogleFonts.urbanist(color: AppColors.textHint),
-        labelStyle: GoogleFonts.urbanist(color: AppColors.textPrimary),
+        contentPadding: const EdgeInsets.symmetric(
+          horizontal: 16,
+          vertical: 14,
+        ),
+        hintStyle: GoogleFonts.inter(color: AppColors.textHint),
+        labelStyle: GoogleFonts.inter(color: AppColors.textPrimary),
         border: OutlineInputBorder(
           borderRadius: BorderRadius.circular(16),
           borderSide: BorderSide.none,

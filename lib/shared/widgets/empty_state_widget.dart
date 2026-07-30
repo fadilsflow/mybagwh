@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:hugeicons/hugeicons.dart';
-import 'package:fashion_ecommerce/app/theme/app_colors.dart';
-import 'package:fashion_ecommerce/app/theme/app_text_styles.dart';
+import 'package:mybagwh/app/theme/app_colors.dart';
+import 'package:mybagwh/app/theme/app_text_styles.dart';
 
 class EmptyStateWidget extends StatelessWidget {
   final String title;
@@ -31,11 +31,7 @@ class EmptyStateWidget extends StatelessWidget {
               color: AppColors.textHint.withValues(alpha: 0.5),
             ),
             const SizedBox(height: 16),
-            Text(
-              title,
-              textAlign: TextAlign.center,
-              style: AppTextStyles.h4,
-            ),
+            Text(title, textAlign: TextAlign.center, style: AppTextStyles.h4),
             if (subtitle != null) ...[
               const SizedBox(height: 8),
               Text(
@@ -46,10 +42,7 @@ class EmptyStateWidget extends StatelessWidget {
                 ),
               ),
             ],
-            if (action != null) ...[
-              const SizedBox(height: 24),
-              action!,
-            ],
+            if (action != null) ...[const SizedBox(height: 24), action!],
           ],
         ),
       ),

@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_map/flutter_map.dart';
 import 'package:latlong2/latlong.dart';
 import 'package:hugeicons/hugeicons.dart';
-import 'package:fashion_ecommerce/app/theme/app_colors.dart';
+import 'package:mybagwh/app/theme/app_colors.dart';
 
 class MapPreviewWidget extends StatelessWidget {
   final double latitude;
@@ -35,7 +35,7 @@ class MapPreviewWidget extends StatelessWidget {
           children: [
             TileLayer(
               urlTemplate: 'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
-              userAgentPackageName: 'com.solestep.app',
+              userAgentPackageName: 'com.mybagwh.app',
             ),
             MarkerLayer(
               markers: [

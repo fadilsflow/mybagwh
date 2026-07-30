@@ -1,6 +1,6 @@
 import 'package:geolocator/geolocator.dart';
-import 'package:fashion_ecommerce/core/errors/exceptions.dart';
-import 'package:fashion_ecommerce/core/utils/logger.dart';
+import 'package:mybagwh/core/errors/exceptions.dart';
+import 'package:mybagwh/core/utils/logger.dart';
 
 class LocationHelper {
   LocationHelper._();
@@ -22,7 +22,8 @@ class LocationHelper {
 
     if (permission == LocationPermission.deniedForever) {
       throw LocationException(
-        message: 'Izin lokasi ditolak permanen. Silakan aktifkan di pengaturan.',
+        message:
+            'Izin lokasi ditolak permanen. Silakan aktifkan di pengaturan.',
       );
     }
 
@@ -48,9 +49,7 @@ class LocationHelper {
       return position;
     } catch (e) {
       AppLogger.error('Gagal mendapatkan lokasi', e);
-      throw LocationException(
-        message: 'Gagal mendapatkan lokasi. Coba lagi.',
-      );
+      throw LocationException(message: 'Gagal mendapatkan lokasi. Coba lagi.');
     }
   }
 

@@ -1,13 +1,13 @@
 import 'package:sqflite/sqflite.dart';
-import 'package:fashion_ecommerce/core/database/database_helper.dart';
-import 'package:fashion_ecommerce/core/utils/logger.dart';
-import 'package:fashion_ecommerce/features/product/data/models/product_model.dart';
+import 'package:mybagwh/core/database/database_helper.dart';
+import 'package:mybagwh/core/utils/logger.dart';
+import 'package:mybagwh/features/product/data/models/product_model.dart';
 
 class ProductLocalDatasource {
   final DatabaseHelper _dbHelper;
 
   ProductLocalDatasource({required DatabaseHelper dbHelper})
-      : _dbHelper = dbHelper;
+    : _dbHelper = dbHelper;
 
   /// Ambil semua produk dari cache SQLite
   Future<List<ProductModel>> getCachedProducts() async {
@@ -41,20 +41,25 @@ class ProductLocalDatasource {
     }
   }
 
-  /// Simpan produk Kicks ke cache SQLite (tanpa menghapus produk yang sudah ada)
+  /// Simpan produk katalog ke cache SQLite (tanpa menghapus produk yang sudah ada)
   Future<void> appendProducts(List<ProductModel> products) async {
     try {
       final db = await _dbHelper.database;
       if (db == null) return;
       final batch = db.batch();
       for (final product in products) {
-        batch.insert('products', product.toMap(),
-            conflictAlgorithm: ConflictAlgorithm.replace);
+        batch.insert(
+          'products',
+          product.toMap(),
+          conflictAlgorithm: ConflictAlgorithm.replace,
+        );
       }
       await batch.commit(noResult: true);
-      AppLogger.success('✅ ${products.length} produk Kicks.dev ditambahkan ke cache SQLite');
+      AppLogger.success(
+        '✅ ${products.length} produk katalog ditambahkan ke cache SQLite',
+      );
     } catch (e) {
-      AppLogger.warning('Gagal append produk Kicks ke SQLite: $e');
+      AppLogger.warning('Gagal append produk katalog ke SQLite: $e');
     }
   }
 

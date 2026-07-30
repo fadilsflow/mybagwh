@@ -1,4 +1,4 @@
-import 'package:fashion_ecommerce/features/admin/domain/entities/order_detail.dart';
+import 'package:mybagwh/features/admin/domain/entities/order_detail.dart';
 
 class OrderDetailModel extends OrderDetail {
   const OrderDetailModel({
@@ -29,8 +29,8 @@ class OrderDetailModel extends OrderDetail {
           : DateTime.now(),
       items: json['items'] != null
           ? (json['items'] as List)
-              .map((item) => OrderDetailItemModel.fromJson(item))
-              .toList()
+                .map((item) => OrderDetailItemModel.fromJson(item))
+                .toList()
           : [],
     );
   }

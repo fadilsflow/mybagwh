@@ -6,10 +6,10 @@ import 'package:geolocator/geolocator.dart';
 import 'package:dio/dio.dart';
 import 'package:go_router/go_router.dart';
 import 'package:hugeicons/hugeicons.dart';
-import 'package:fashion_ecommerce/app/theme/app_colors.dart';
-import 'package:fashion_ecommerce/app/theme/app_text_styles.dart';
-import 'package:fashion_ecommerce/features/profile/data/models/address_item.dart';
-import 'package:fashion_ecommerce/features/profile/data/repositories/address_repository.dart';
+import 'package:mybagwh/app/theme/app_colors.dart';
+import 'package:mybagwh/app/theme/app_text_styles.dart';
+import 'package:mybagwh/features/profile/data/models/address_item.dart';
+import 'package:mybagwh/features/profile/data/repositories/address_repository.dart';
 
 class AddNewAddressScreen extends StatefulWidget {
   const AddNewAddressScreen({super.key});
@@ -21,14 +21,16 @@ class AddNewAddressScreen extends StatefulWidget {
 class _AddNewAddressScreenState extends State<AddNewAddressScreen> {
   final MapController _mapController = MapController();
   final TextEditingController _searchController = TextEditingController();
-  final TextEditingController _nameController = TextEditingController(text: 'Rumah');
+  final TextEditingController _nameController = TextEditingController(
+    text: 'Rumah',
+  );
   final TextEditingController _addressController = TextEditingController();
 
   final Dio _dio = Dio(
     BaseOptions(
       connectTimeout: const Duration(seconds: 8),
       receiveTimeout: const Duration(seconds: 8),
-      headers: {'User-Agent': 'SoleStepFootwear/1.0 (Mobile Fashion App)'},
+      headers: {'User-Agent': 'MyBagWHBags/1.0 (Mobile Fashion App)'},
     ),
   );
 
@@ -77,7 +79,9 @@ class _AddNewAddressScreenState extends State<AddNewAddressScreen> {
       if (permission == LocationPermission.deniedForever && mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
           const SnackBar(
-            content: Text('⚠️ Izin lokasi ditolak. Mohon aktifkan izin lokasi di Pengaturan HP.'),
+            content: Text(
+              '⚠️ Izin lokasi ditolak. Mohon aktifkan izin lokasi di Pengaturan HP.',
+            ),
             backgroundColor: AppColors.error,
           ),
         );
@@ -92,30 +96,31 @@ class _AddNewAddressScreenState extends State<AddNewAddressScreen> {
       }
 
       // 2. Fetch high accuracy position with strict 4s timeout so it NEVER hangs
-      Position position = await Geolocator.getCurrentPosition(
-        locationSettings: const LocationSettings(
-          accuracy: LocationAccuracy.high,
-          timeLimit: Duration(seconds: 4),
-        ),
-      ).timeout(
-        const Duration(seconds: 4),
-        onTimeout: () async {
-          Position? fallbackPos = await Geolocator.getLastKnownPosition();
-          if (fallbackPos != null) return fallbackPos;
-          return Position(
-            longitude: _currentLatLng.longitude,
-            latitude: _currentLatLng.latitude,
-            timestamp: DateTime.now(),
-            accuracy: 0,
-            altitude: 0,
-            altitudeAccuracy: 0,
-            heading: 0,
-            headingAccuracy: 0,
-            speed: 0,
-            speedAccuracy: 0,
+      Position position =
+          await Geolocator.getCurrentPosition(
+            locationSettings: const LocationSettings(
+              accuracy: LocationAccuracy.high,
+              timeLimit: Duration(seconds: 4),
+            ),
+          ).timeout(
+            const Duration(seconds: 4),
+            onTimeout: () async {
+              Position? fallbackPos = await Geolocator.getLastKnownPosition();
+              if (fallbackPos != null) return fallbackPos;
+              return Position(
+                longitude: _currentLatLng.longitude,
+                latitude: _currentLatLng.latitude,
+                timestamp: DateTime.now(),
+                accuracy: 0,
+                altitude: 0,
+                altitudeAccuracy: 0,
+                heading: 0,
+                headingAccuracy: 0,
+                speed: 0,
+                speedAccuracy: 0,
+              );
+            },
           );
-        },
-      );
 
       if (mounted) {
         _currentLatLng = LatLng(position.latitude, position.longitude);
@@ -156,42 +161,77 @@ class _AddNewAddressScreenState extends State<AddNewAddressScreen> {
       if (response.data is Map) {
         final Map data = response.data;
         final String displayName = (data['display_name'] ?? '').toString();
-        final List<String> displayParts = displayName.split(',').map((e) => e.trim()).where((e) => e.isNotEmpty).toList();
+        final List<String> displayParts = displayName
+            .split(',')
+            .map((e) => e.trim())
+            .where((e) => e.isNotEmpty)
+            .toList();
 
         final Map addressMap = (data['address'] is Map) ? data['address'] : {};
 
-        final String road = (addressMap['road'] ??
-            addressMap['pedestrian'] ??
-            addressMap['footway'] ??
-            addressMap['residential'] ??
-            addressMap['suburb'] ??
-            addressMap['neighbourhood'] ??
-            addressMap['village'] ??
-            addressMap['town'] ??
-            addressMap['city_district'] ??
-            addressMap['city'] ??
-            (displayParts.isNotEmpty ? displayParts.first : 'Titik Lokasi Terpilih')).toString();
+        final String road =
+            (addressMap['road'] ??
+                    addressMap['pedestrian'] ??
+                    addressMap['footway'] ??
+                    addressMap['residential'] ??
+                    addressMap['suburb'] ??
+                    addressMap['neighbourhood'] ??
+                    addressMap['village'] ??
+                    addressMap['town'] ??
+                    addressMap['city_district'] ??
+                    addressMap['city'] ??
+                    (displayParts.isNotEmpty
+                        ? displayParts.first
+                        : 'Titik Lokasi Terpilih'))
+                .toString();
 
-        final String houseNum = (addressMap['house_number'] ?? addressMap['building'] ?? '').toString();
-        final String suburb = (addressMap['suburb'] ?? addressMap['village'] ?? addressMap['neighbourhood'] ?? addressMap['quarter'] ?? '').toString();
-        final String city = (addressMap['city'] ?? addressMap['city_district'] ?? addressMap['town'] ?? addressMap['county'] ?? addressMap['municipality'] ?? '').toString();
-        final String state = (addressMap['state'] ?? addressMap['region'] ?? '').toString();
+        final String houseNum =
+            (addressMap['house_number'] ?? addressMap['building'] ?? '')
+                .toString();
+        final String suburb =
+            (addressMap['suburb'] ??
+                    addressMap['village'] ??
+                    addressMap['neighbourhood'] ??
+                    addressMap['quarter'] ??
+                    '')
+                .toString();
+        final String city =
+            (addressMap['city'] ??
+                    addressMap['city_district'] ??
+                    addressMap['town'] ??
+                    addressMap['county'] ??
+                    addressMap['municipality'] ??
+                    '')
+                .toString();
+        final String state = (addressMap['state'] ?? addressMap['region'] ?? '')
+            .toString();
         final String postcode = (addressMap['postcode'] ?? '').toString();
 
-        final String streetPart = houseNum.isNotEmpty ? '$road No. $houseNum' : road;
-        final String districtPart = [suburb, city, state, postcode]
-            .where((s) => s.toString().trim().isNotEmpty && s != road)
-            .join(', ');
+        final String streetPart = houseNum.isNotEmpty
+            ? '$road No. $houseNum'
+            : road;
+        final String districtPart = [
+          suburb,
+          city,
+          state,
+          postcode,
+        ].where((s) => s.toString().trim().isNotEmpty && s != road).join(', ');
 
-        final String fullAddressText = displayName.isNotEmpty ? displayName : '$streetPart, $districtPart';
+        final String fullAddressText = displayName.isNotEmpty
+            ? displayName
+            : '$streetPart, $districtPart';
 
         if (mounted) {
           setState(() {
             _selectedStreetName = streetPart;
-            _selectedDistrict = districtPart.isNotEmpty ? districtPart : streetPart;
+            _selectedDistrict = districtPart.isNotEmpty
+                ? districtPart
+                : streetPart;
             _addressController.text = fullAddressText;
 
-            if (_nameController.text.isEmpty || _nameController.text == 'Rumah' || _nameController.text.startsWith('Alamat')) {
+            if (_nameController.text.isEmpty ||
+                _nameController.text == 'Rumah' ||
+                _nameController.text.startsWith('Alamat')) {
               if (suburb.isNotEmpty) {
                 _nameController.text = 'Alamat $suburb';
               } else if (city.isNotEmpty) {
@@ -261,7 +301,10 @@ class _AddNewAddressScreenState extends State<AddNewAddressScreen> {
             final lat = double.tryParse(item['lat']?.toString() ?? '0') ?? 0.0;
             final lon = double.tryParse(item['lon']?.toString() ?? '0') ?? 0.0;
             return {
-              'title': item['name'] ?? item['display_name']?.toString().split(',').first ?? query,
+              'title':
+                  item['name'] ??
+                  item['display_name']?.toString().split(',').first ??
+                  query,
               'address': item['display_name'] ?? query,
               'latLng': LatLng(lat, lon),
             };
@@ -358,9 +401,12 @@ class _AddNewAddressScreenState extends State<AddNewAddressScreen> {
                           _currentLatLng = position.center;
                         });
                         _debounceTimer?.cancel();
-                        _debounceTimer = Timer(const Duration(milliseconds: 250), () {
-                          _reverseGeocode(_currentLatLng);
-                        });
+                        _debounceTimer = Timer(
+                          const Duration(milliseconds: 250),
+                          () {
+                            _reverseGeocode(_currentLatLng);
+                          },
+                        );
                       }
                     },
                     onTap: (tapPosition, point) {
@@ -373,8 +419,9 @@ class _AddNewAddressScreenState extends State<AddNewAddressScreen> {
                   ),
                   children: [
                     TileLayer(
-                      urlTemplate: 'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
-                      userAgentPackageName: 'com.solestep.fashion_ecommerce',
+                      urlTemplate:
+                          'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
+                      userAgentPackageName: 'com.mybagwh.mybagwh',
                     ),
                   ],
                 ),
@@ -388,7 +435,10 @@ class _AddNewAddressScreenState extends State<AddNewAddressScreen> {
                       children: [
                         // Dynamic Address Callout Pill Badge
                         Container(
-                          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 14,
+                            vertical: 8,
+                          ),
                           decoration: BoxDecoration(
                             color: AppColors.primary,
                             borderRadius: BorderRadius.circular(100),
@@ -423,7 +473,9 @@ class _AddNewAddressScreenState extends State<AddNewAddressScreen> {
                                 mainAxisSize: MainAxisSize.min,
                                 children: [
                                   ConstrainedBox(
-                                    constraints: const BoxConstraints(maxWidth: 160),
+                                    constraints: const BoxConstraints(
+                                      maxWidth: 160,
+                                    ),
                                     child: Text(
                                       _selectedStreetName,
                                       style: const TextStyle(
@@ -436,7 +488,9 @@ class _AddNewAddressScreenState extends State<AddNewAddressScreen> {
                                     ),
                                   ),
                                   ConstrainedBox(
-                                    constraints: const BoxConstraints(maxWidth: 160),
+                                    constraints: const BoxConstraints(
+                                      maxWidth: 160,
+                                    ),
                                     child: Text(
                                       _selectedDistrict,
                                       style: const TextStyle(
@@ -497,7 +551,10 @@ class _AddNewAddressScreenState extends State<AddNewAddressScreen> {
                   right: 76,
                   bottom: 16,
                   child: Container(
-                    padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 12,
+                      vertical: 8,
+                    ),
                     decoration: BoxDecoration(
                       color: Colors.white.withValues(alpha: 0.92),
                       borderRadius: BorderRadius.circular(100),
@@ -571,7 +628,10 @@ class _AddNewAddressScreenState extends State<AddNewAddressScreen> {
               child: Column(
                 children: [
                   Padding(
-                    padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 16,
+                      vertical: 8,
+                    ),
                     child: Row(
                       children: [
                         CircleAvatar(
@@ -614,7 +674,10 @@ class _AddNewAddressScreenState extends State<AddNewAddressScreen> {
                               },
                               decoration: InputDecoration(
                                 hintText: 'Cari jalan, kelurahan, atau kota...',
-                                hintStyle: const TextStyle(fontSize: 13, color: Colors.grey),
+                                hintStyle: const TextStyle(
+                                  fontSize: 13,
+                                  color: Colors.grey,
+                                ),
                                 prefixIconConstraints: const BoxConstraints(
                                   minWidth: 38,
                                   minHeight: 38,
@@ -629,7 +692,11 @@ class _AddNewAddressScreenState extends State<AddNewAddressScreen> {
                                 ),
                                 suffixIcon: _searchController.text.isNotEmpty
                                     ? IconButton(
-                                        icon: const Icon(Icons.clear, size: 18, color: Colors.grey),
+                                        icon: const Icon(
+                                          Icons.clear,
+                                          size: 18,
+                                          color: Colors.grey,
+                                        ),
                                         onPressed: () {
                                           _searchController.clear();
                                           _onSearchQueryChanged('');
@@ -637,7 +704,9 @@ class _AddNewAddressScreenState extends State<AddNewAddressScreen> {
                                       )
                                     : null,
                                 border: InputBorder.none,
-                                contentPadding: const EdgeInsets.symmetric(vertical: 12),
+                                contentPadding: const EdgeInsets.symmetric(
+                                  vertical: 12,
+                                ),
                               ),
                             ),
                           ),
@@ -666,7 +735,8 @@ class _AddNewAddressScreenState extends State<AddNewAddressScreen> {
                         shrinkWrap: true,
                         padding: const EdgeInsets.symmetric(vertical: 8),
                         itemCount: _searchResults.length,
-                        separatorBuilder: (context, index) => const Divider(height: 1),
+                        separatorBuilder: (context, index) =>
+                            const Divider(height: 1),
                         itemBuilder: (context, index) {
                           final loc = _searchResults[index];
                           return ListTile(
@@ -681,11 +751,17 @@ class _AddNewAddressScreenState extends State<AddNewAddressScreen> {
                             ),
                             title: Text(
                               loc['title'],
-                              style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 14),
+                              style: const TextStyle(
+                                fontWeight: FontWeight.bold,
+                                fontSize: 14,
+                              ),
                             ),
                             subtitle: Text(
                               loc['address'],
-                              style: const TextStyle(fontSize: 12, color: Colors.grey),
+                              style: const TextStyle(
+                                fontSize: 12,
+                                color: Colors.grey,
+                              ),
                               maxLines: 1,
                               overflow: TextOverflow.ellipsis,
                             ),
@@ -748,7 +824,10 @@ class _AddNewAddressScreenState extends State<AddNewAddressScreen> {
                     // Input 1: Name Address
                     Text(
                       'Name Address',
-                      style: AppTextStyles.h3.copyWith(fontSize: 15, fontWeight: FontWeight.bold),
+                      style: AppTextStyles.h3.copyWith(
+                        fontSize: 15,
+                        fontWeight: FontWeight.bold,
+                      ),
                     ),
                     const SizedBox(height: 8),
                     Container(
@@ -760,9 +839,13 @@ class _AddNewAddressScreenState extends State<AddNewAddressScreen> {
                         controller: _nameController,
                         style: const TextStyle(fontWeight: FontWeight.w600),
                         decoration: const InputDecoration(
-                          hintText: 'Enter name (e.g. Rumah, Kantor, Apartemen)',
+                          hintText:
+                              'Enter name (e.g. Rumah, Kantor, Apartemen)',
                           border: InputBorder.none,
-                          contentPadding: EdgeInsets.symmetric(horizontal: 20, vertical: 16),
+                          contentPadding: EdgeInsets.symmetric(
+                            horizontal: 20,
+                            vertical: 16,
+                          ),
                         ),
                       ),
                     ),
@@ -774,7 +857,10 @@ class _AddNewAddressScreenState extends State<AddNewAddressScreen> {
                       children: [
                         Text(
                           'Address Details',
-                          style: AppTextStyles.h3.copyWith(fontSize: 15, fontWeight: FontWeight.bold),
+                          style: AppTextStyles.h3.copyWith(
+                            fontSize: 15,
+                            fontWeight: FontWeight.bold,
+                          ),
                         ),
                         if (_isGeocoding) ...[
                           const SizedBox(
@@ -797,9 +883,13 @@ class _AddNewAddressScreenState extends State<AddNewAddressScreen> {
                       child: TextField(
                         controller: _addressController,
                         maxLines: 2,
-                        style: const TextStyle(fontWeight: FontWeight.w600, fontSize: 13),
+                        style: const TextStyle(
+                          fontWeight: FontWeight.w600,
+                          fontSize: 13,
+                        ),
                         decoration: const InputDecoration(
-                          hintText: 'Geser titik peta atau cari alamat di atas...',
+                          hintText:
+                              'Geser titik peta atau cari alamat di atas...',
                           border: InputBorder.none,
                           suffixIcon: Padding(
                             padding: EdgeInsets.all(12),
@@ -809,7 +899,10 @@ class _AddNewAddressScreenState extends State<AddNewAddressScreen> {
                               size: 20,
                             ),
                           ),
-                          contentPadding: EdgeInsets.symmetric(horizontal: 20, vertical: 14),
+                          contentPadding: EdgeInsets.symmetric(
+                            horizontal: 20,
+                            vertical: 14,
+                          ),
                         ),
                       ),
                     ),

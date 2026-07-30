@@ -1,14 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
-import 'package:fashion_ecommerce/app/theme/app_colors.dart';
-import 'package:fashion_ecommerce/app/theme/app_text_styles.dart';
+import 'package:mybagwh/app/theme/app_colors.dart';
+import 'package:mybagwh/app/theme/app_text_styles.dart';
 import 'package:hugeicons/hugeicons.dart';
-import 'package:fashion_ecommerce/features/admin/presentation/providers/admin_provider.dart';
-import 'package:fashion_ecommerce/features/admin/presentation/widgets/order_status_badge.dart';
-import 'package:fashion_ecommerce/features/admin/presentation/widgets/customer_location_map.dart';
-import 'package:fashion_ecommerce/shared/widgets/loading_indicator.dart';
-import 'package:fashion_ecommerce/shared/widgets/error_widget.dart';
+import 'package:mybagwh/features/admin/presentation/providers/admin_provider.dart';
+import 'package:mybagwh/features/admin/presentation/widgets/order_status_badge.dart';
+import 'package:mybagwh/features/admin/presentation/widgets/customer_location_map.dart';
+import 'package:mybagwh/shared/widgets/loading_indicator.dart';
+import 'package:mybagwh/shared/widgets/error_widget.dart';
 
 class AdminOrderDetailScreen extends StatefulWidget {
   final String orderId;
@@ -16,8 +16,7 @@ class AdminOrderDetailScreen extends StatefulWidget {
   const AdminOrderDetailScreen({super.key, required this.orderId});
 
   @override
-  State<AdminOrderDetailScreen> createState() =>
-      _AdminOrderDetailScreenState();
+  State<AdminOrderDetailScreen> createState() => _AdminOrderDetailScreenState();
 }
 
 class _AdminOrderDetailScreenState extends State<AdminOrderDetailScreen> {
@@ -30,7 +29,9 @@ class _AdminOrderDetailScreenState extends State<AdminOrderDetailScreen> {
   }
 
   String _formatPrice(double price) {
-    return price.toStringAsFixed(0).replaceAllMapped(
+    return price
+        .toStringAsFixed(0)
+        .replaceAllMapped(
           RegExp(r'(\d{1,3})(?=(\d{3})+(?!\d))'),
           (Match m) => '${m[1]}.',
         );
@@ -54,8 +55,7 @@ class _AdminOrderDetailScreenState extends State<AdminOrderDetailScreen> {
       body: Consumer<AdminProvider>(
         builder: (context, admin, _) {
           if (admin.isLoading) {
-            return const LoadingIndicator(
-                message: 'Memuat detail pesanan...');
+            return const LoadingIndicator(message: 'Memuat detail pesanan...');
           }
 
           if (admin.error != null) {
@@ -67,8 +67,7 @@ class _AdminOrderDetailScreenState extends State<AdminOrderDetailScreen> {
 
           final order = admin.selectedOrder;
           if (order == null) {
-            return const AppErrorWidget(
-                message: 'Pesanan tidak ditemukan');
+            return const AppErrorWidget(message: 'Pesanan tidak ditemukan');
           }
 
           return SingleChildScrollView(
@@ -84,18 +83,14 @@ class _AdminOrderDetailScreenState extends State<AdminOrderDetailScreen> {
                     color: AppColors.surface,
                     borderRadius: BorderRadius.circular(16),
                     boxShadow: [
-                      BoxShadow(
-                        color: AppColors.shadow,
-                        blurRadius: 4,
-                      ),
+                      BoxShadow(color: AppColors.shadow, blurRadius: 4),
                     ],
                   ),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Row(
-                        mainAxisAlignment:
-                            MainAxisAlignment.spaceBetween,
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
                           Expanded(
                             child: Text(
@@ -138,10 +133,7 @@ class _AdminOrderDetailScreenState extends State<AdminOrderDetailScreen> {
                     color: AppColors.surface,
                     borderRadius: BorderRadius.circular(16),
                     boxShadow: [
-                      BoxShadow(
-                        color: AppColors.shadow,
-                        blurRadius: 4,
-                      ),
+                      BoxShadow(color: AppColors.shadow, blurRadius: 4),
                     ],
                   ),
                   child: CustomerLocationMap(
@@ -157,56 +149,61 @@ class _AdminOrderDetailScreenState extends State<AdminOrderDetailScreen> {
                   title: 'Rincian Produk yang Dipesan',
                   icon: HugeIcons.strokeRoundedShoppingBag01,
                   children: [
-                    ...order.items.map((item) => Padding(
-                          padding: const EdgeInsets.only(bottom: 8),
-                          child: Row(
-                            children: [
-                              Container(
-                                width: 52,
-                                height: 52,
-                                padding: const EdgeInsets.all(6),
-                                decoration: BoxDecoration(
-                                  color: const Color(0xFFF7F3F2),
-                                  borderRadius: BorderRadius.circular(12),
-                                ),
-                                child: item.imageUrl != null
-                                    ? Image.network(
-                                        item.imageUrl!,
-                                        fit: BoxFit.contain,
-                                        errorBuilder: (context, error, stackTrace) => const HugeIcon(
-                                          icon: HugeIcons.strokeRoundedRunningShoes,
-                                          color: AppColors.primary,
-                                        ),
-                                      )
-                                    : const HugeIcon(
-                                        icon: HugeIcons.strokeRoundedRunningShoes,
-                                        color: AppColors.primary,
-                                      ),
+                    ...order.items.map(
+                      (item) => Padding(
+                        padding: const EdgeInsets.only(bottom: 8),
+                        child: Row(
+                          children: [
+                            Container(
+                              width: 52,
+                              height: 52,
+                              padding: const EdgeInsets.all(6),
+                              decoration: BoxDecoration(
+                                color: const Color(0xFFF7F3F2),
+                                borderRadius: BorderRadius.circular(12),
                               ),
-                              const SizedBox(width: 12),
-                              Expanded(
-                                child: Column(
-                                  crossAxisAlignment:
-                                      CrossAxisAlignment.start,
-                                  children: [
-                                    Text(
-                                      item.productName,
-                                      style: AppTextStyles.labelLarge,
+                              child: item.imageUrl != null
+                                  ? Image.network(
+                                      item.imageUrl!,
+                                      fit: BoxFit.contain,
+                                      errorBuilder:
+                                          (context, error, stackTrace) =>
+                                              const HugeIcon(
+                                                icon: HugeIcons
+                                                    .strokeRoundedShoppingBag01,
+                                                color: AppColors.primary,
+                                              ),
+                                    )
+                                  : const HugeIcon(
+                                      icon:
+                                          HugeIcons.strokeRoundedShoppingBag01,
+                                      color: AppColors.primary,
                                     ),
-                                    Text(
-                                      '${item.quantity}x Rp ${_formatPrice(item.price)}',
-                                      style: AppTextStyles.bodySmall,
-                                    ),
-                                  ],
-                                ),
+                            ),
+                            const SizedBox(width: 12),
+                            Expanded(
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Text(
+                                    item.productName,
+                                    style: AppTextStyles.labelLarge,
+                                  ),
+                                  Text(
+                                    '${item.quantity}x Rp ${_formatPrice(item.price)}',
+                                    style: AppTextStyles.bodySmall,
+                                  ),
+                                ],
                               ),
-                              Text(
-                                'Rp ${_formatPrice(item.subtotal)}',
-                                style: AppTextStyles.priceSmall,
-                              ),
-                            ],
-                          ),
-                        )),
+                            ),
+                            Text(
+                              'Rp ${_formatPrice(item.subtotal)}',
+                              style: AppTextStyles.priceSmall,
+                            ),
+                          ],
+                        ),
+                      ),
+                    ),
                     const Divider(),
                     Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -275,12 +272,7 @@ class _AdminOrderDetailScreenState extends State<AdminOrderDetailScreen> {
       decoration: BoxDecoration(
         color: AppColors.surface,
         borderRadius: BorderRadius.circular(16),
-        boxShadow: [
-          BoxShadow(
-            color: AppColors.shadow,
-            blurRadius: 4,
-          ),
-        ],
+        boxShadow: [BoxShadow(color: AppColors.shadow, blurRadius: 4)],
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -310,9 +302,7 @@ class _AdminOrderDetailScreenState extends State<AdminOrderDetailScreen> {
             child: Text(label, style: AppTextStyles.bodySmall),
           ),
           const Text(': '),
-          Expanded(
-            child: Text(value, style: AppTextStyles.bodyMedium),
-          ),
+          Expanded(child: Text(value, style: AppTextStyles.bodyMedium)),
         ],
       ),
     );
@@ -364,7 +354,11 @@ class _AdminOrderDetailScreenState extends State<AdminOrderDetailScreen> {
           mainAxisSize: MainAxisSize.min,
           children: [
             if (isActive) ...[
-              const Icon(Icons.check_circle_rounded, size: 14, color: Colors.white),
+              const Icon(
+                Icons.check_circle_rounded,
+                size: 14,
+                color: Colors.white,
+              ),
               const SizedBox(width: 6),
             ],
             Text(

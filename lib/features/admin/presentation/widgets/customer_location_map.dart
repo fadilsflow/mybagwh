@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_map/flutter_map.dart';
 import 'package:latlong2/latlong.dart';
-import 'package:fashion_ecommerce/app/theme/app_colors.dart';
-import 'package:fashion_ecommerce/app/theme/app_text_styles.dart';
+import 'package:mybagwh/app/theme/app_colors.dart';
+import 'package:mybagwh/app/theme/app_text_styles.dart';
 import 'package:hugeicons/hugeicons.dart';
 
 class CustomerLocationMap extends StatelessWidget {
@@ -37,9 +37,8 @@ class CustomerLocationMap extends StatelessWidget {
               ),
               children: [
                 TileLayer(
-                  urlTemplate:
-                      'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
-                  userAgentPackageName: 'com.solestep.app',
+                  urlTemplate: 'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
+                  userAgentPackageName: 'com.mybagwh.app',
                 ),
                 MarkerLayer(
                   markers: [
@@ -68,7 +67,11 @@ class CustomerLocationMap extends StatelessWidget {
           ),
           child: Row(
             children: [
-              const HugeIcon(icon: HugeIcons.strokeRoundedLocation01, color: AppColors.primary, size: 20),
+              const HugeIcon(
+                icon: HugeIcons.strokeRoundedLocation01,
+                color: AppColors.primary,
+                size: 20,
+              ),
               const SizedBox(width: 8),
               Expanded(
                 child: Column(

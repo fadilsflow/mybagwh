@@ -2,8 +2,8 @@ import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
-import 'package:fashion_ecommerce/features/product/domain/entities/product.dart';
-import 'package:fashion_ecommerce/features/order/domain/entities/order.dart';
+import 'package:mybagwh/features/product/domain/entities/product.dart';
+import 'package:mybagwh/features/order/domain/entities/order.dart';
 
 class CartItem {
   final Product product;
@@ -31,10 +31,10 @@ class CartItem {
     return CartItem(
       product: Product(
         id: json['id'] as String? ?? '',
-        name: json['name'] as String? ?? 'Produk Sepatu',
+        name: json['name'] as String? ?? 'Produk Tas',
         description: json['description'] as String? ?? '',
         price: (json['price'] as num?)?.toDouble() ?? 0.0,
-        category: json['category'] as String? ?? 'Sneakers',
+        category: json['category'] as String? ?? 'Bags',
         imageUrl: json['imageUrl'] as String?,
         rating: (json['rating'] as num?)?.toDouble() ?? 0.0,
         soldCount: (json['soldCount'] as num?)?.toInt() ?? 0,
@@ -50,10 +50,8 @@ class CartProvider extends ChangeNotifier {
 
   List<CartItem> get items => List.unmodifiable(_items);
   int get itemCount => _items.length;
-  int get totalQuantity =>
-      _items.fold(0, (acc, item) => acc + item.quantity);
-  double get totalPrice =>
-      _items.fold(0.0, (acc, item) => acc + item.subtotal);
+  int get totalQuantity => _items.fold(0, (acc, item) => acc + item.quantity);
+  double get totalPrice => _items.fold(0.0, (acc, item) => acc + item.subtotal);
 
   bool get isEmpty => _items.isEmpty;
   bool get isNotEmpty => _items.isNotEmpty;
@@ -137,10 +135,10 @@ class CartProvider extends ChangeNotifier {
           .collection('carts')
           .doc(_currentUserId)
           .set({
-        'userId': _currentUserId,
-        'items': _items.map((i) => i.toJson()).toList(),
-        'updatedAt': FieldValue.serverTimestamp(),
-      }, SetOptions(merge: true));
+            'userId': _currentUserId,
+            'items': _items.map((i) => i.toJson()).toList(),
+            'updatedAt': FieldValue.serverTimestamp(),
+          }, SetOptions(merge: true));
     } catch (_) {}
   }
 
@@ -155,8 +153,9 @@ class CartProvider extends ChangeNotifier {
 
   /// Tambah item ke keranjang
   void addItem(Product product, [int quantity = 1]) {
-    final existingIndex =
-        _items.indexWhere((item) => item.product.id == product.id);
+    final existingIndex = _items.indexWhere(
+      (item) => item.product.id == product.id,
+    );
 
     if (existingIndex >= 0) {
       _items[existingIndex].quantity += quantity;
@@ -198,13 +197,15 @@ class CartProvider extends ChangeNotifier {
   /// Convert cart items to OrderItem list
   List<OrderItem> toOrderItems() {
     return _items
-        .map((cartItem) => OrderItem(
-              productId: cartItem.product.id,
-              productName: cartItem.product.name,
-              quantity: cartItem.quantity,
-              price: cartItem.product.price,
-              imageUrl: cartItem.product.imageUrl,
-            ))
+        .map(
+          (cartItem) => OrderItem(
+            productId: cartItem.product.id,
+            productName: cartItem.product.name,
+            quantity: cartItem.quantity,
+            price: cartItem.product.price,
+            imageUrl: cartItem.product.imageUrl,
+          ),
+        )
         .toList();
   }
 }

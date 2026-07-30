@@ -1,17 +1,15 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
-import 'package:fashion_ecommerce/core/errors/exceptions.dart';
-import 'package:fashion_ecommerce/features/auth/data/models/user_model.dart';
+import 'package:mybagwh/core/errors/exceptions.dart';
+import 'package:mybagwh/features/auth/data/models/user_model.dart';
 
 class AuthRemoteDatasource {
   final FirebaseAuth _auth;
   final FirebaseFirestore _firestore;
 
-  AuthRemoteDatasource({
-    FirebaseAuth? auth,
-    FirebaseFirestore? firestore,
-  })  : _auth = auth ?? FirebaseAuth.instance,
-        _firestore = firestore ?? FirebaseFirestore.instance;
+  AuthRemoteDatasource({FirebaseAuth? auth, FirebaseFirestore? firestore})
+    : _auth = auth ?? FirebaseAuth.instance,
+      _firestore = firestore ?? FirebaseFirestore.instance;
 
   CollectionReference get _usersRef => _firestore.collection('users');
 
@@ -120,7 +118,9 @@ class AuthRemoteDatasource {
         case 'email-already-in-use':
           throw AuthException(message: 'Email sudah terdaftar. Silakan login.');
         case 'weak-password':
-          throw AuthException(message: 'Password terlalu lemah (minimal 6 karakter).');
+          throw AuthException(
+            message: 'Password terlalu lemah (minimal 6 karakter).',
+          );
         case 'invalid-email':
           throw AuthException(message: 'Format email tidak valid.');
         default:

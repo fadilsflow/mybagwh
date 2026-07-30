@@ -1,4 +1,4 @@
-/// Custom exceptions untuk aplikasi SoleStep Footwear
+/// Custom exceptions untuk aplikasi MyBagWH
 class ServerException implements Exception {
   final String message;
   final int? statusCode;

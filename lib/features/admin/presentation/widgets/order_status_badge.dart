@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:fashion_ecommerce/app/theme/app_colors.dart';
-import 'package:fashion_ecommerce/app/theme/app_text_styles.dart';
+import 'package:mybagwh/app/theme/app_colors.dart';
+import 'package:mybagwh/app/theme/app_text_styles.dart';
 import 'package:hugeicons/hugeicons.dart';
 
 class OrderStatusBadge extends StatelessWidget {

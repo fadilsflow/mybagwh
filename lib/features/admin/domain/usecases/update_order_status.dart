@@ -1,4 +1,4 @@
-import 'package:fashion_ecommerce/features/admin/domain/repositories/admin_repository.dart';
+import 'package:mybagwh/features/admin/domain/repositories/admin_repository.dart';
 
 class UpdateOrderStatus {
   final AdminRepository repository;

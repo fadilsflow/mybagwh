@@ -1,5 +1,5 @@
-import 'package:fashion_ecommerce/features/auth/domain/entities/user.dart';
-import 'package:fashion_ecommerce/features/auth/domain/repositories/auth_repository.dart';
+import 'package:mybagwh/features/auth/domain/entities/user.dart';
+import 'package:mybagwh/features/auth/domain/repositories/auth_repository.dart';
 
 class LoginAdmin {
   final AuthRepository repository;

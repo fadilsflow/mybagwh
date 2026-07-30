@@ -1,4 +1,4 @@
-import 'package:fashion_ecommerce/features/auth/domain/entities/user.dart';
+import 'package:mybagwh/features/auth/domain/entities/user.dart';
 
 class UserModel extends User {
   const UserModel({

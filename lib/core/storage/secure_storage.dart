@@ -1,14 +1,15 @@
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
-import 'package:fashion_ecommerce/core/constants/app_constants.dart';
+import 'package:mybagwh/core/constants/app_constants.dart';
 
 class SecureStorage {
   final FlutterSecureStorage _storage;
 
   SecureStorage({FlutterSecureStorage? storage})
-      : _storage = storage ??
-            const FlutterSecureStorage(
-              aOptions: AndroidOptions(encryptedSharedPreferences: true),
-            );
+    : _storage =
+          storage ??
+          const FlutterSecureStorage(
+            aOptions: AndroidOptions(encryptedSharedPreferences: true),
+          );
 
   // Token
   Future<void> saveToken(String token) async {

@@ -1,13 +1,13 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
-import 'package:fashion_ecommerce/core/errors/exceptions.dart';
-import 'package:fashion_ecommerce/core/utils/logger.dart';
-import 'package:fashion_ecommerce/features/product/data/models/product_model.dart';
+import 'package:mybagwh/core/errors/exceptions.dart';
+import 'package:mybagwh/core/utils/logger.dart';
+import 'package:mybagwh/features/product/data/models/product_model.dart';
 
 class ProductRemoteDatasource {
   final FirebaseFirestore _firestore;
 
   ProductRemoteDatasource({FirebaseFirestore? firestore})
-      : _firestore = firestore ?? FirebaseFirestore.instance;
+    : _firestore = firestore ?? FirebaseFirestore.instance;
 
   CollectionReference get _productsRef => _firestore.collection('products');
 
@@ -17,13 +17,17 @@ class ProductRemoteDatasource {
       return snapshot.docs.map((doc) {
         final data = Map<String, dynamic>.from(doc.data() as Map);
         data['id'] = doc.id;
-        
+
         // Convert Timestamp to ISO String if present
         if (data['created_at'] is Timestamp) {
-          data['created_at'] = (data['created_at'] as Timestamp).toDate().toIso8601String();
+          data['created_at'] = (data['created_at'] as Timestamp)
+              .toDate()
+              .toIso8601String();
         }
         if (data['updated_at'] is Timestamp) {
-          data['updated_at'] = (data['updated_at'] as Timestamp).toDate().toIso8601String();
+          data['updated_at'] = (data['updated_at'] as Timestamp)
+              .toDate()
+              .toIso8601String();
         }
 
         return ProductModel.fromJson(data);
@@ -33,7 +37,7 @@ class ProductRemoteDatasource {
     }
   }
 
-  /// Simpan produk (dari Kicks.dev) ke Firestore
+  /// Simpan produk (dari katalog MyBagWH) ke Firestore
   Future<void> saveProducts(List<ProductModel> products) async {
     try {
       final batch = _firestore.batch();
@@ -49,7 +53,9 @@ class ProductRemoteDatasource {
         });
       }
       await batch.commit();
-      AppLogger.success('✅ ${products.length} produk Kicks.dev disimpan ke Firestore');
+      AppLogger.success(
+        '✅ ${products.length} produk katalog MyBagWH disimpan ke Firestore',
+      );
     } catch (e) {
       AppLogger.warning('Gagal simpan produk ke Firestore: $e');
     }
@@ -65,10 +71,14 @@ class ProductRemoteDatasource {
       data['id'] = doc.id;
 
       if (data['created_at'] is Timestamp) {
-        data['created_at'] = (data['created_at'] as Timestamp).toDate().toIso8601String();
+        data['created_at'] = (data['created_at'] as Timestamp)
+            .toDate()
+            .toIso8601String();
       }
       if (data['updated_at'] is Timestamp) {
-        data['updated_at'] = (data['updated_at'] as Timestamp).toDate().toIso8601String();
+        data['updated_at'] = (data['updated_at'] as Timestamp)
+            .toDate()
+            .toIso8601String();
       }
 
       return ProductModel.fromJson(data);

@@ -1,11 +1,11 @@
-name: fashion_ecommerce
-description: "SoleStep Footwear — Aplikasi Pemesanan Sepatu Online — BNSP Junior Mobile Programmer"
+name: mybagwh
+description: "MyBagWH — Aplikasi Pemesanan Tas Online — BNSP Junior Mobile Programmer"
 publish_to: 'none'
 
 version: 1.0.0+1
 
 environment:
-  sdk: ^3.11.5
+  sdk: ^3.9.2
 
 dependencies:
   flutter:

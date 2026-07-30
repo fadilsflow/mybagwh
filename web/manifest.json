@@ -1,11 +1,11 @@
 {
-    "name": "fashion_ecommerce",
-    "short_name": "fashion_ecommerce",
+    "name": "MyBagWH",
+    "short_name": "MyBagWH",
     "start_url": ".",
     "display": "standalone",
     "background_color": "#0175C2",
     "theme_color": "#0175C2",
-    "description": "A new Flutter project.",
+    "description": "Toko tas online untuk gaya harianmu.",
     "orientation": "portrait-primary",
     "prefer_related_applications": false,
     "icons": [

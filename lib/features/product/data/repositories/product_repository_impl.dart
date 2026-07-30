@@ -1,9 +1,9 @@
-import 'package:fashion_ecommerce/core/network/network_info.dart';
-import 'package:fashion_ecommerce/core/utils/logger.dart';
-import 'package:fashion_ecommerce/features/product/data/datasources/product_local_datasource.dart';
-import 'package:fashion_ecommerce/features/product/data/datasources/product_remote_datasource.dart';
-import 'package:fashion_ecommerce/features/product/domain/entities/product.dart';
-import 'package:fashion_ecommerce/features/product/domain/repositories/product_repository.dart';
+import 'package:mybagwh/core/network/network_info.dart';
+import 'package:mybagwh/core/utils/logger.dart';
+import 'package:mybagwh/features/product/data/datasources/product_local_datasource.dart';
+import 'package:mybagwh/features/product/data/datasources/product_remote_datasource.dart';
+import 'package:mybagwh/features/product/domain/entities/product.dart';
+import 'package:mybagwh/features/product/domain/repositories/product_repository.dart';
 
 class ProductRepositoryImpl implements ProductRepository {
   final ProductRemoteDatasource remoteDatasource;
@@ -56,9 +56,11 @@ class ProductRepositoryImpl implements ProductRepository {
   Future<List<Product>> searchProducts(String query) async {
     final allProducts = await getAllProducts();
     return allProducts
-        .where((p) =>
-            p.name.toLowerCase().contains(query.toLowerCase()) ||
-            p.description.toLowerCase().contains(query.toLowerCase()))
+        .where(
+          (p) =>
+              p.name.toLowerCase().contains(query.toLowerCase()) ||
+              p.description.toLowerCase().contains(query.toLowerCase()),
+        )
         .toList();
   }
 }

@@ -1,4 +1,4 @@
-import 'package:fashion_ecommerce/features/admin/domain/entities/order_detail.dart';
+import 'package:mybagwh/features/admin/domain/entities/order_detail.dart';
 
 abstract class AdminRepository {
   Future<List<OrderDetail>> getAllOrders();

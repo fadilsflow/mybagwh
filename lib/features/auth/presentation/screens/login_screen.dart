@@ -1,12 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
-import 'package:fashion_ecommerce/app/theme/app_colors.dart';
-import 'package:fashion_ecommerce/app/theme/app_text_styles.dart';
-import 'package:fashion_ecommerce/core/utils/validator.dart';
-import 'package:fashion_ecommerce/features/auth/presentation/providers/auth_provider.dart';
-import 'package:fashion_ecommerce/shared/widgets/custom_button.dart';
-import 'package:fashion_ecommerce/shared/widgets/custom_text_field.dart';
+import 'package:mybagwh/app/theme/app_colors.dart';
+import 'package:mybagwh/app/theme/app_text_styles.dart';
+import 'package:mybagwh/core/utils/validator.dart';
+import 'package:mybagwh/features/auth/presentation/providers/auth_provider.dart';
+import 'package:mybagwh/shared/widgets/custom_button.dart';
+import 'package:mybagwh/shared/widgets/custom_text_field.dart';
 import 'package:hugeicons/hugeicons.dart';
 
 class LoginScreen extends StatefulWidget {
@@ -74,7 +74,9 @@ class _LoginScreenState extends State<LoginScreen> {
                               borderRadius: BorderRadius.circular(24),
                               boxShadow: [
                                 BoxShadow(
-                                  color: AppColors.primary.withValues(alpha: 0.25),
+                                  color: AppColors.primary.withValues(
+                                    alpha: 0.25,
+                                  ),
                                   blurRadius: 20,
                                   offset: const Offset(0, 8),
                                 ),
@@ -82,7 +84,7 @@ class _LoginScreenState extends State<LoginScreen> {
                             ),
                             child: const Center(
                               child: HugeIcon(
-                                icon: HugeIcons.strokeRoundedRunningShoes,
+                                icon: HugeIcons.strokeRoundedShoppingBag01,
                                 size: 48,
                                 color: Colors.white,
                               ),
@@ -98,7 +100,9 @@ class _LoginScreenState extends State<LoginScreen> {
                               color: AppColors.surfaceVariant,
                               borderRadius: BorderRadius.circular(20),
                               border: Border.all(
-                                color: AppColors.primary.withValues(alpha: 0.08),
+                                color: AppColors.primary.withValues(
+                                  alpha: 0.08,
+                                ),
                               ),
                             ),
                             child: Text(
@@ -123,7 +127,7 @@ class _LoginScreenState extends State<LoginScreen> {
                           ),
                           const SizedBox(height: 8),
                           Text(
-                            'Masuk untuk mengakses koleksi sepatu favorit dan kelola pesanan Anda',
+                            'Masuk untuk mengakses koleksi tas favorit dan kelola pesanan Anda',
                             style: AppTextStyles.bodyMedium.copyWith(
                               color: AppColors.textSecondary,
                               height: 1.4,
@@ -156,7 +160,7 @@ class _LoginScreenState extends State<LoginScreen> {
                           // Email Field
                           CustomTextField(
                             label: 'Alamat Email',
-                            hint: 'contoh@kixora.com',
+                            hint: 'contoh@mybagwh.com',
                             controller: _emailController,
                             validator: Validator.validateEmail,
                             keyboardType: TextInputType.emailAddress,
@@ -204,16 +208,21 @@ class _LoginScreenState extends State<LoginScreen> {
                                   margin: const EdgeInsets.only(bottom: 20),
                                   padding: const EdgeInsets.all(12),
                                   decoration: BoxDecoration(
-                                    color: AppColors.error.withValues(alpha: 0.08),
+                                    color: AppColors.error.withValues(
+                                      alpha: 0.08,
+                                    ),
                                     borderRadius: BorderRadius.circular(12),
                                     border: Border.all(
-                                      color: AppColors.error.withValues(alpha: 0.2),
+                                      color: AppColors.error.withValues(
+                                        alpha: 0.2,
+                                      ),
                                     ),
                                   ),
                                   child: Row(
                                     children: [
                                       const HugeIcon(
-                                        icon: HugeIcons.strokeRoundedAlertCircle,
+                                        icon:
+                                            HugeIcons.strokeRoundedAlertCircle,
                                         color: AppColors.error,
                                         size: 20,
                                       ),
@@ -221,10 +230,11 @@ class _LoginScreenState extends State<LoginScreen> {
                                       Expanded(
                                         child: Text(
                                           auth.error!,
-                                          style: AppTextStyles.bodySmall.copyWith(
-                                            color: AppColors.error,
-                                            fontWeight: FontWeight.w500,
-                                          ),
+                                          style: AppTextStyles.bodySmall
+                                              .copyWith(
+                                                color: AppColors.error,
+                                                fontWeight: FontWeight.w500,
+                                              ),
                                         ),
                                       ),
                                     ],
@@ -250,17 +260,25 @@ class _LoginScreenState extends State<LoginScreen> {
                                     );
                                     if (success && context.mounted) {
                                       if (auth.isAdmin) {
-                                        ScaffoldMessenger.of(context).showSnackBar(
+                                        ScaffoldMessenger.of(
+                                          context,
+                                        ).showSnackBar(
                                           const SnackBar(
-                                            content: Text('Login Admin Berhasil! Selamat bekerja.'),
+                                            content: Text(
+                                              'Login Admin Berhasil! Selamat bekerja.',
+                                            ),
                                             backgroundColor: AppColors.success,
                                           ),
                                         );
                                         context.go('/admin');
                                       } else {
-                                        ScaffoldMessenger.of(context).showSnackBar(
+                                        ScaffoldMessenger.of(
+                                          context,
+                                        ).showSnackBar(
                                           SnackBar(
-                                            content: Text('Selamat datang, ${auth.user?.name ?? 'Pelanggan'}!'),
+                                            content: Text(
+                                              'Selamat datang, ${auth.user?.name ?? 'Pelanggan'}!',
+                                            ),
                                             backgroundColor: AppColors.success,
                                           ),
                                         );

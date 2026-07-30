@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
-import 'package:fashion_ecommerce/core/network/network_info.dart';
-import 'package:fashion_ecommerce/features/order/data/datasources/order_remote_datasource.dart';
-import 'package:fashion_ecommerce/features/order/data/repositories/order_repository_impl.dart';
-import 'package:fashion_ecommerce/features/order/domain/entities/order.dart' as entity;
+import 'package:mybagwh/core/network/network_info.dart';
+import 'package:mybagwh/features/order/data/datasources/order_remote_datasource.dart';
+import 'package:mybagwh/features/order/data/repositories/order_repository_impl.dart';
+import 'package:mybagwh/features/order/domain/entities/order.dart' as entity;
 
 class OrderProvider extends ChangeNotifier {
   final NetworkInfo networkInfo;
@@ -18,9 +18,7 @@ class OrderProvider extends ChangeNotifier {
   String _customerPhone = '';
   String _address = '';
 
-  OrderProvider({
-    required this.networkInfo,
-  }) {
+  OrderProvider({required this.networkInfo}) {
     _repository = OrderRepositoryImpl(
       remoteDatasource: OrderRemoteDatasource(),
     );

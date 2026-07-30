@@ -2,8 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:go_router/go_router.dart';
 import 'package:hugeicons/hugeicons.dart';
-import 'package:fashion_ecommerce/app/theme/app_colors.dart';
-import 'package:fashion_ecommerce/app/theme/app_text_styles.dart';
+import 'package:mybagwh/app/theme/app_colors.dart';
+import 'package:mybagwh/app/theme/app_text_styles.dart';
 
 class SpecialOffersScreen extends StatelessWidget {
   const SpecialOffersScreen({super.key});
@@ -13,48 +13,48 @@ class SpecialOffersScreen extends StatelessWidget {
     final offers = [
       _OfferData(
         discount: '25%',
-        title: "Today's Special!",
-        subtitle: 'Get discount for every order, only valid for today',
-        voucherCode: 'SPECIAL25',
-        gradientColors: [const Color(0xFFE53935), const Color(0xFFB71C1C)],
-        imageUrl: 'https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=600&q=80',
-        shoeName: 'Nike Air Max Red Edition',
+        title: 'Pilihan Hari Ini',
+        subtitle: 'Diskon tas pilihan, hanya berlaku hari ini',
+        voucherCode: 'MYBAG25',
+        gradientColors: [const Color(0xFFBE185D), const Color(0xFF831843)],
+        imageUrl: 'assets/images/mybagwh_handbag.png',
+        productName: 'Svara Top Handle',
       ),
       _OfferData(
         discount: '20%',
-        title: 'Weekends Deals',
-        subtitle: 'Special weekend discounts for all premium sneakers',
-        voucherCode: 'WEEKEND20',
-        gradientColors: [const Color(0xFF8D6E63), const Color(0xFF4E342E)],
-        imageUrl: 'https://images.unsplash.com/photo-1552346154-21d32810aba3?auto=format&fit=crop&w=600&q=80',
-        shoeName: 'Adidas Suede Earth Edition',
+        title: 'Weekend Deals',
+        subtitle: 'Harga spesial untuk seluruh koleksi tote premium',
+        voucherCode: 'TOTE20',
+        gradientColors: [const Color(0xFFD97706), const Color(0xFF92400E)],
+        imageUrl: 'assets/images/mybagwh_tote.png',
+        productName: 'Aruna Structured Tote',
       ),
       _OfferData(
         discount: '15%',
-        title: 'New Arrivals',
-        subtitle: 'Explore latest releases & exclusive streetwear models',
+        title: 'Koleksi Terbaru',
+        subtitle: 'Temukan crossbody terbaru yang ringkas dan modern',
         voucherCode: 'NEW15',
-        gradientColors: [const Color(0xFF4A6572), const Color(0xFF232F34)],
-        imageUrl: 'https://images.unsplash.com/photo-1600185365483-26d7a4cc7519?auto=format&fit=crop&w=600&q=80',
-        shoeName: 'Air Force Teal Runner',
+        gradientColors: [const Color(0xFFEC4899), const Color(0xFF9D174D)],
+        imageUrl: 'assets/images/mybagwh_crossbody.png',
+        productName: 'Nara Crossbody',
       ),
       _OfferData(
         discount: '30%',
-        title: 'Black Friday Sale',
-        subtitle: 'Mega discounts on all top tier brands & limited editions',
-        voucherCode: 'BLACK30',
-        gradientColors: [const Color(0xFF3F51B5), const Color(0xFF1A237E)],
-        imageUrl: 'https://images.unsplash.com/photo-1608231387042-66d1773070a5?auto=format&fit=crop&w=600&q=80',
-        shoeName: 'Puma Sapphire Speed',
+        title: 'Backpack Essentials',
+        subtitle: 'Tas nyaman untuk kerja, kuliah, dan perjalanan',
+        voucherCode: 'PACK30',
+        gradientColors: [const Color(0xFF334155), const Color(0xFF0F172A)],
+        imageUrl: 'assets/images/mybagwh_backpack.png',
+        productName: 'Kala City Backpack',
       ),
       _OfferData(
         discount: '50%',
-        title: 'Flash Sale Exclusive',
-        subtitle: 'Limited time half-price deal on selected catalog',
+        title: 'Flash Sale',
+        subtitle: 'Diskon terbatas untuk tas pilihan MyBagWH',
         voucherCode: 'FLASH50',
         gradientColors: [const Color(0xFF8E24AA), const Color(0xFF4A148C)],
-        imageUrl: 'https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?auto=format&fit=crop&w=600&q=80',
-        shoeName: 'Jordan Violet Retro',
+        imageUrl: 'assets/images/mybagwh_handbag.png',
+        productName: 'Mawar Satchel',
       ),
     ];
 
@@ -80,7 +80,9 @@ class SpecialOffersScreen extends StatelessWidget {
             onPressed: () {
               ScaffoldMessenger.of(context).showSnackBar(
                 const SnackBar(
-                  content: Text('Voucher promo diperbarui otomatis hari ini 🎉'),
+                  content: Text(
+                    'Voucher promo diperbarui otomatis hari ini 🎉',
+                  ),
                   backgroundColor: AppColors.primary,
                 ),
               );
@@ -198,11 +200,16 @@ class SpecialOffersScreen extends StatelessWidget {
                     ),
                     const SizedBox(height: 10),
                     Container(
-                      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 10,
+                        vertical: 4,
+                      ),
                       decoration: BoxDecoration(
                         color: Colors.white.withValues(alpha: 0.2),
                         borderRadius: BorderRadius.circular(20),
-                        border: Border.all(color: Colors.white.withValues(alpha: 0.4)),
+                        border: Border.all(
+                          color: Colors.white.withValues(alpha: 0.4),
+                        ),
                       ),
                       child: Row(
                         mainAxisSize: MainAxisSize.min,
@@ -251,14 +258,14 @@ class SpecialOffersScreen extends StatelessWidget {
                   ),
                   child: ClipRRect(
                     borderRadius: BorderRadius.circular(20),
-                    child: Image.network(
+                    child: Image.asset(
                       offer.imageUrl,
                       fit: BoxFit.cover,
                       errorBuilder: (context, error, stackTrace) => Container(
                         color: Colors.white24,
                         child: const Center(
                           child: HugeIcon(
-                            icon: HugeIcons.strokeRoundedRunningShoes,
+                            icon: HugeIcons.strokeRoundedShoppingBag01,
                             color: Colors.white,
                             size: 40,
                           ),
@@ -402,7 +409,7 @@ class SpecialOffersScreen extends StatelessWidget {
                           ),
                           child: ClipRRect(
                             borderRadius: BorderRadius.circular(16),
-                            child: Image.network(
+                            child: Image.asset(
                               offer.imageUrl,
                               fit: BoxFit.cover,
                             ),
@@ -418,22 +425,33 @@ class SpecialOffersScreen extends StatelessWidget {
               Text('Detail Promo & Syarat Ketentuan', style: AppTextStyles.h3),
               const SizedBox(height: 8),
               Text(
-                'Dapatkan potongan harga sebesar ${offer.discount} untuk setiap pemesanan sepatu pilihan Anda di aplikasi Kixora Sneakers.',
-                style: AppTextStyles.bodyMedium.copyWith(color: AppColors.textSecondary),
+                'Dapatkan potongan harga sebesar ${offer.discount} untuk setiap pemesanan tas pilihan Anda di aplikasi MyBagWH.',
+                style: AppTextStyles.bodyMedium.copyWith(
+                  color: AppColors.textSecondary,
+                ),
               ),
               const SizedBox(height: 12),
-              _buildTnCItem('Potongan diskon ${offer.discount} otomatis dihitung saat checkout.'),
-              _buildTnCItem('Gunakan kode voucher "${offer.voucherCode}" pada kolom voucher pesanan.'),
-              _buildTnCItem('Promo berlaku untuk semua kategori brand sepatu authentic.'),
+              _buildTnCItem(
+                'Potongan diskon ${offer.discount} otomatis dihitung saat checkout.',
+              ),
+              _buildTnCItem(
+                'Gunakan kode voucher "${offer.voucherCode}" pada kolom voucher pesanan.',
+              ),
+              _buildTnCItem('Promo berlaku untuk kategori tas yang tercantum.'),
               const SizedBox(height: 20),
 
               // Voucher Code Box with Copy Button
               Container(
-                padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 16,
+                  vertical: 12,
+                ),
                 decoration: BoxDecoration(
                   color: AppColors.surfaceVariant.withValues(alpha: 0.5),
                   borderRadius: BorderRadius.circular(16),
-                  border: Border.all(color: AppColors.primary.withValues(alpha: 0.2)),
+                  border: Border.all(
+                    color: AppColors.primary.withValues(alpha: 0.2),
+                  ),
                 ),
                 child: Row(
                   children: [
@@ -467,11 +485,15 @@ class SpecialOffersScreen extends StatelessWidget {
                     const Spacer(),
                     ElevatedButton.icon(
                       onPressed: () {
-                        Clipboard.setData(ClipboardData(text: offer.voucherCode));
+                        Clipboard.setData(
+                          ClipboardData(text: offer.voucherCode),
+                        );
                         ScaffoldMessenger.of(context).hideCurrentSnackBar();
                         ScaffoldMessenger.of(context).showSnackBar(
                           SnackBar(
-                            content: Text('🎟️ Kode Voucher "${offer.voucherCode}" berhasil disalin!'),
+                            content: Text(
+                              '🎟️ Kode Voucher "${offer.voucherCode}" berhasil disalin!',
+                            ),
                             backgroundColor: AppColors.success,
                             duration: const Duration(seconds: 2),
                           ),
@@ -485,12 +507,21 @@ class SpecialOffersScreen extends StatelessWidget {
                       ),
                       label: const Text(
                         'Salin Kode',
-                        style: TextStyle(color: Colors.white, fontSize: 12, fontWeight: FontWeight.bold),
+                        style: TextStyle(
+                          color: Colors.white,
+                          fontSize: 12,
+                          fontWeight: FontWeight.bold,
+                        ),
                       ),
                       style: ElevatedButton.styleFrom(
                         backgroundColor: AppColors.primary,
-                        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
-                        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(12),
+                        ),
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 12,
+                          vertical: 8,
+                        ),
                       ),
                     ),
                   ],
@@ -507,17 +538,26 @@ class SpecialOffersScreen extends StatelessWidget {
                     context.push('/products');
                   },
                   icon: const HugeIcon(
-                    icon: HugeIcons.strokeRoundedRunningShoes,
+                    icon: HugeIcons.strokeRoundedShoppingBag01,
                     color: AppColors.primary,
                     size: 20,
                   ),
                   label: const Text(
                     'Gunakan Promo & Belanja Sekarang',
-                    style: TextStyle(color: AppColors.primary, fontWeight: FontWeight.bold, fontSize: 14),
+                    style: TextStyle(
+                      color: AppColors.primary,
+                      fontWeight: FontWeight.bold,
+                      fontSize: 14,
+                    ),
                   ),
                   style: OutlinedButton.styleFrom(
-                    side: const BorderSide(color: AppColors.primary, width: 1.5),
-                    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(100)),
+                    side: const BorderSide(
+                      color: AppColors.primary,
+                      width: 1.5,
+                    ),
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(100),
+                    ),
                   ),
                 ),
               ),
@@ -534,11 +574,20 @@ class SpecialOffersScreen extends StatelessWidget {
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const Text('• ', style: TextStyle(fontWeight: FontWeight.bold, color: AppColors.primary)),
+          const Text(
+            '• ',
+            style: TextStyle(
+              fontWeight: FontWeight.bold,
+              color: AppColors.primary,
+            ),
+          ),
           Expanded(
             child: Text(
               text,
-              style: AppTextStyles.caption.copyWith(color: AppColors.textSecondary, fontSize: 12),
+              style: AppTextStyles.caption.copyWith(
+                color: AppColors.textSecondary,
+                fontSize: 12,
+              ),
             ),
           ),
         ],
@@ -554,7 +603,7 @@ class _OfferData {
   final String voucherCode;
   final List<Color> gradientColors;
   final String imageUrl;
-  final String shoeName;
+  final String productName;
 
   _OfferData({
     required this.discount,
@@ -563,6 +612,6 @@ class _OfferData {
     required this.voucherCode,
     required this.gradientColors,
     required this.imageUrl,
-    required this.shoeName,
+    required this.productName,
   });
 }
