@@ -421,7 +421,7 @@ class _AddNewAddressScreenState extends State<AddNewAddressScreen> {
                     TileLayer(
                       urlTemplate:
                           'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
-                      userAgentPackageName: 'com.mybagwh.mybagwh',
+                      userAgentPackageName: 'com.fadilsflow.mybagwh',
                     ),
                   ],
                 ),

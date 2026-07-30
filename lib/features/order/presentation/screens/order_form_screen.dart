@@ -14,6 +14,7 @@ import 'package:mybagwh/features/order/presentation/widgets/gps_location_card.da
 import 'package:mybagwh/features/order/presentation/widgets/map_preview_widget.dart';
 import 'package:mybagwh/features/profile/data/models/address_item.dart';
 import 'package:mybagwh/features/profile/data/repositories/address_repository.dart';
+import 'package:mybagwh/shared/widgets/adaptive_image.dart';
 import 'package:mybagwh/shared/widgets/custom_button.dart';
 import 'package:mybagwh/shared/widgets/custom_text_field.dart';
 
@@ -83,7 +84,46 @@ class _OrderFormScreenState extends State<OrderFormScreen> {
         orElse: () => addresses.first,
       );
       _selectSavedProfileAddress(defaultAddr, showToast: false);
+    } else {
+      final location = context.read<LocationProvider>();
+      if (!location.hasLocation) {
+        location.setManualLocation(
+          -6.2088,
+          106.8456,
+          customAddress: 'Pilih alamat atau gunakan lokasi GPS Anda.',
+        );
+      }
     }
+  }
+
+  Future<void> _useCurrentLocation() async {
+    final location = context.read<LocationProvider>();
+    await location.getCurrentLocation();
+    if (!mounted) return;
+
+    if (location.error != null) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text(location.error!),
+          backgroundColor: AppColors.error,
+        ),
+      );
+      return;
+    }
+
+    final address = location.addressText;
+    if (address != null && address.isNotEmpty) {
+      setState(() {
+        _selectedProfileAddress = null;
+        _addressController.text = address;
+      });
+    }
+    ScaffoldMessenger.of(context).showSnackBar(
+      const SnackBar(
+        content: Text('Lokasi GPS berhasil diperbarui.'),
+        backgroundColor: AppColors.primary,
+      ),
+    );
   }
 
   void _selectSavedProfileAddress(AddressItem addr, {bool showToast = true}) {
@@ -271,23 +311,7 @@ class _OrderFormScreenState extends State<OrderFormScreen> {
                 child: OutlinedButton.icon(
                   onPressed: () async {
                     Navigator.pop(context);
-                    setState(() => _selectedProfileAddress = null);
-                    final loc = context.read<LocationProvider>();
-                    await loc.getCurrentLocation();
-                    if (loc.addressText != null &&
-                        loc.addressText!.isNotEmpty) {
-                      _addressController.text = loc.addressText!;
-                    }
-                    if (mounted) {
-                      ScaffoldMessenger.of(context).showSnackBar(
-                        const SnackBar(
-                          content: Text(
-                            'Lokasi GPS berhasil diperbarui ke posisi Anda saat ini.',
-                          ),
-                          backgroundColor: AppColors.primary,
-                        ),
-                      );
-                    }
+                    await _useCurrentLocation();
                   },
                   style: OutlinedButton.styleFrom(
                     side: const BorderSide(
@@ -320,7 +344,15 @@ class _OrderFormScreenState extends State<OrderFormScreen> {
   }
 
   Future<void> _submitOrder() async {
-    if (!_formKey.currentState!.validate()) return;
+    if (!_formKey.currentState!.validate()) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+          content: Text('Lengkapi data penerima dan alamat terlebih dahulu.'),
+          backgroundColor: AppColors.warning,
+        ),
+      );
+      return;
+    }
 
     setState(() => _isSubmitting = true);
 
@@ -333,6 +365,9 @@ class _OrderFormScreenState extends State<OrderFormScreen> {
       final List<CartItem> displayItems = widget.directItem != null
           ? [widget.directItem!]
           : cart.items;
+      if (displayItems.isEmpty) {
+        throw StateError('Keranjang belanja masih kosong.');
+      }
       final double displayTotalPrice = widget.directItem != null
           ? (widget.directItem!.product.price * widget.directItem!.quantity)
           : cart.totalPrice;
@@ -362,6 +397,12 @@ class _OrderFormScreenState extends State<OrderFormScreen> {
 
       // Save Order directly to Cloud Firestore Database
       final success = await context.read<OrderProvider>().createOrder(newOrder);
+      if (!success) {
+        final message =
+            context.read<OrderProvider>().error ??
+            'Pesanan tidak dapat disimpan. Silakan coba kembali.';
+        throw StateError(message);
+      }
       final createdOrder = context.read<OrderProvider>().lastOrder;
 
       // Clear cart items only if checked out from cart
@@ -370,7 +411,6 @@ class _OrderFormScreenState extends State<OrderFormScreen> {
       }
 
       if (mounted) {
-        final String orderId = createdOrder?.id ?? '';
         ScaffoldMessenger.of(context).showSnackBar(
           const SnackBar(
             content: Text('Pesanan Anda berhasil dibuat dan sedang diproses.'),
@@ -483,6 +523,7 @@ class _OrderFormScreenState extends State<OrderFormScreen> {
                         longitude: location.longitude,
                         isLoading: location.isLoading,
                         error: location.error,
+                        onUseCurrentLocation: _useCurrentLocation,
                       ),
                       const SizedBox(height: 10),
 
@@ -590,10 +631,10 @@ class _OrderFormScreenState extends State<OrderFormScreen> {
                                     Color(0xFFF7F3F2),
                                     BlendMode.multiply,
                                   ),
-                                  child: Image.network(
-                                    item.product.imageUrl!,
+                                  child: AdaptiveImage(
+                                    source: item.product.imageUrl,
                                     fit: BoxFit.contain,
-                                    errorBuilder: (c, e, s) => const HugeIcon(
+                                    fallback: const HugeIcon(
                                       icon:
                                           HugeIcons.strokeRoundedShoppingBag01,
                                       color: AppColors.primary,

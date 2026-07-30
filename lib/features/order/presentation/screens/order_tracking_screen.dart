@@ -5,6 +5,7 @@ import 'package:hugeicons/hugeicons.dart';
 import 'package:mybagwh/app/theme/app_colors.dart';
 import 'package:mybagwh/app/theme/app_text_styles.dart';
 import 'package:mybagwh/core/utils/receipt_helper.dart';
+import 'package:mybagwh/shared/widgets/adaptive_image.dart';
 
 class OrderTrackingScreen extends StatefulWidget {
   final String orderId;
@@ -155,16 +156,15 @@ class _OrderTrackingScreenState extends State<OrderTrackingScreen> {
                                     Color(0xFFF7F3F2),
                                     BlendMode.multiply,
                                   ),
-                                  child: Image.network(
-                                    imgUrl,
+                                  child: AdaptiveImage(
+                                    source: imgUrl,
                                     fit: BoxFit.contain,
-                                    errorBuilder: (_, __, ___) =>
-                                        const HugeIcon(
-                                          icon: HugeIcons
-                                              .strokeRoundedShoppingBag01,
-                                          color: AppColors.primary,
-                                          size: 32,
-                                        ),
+                                    fallback: const HugeIcon(
+                                      icon:
+                                          HugeIcons.strokeRoundedShoppingBag01,
+                                      color: AppColors.primary,
+                                      size: 32,
+                                    ),
                                   ),
                                 )
                               : const HugeIcon(
@@ -529,16 +529,15 @@ class _OrderTrackingScreenState extends State<OrderTrackingScreen> {
                                           Color(0xFFF7F3F2),
                                           BlendMode.multiply,
                                         ),
-                                        child: Image.network(
-                                          itImg.toString(),
+                                        child: AdaptiveImage(
+                                          source: itImg.toString(),
                                           fit: BoxFit.contain,
-                                          errorBuilder: (_, __, ___) =>
-                                              const HugeIcon(
-                                                icon: HugeIcons
-                                                    .strokeRoundedShoppingBag01,
-                                                color: AppColors.primary,
-                                                size: 24,
-                                              ),
+                                          fallback: const HugeIcon(
+                                            icon: HugeIcons
+                                                .strokeRoundedShoppingBag01,
+                                            color: AppColors.primary,
+                                            size: 24,
+                                          ),
                                         ),
                                       )
                                     : const HugeIcon(

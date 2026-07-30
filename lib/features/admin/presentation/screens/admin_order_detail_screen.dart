@@ -7,6 +7,7 @@ import 'package:hugeicons/hugeicons.dart';
 import 'package:mybagwh/features/admin/presentation/providers/admin_provider.dart';
 import 'package:mybagwh/features/admin/presentation/widgets/order_status_badge.dart';
 import 'package:mybagwh/features/admin/presentation/widgets/customer_location_map.dart';
+import 'package:mybagwh/shared/widgets/adaptive_image.dart';
 import 'package:mybagwh/shared/widgets/loading_indicator.dart';
 import 'package:mybagwh/shared/widgets/error_widget.dart';
 
@@ -163,16 +164,14 @@ class _AdminOrderDetailScreenState extends State<AdminOrderDetailScreen> {
                                 borderRadius: BorderRadius.circular(12),
                               ),
                               child: item.imageUrl != null
-                                  ? Image.network(
-                                      item.imageUrl!,
+                                  ? AdaptiveImage(
+                                      source: item.imageUrl,
                                       fit: BoxFit.contain,
-                                      errorBuilder:
-                                          (context, error, stackTrace) =>
-                                              const HugeIcon(
-                                                icon: HugeIcons
-                                                    .strokeRoundedShoppingBag01,
-                                                color: AppColors.primary,
-                                              ),
+                                      fallback: const HugeIcon(
+                                        icon: HugeIcons
+                                            .strokeRoundedShoppingBag01,
+                                        color: AppColors.primary,
+                                      ),
                                     )
                                   : const HugeIcon(
                                       icon:

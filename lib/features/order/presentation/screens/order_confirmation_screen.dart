@@ -9,6 +9,7 @@ import 'package:mybagwh/features/order/presentation/providers/cart_provider.dart
 import 'package:mybagwh/features/order/presentation/providers/order_provider.dart';
 import 'package:mybagwh/features/order/presentation/providers/location_provider.dart';
 import 'package:mybagwh/features/order/presentation/widgets/map_preview_widget.dart';
+import 'package:mybagwh/shared/widgets/adaptive_image.dart';
 import 'package:mybagwh/shared/widgets/custom_button.dart';
 
 class OrderConfirmationScreen extends StatelessWidget {
@@ -95,10 +96,10 @@ class OrderConfirmationScreen extends StatelessWidget {
                             borderRadius: BorderRadius.circular(12),
                           ),
                           child: item.product.imageUrl != null
-                              ? Image.network(
-                                  item.product.imageUrl!,
+                              ? AdaptiveImage(
+                                  source: item.product.imageUrl,
                                   fit: BoxFit.contain,
-                                  errorBuilder: (_, __, ___) => const HugeIcon(
+                                  fallback: const HugeIcon(
                                     icon: HugeIcons.strokeRoundedShoppingBag01,
                                     color: AppColors.primary,
                                   ),

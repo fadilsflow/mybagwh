@@ -19,6 +19,7 @@ import 'package:mybagwh/features/order/presentation/screens/cart_screen.dart';
 import 'package:mybagwh/features/auth/presentation/providers/auth_provider.dart';
 import 'package:mybagwh/features/auth/domain/entities/user.dart';
 import 'package:mybagwh/features/product/domain/entities/product.dart';
+import 'package:mybagwh/shared/widgets/adaptive_image.dart';
 import 'package:mybagwh/shared/widgets/product_card.dart';
 import 'package:mybagwh/shared/widgets/loading_indicator.dart';
 
@@ -1073,10 +1074,10 @@ class _HomeScreenState extends State<HomeScreen> {
                               Color(0xFFF7F3F2),
                               BlendMode.multiply,
                             ),
-                            child: Image.network(
-                              firstItemImg.toString(),
+                            child: AdaptiveImage(
+                              source: firstItemImg.toString(),
                               fit: BoxFit.contain,
-                              errorBuilder: (_, __, ___) => const HugeIcon(
+                              fallback: const HugeIcon(
                                 icon: HugeIcons.strokeRoundedShoppingBag01,
                                 color: AppColors.primary,
                                 size: 36,
@@ -1387,16 +1388,15 @@ class _HomeScreenState extends State<HomeScreen> {
                                         Color(0xFFF7F3F2),
                                         BlendMode.multiply,
                                       ),
-                                      child: Image.network(
-                                        img.toString(),
+                                      child: AdaptiveImage(
+                                        source: img.toString(),
                                         fit: BoxFit.contain,
-                                        errorBuilder: (_, __, ___) =>
-                                            const HugeIcon(
-                                              icon: HugeIcons
-                                                  .strokeRoundedShoppingBag01,
-                                              color: AppColors.primary,
-                                              size: 32,
-                                            ),
+                                        fallback: const HugeIcon(
+                                          icon: HugeIcons
+                                              .strokeRoundedShoppingBag01,
+                                          color: AppColors.primary,
+                                          size: 32,
+                                        ),
                                       ),
                                     )
                                   : const HugeIcon(
@@ -2383,7 +2383,10 @@ class _HomeScreenState extends State<HomeScreen> {
                           ),
                           child: ClipRRect(
                             borderRadius: BorderRadius.circular(16),
-                            child: Image.network(image, fit: BoxFit.cover),
+                            child: AdaptiveImage(
+                              source: image,
+                              fit: BoxFit.cover,
+                            ),
                           ),
                         ),
                       ),

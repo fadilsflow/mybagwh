@@ -29,13 +29,13 @@ class MapPreviewWidget extends StatelessWidget {
             initialCenter: LatLng(latitude, longitude),
             initialZoom: 15,
             interactionOptions: const InteractionOptions(
-              flags: InteractiveFlag.all,
+              flags: InteractiveFlag.none,
             ),
           ),
           children: [
             TileLayer(
               urlTemplate: 'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
-              userAgentPackageName: 'com.mybagwh.app',
+              userAgentPackageName: 'com.fadilsflow.mybagwh',
             ),
             MarkerLayer(
               markers: [

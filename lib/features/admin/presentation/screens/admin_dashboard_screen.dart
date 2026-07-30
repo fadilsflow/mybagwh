@@ -10,6 +10,7 @@ import 'package:mybagwh/features/admin/presentation/widgets/admin_analytics_widg
 import 'package:mybagwh/features/admin/presentation/widgets/order_status_badge.dart';
 import 'package:mybagwh/features/auth/presentation/providers/auth_provider.dart';
 import 'package:mybagwh/features/product/presentation/providers/product_provider.dart';
+import 'package:mybagwh/shared/widgets/adaptive_image.dart';
 import 'package:mybagwh/shared/widgets/loading_indicator.dart';
 import 'package:mybagwh/shared/widgets/error_widget.dart';
 import 'package:mybagwh/shared/widgets/empty_state_widget.dart';
@@ -675,15 +676,14 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> {
                                               Color(0xFFF7F3F2),
                                               BlendMode.multiply,
                                             ),
-                                            child: Image.network(
-                                              imageUrl,
+                                            child: AdaptiveImage(
+                                              source: imageUrl,
                                               fit: BoxFit.contain,
-                                              errorBuilder: (c, e, s) =>
-                                                  const HugeIcon(
-                                                    icon: HugeIcons
-                                                        .strokeRoundedShoppingBag01,
-                                                    color: AppColors.primary,
-                                                  ),
+                                              fallback: const HugeIcon(
+                                                icon: HugeIcons
+                                                    .strokeRoundedShoppingBag01,
+                                                color: AppColors.primary,
+                                              ),
                                             ),
                                           )
                                         : const HugeIcon(

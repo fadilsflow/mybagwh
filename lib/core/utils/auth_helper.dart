@@ -24,7 +24,7 @@ class AuthHelper {
 
     showDialog(
       context: context,
-      builder: (context) {
+      builder: (dialogContext) {
         return AlertDialog(
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(24),
@@ -46,7 +46,7 @@ class AuthHelper {
           ),
           actions: [
             TextButton(
-              onPressed: () => Navigator.pop(context),
+              onPressed: () => Navigator.pop(dialogContext),
               child: const Text(
                 'Nanti',
                 style: TextStyle(
@@ -57,7 +57,7 @@ class AuthHelper {
             ),
             ElevatedButton(
               onPressed: () {
-                Navigator.pop(context);
+                Navigator.pop(dialogContext);
                 context.push('/login');
               },
               style: ElevatedButton.styleFrom(

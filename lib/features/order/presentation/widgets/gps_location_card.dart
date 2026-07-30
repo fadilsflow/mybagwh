@@ -10,6 +10,7 @@ class GpsLocationCard extends StatelessWidget {
   final double? longitude;
   final bool isLoading;
   final String? error;
+  final VoidCallback? onUseCurrentLocation;
 
   const GpsLocationCard({
     super.key,
@@ -19,6 +20,7 @@ class GpsLocationCard extends StatelessWidget {
     this.longitude,
     this.isLoading = false,
     this.error,
+    this.onUseCurrentLocation,
   });
 
   @override
@@ -134,6 +136,23 @@ class GpsLocationCard extends StatelessWidget {
                 overflow: TextOverflow.ellipsis,
               ),
             ),
+          if (onUseCurrentLocation != null) ...[
+            const SizedBox(height: 10),
+            SizedBox(
+              width: double.infinity,
+              child: OutlinedButton.icon(
+                onPressed: isLoading ? null : onUseCurrentLocation,
+                icon: const HugeIcon(
+                  icon: HugeIcons.strokeRoundedGps01,
+                  color: AppColors.primary,
+                  size: 18,
+                ),
+                label: Text(
+                  isLoading ? 'Mencari lokasi...' : 'Gunakan Lokasi Saat Ini',
+                ),
+              ),
+            ),
+          ],
         ],
       ),
     );
