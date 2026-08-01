@@ -247,7 +247,7 @@ class _HomeScreenState extends State<HomeScreen> {
                 // User Avatar
                 Consumer<AuthProvider>(
                   builder: (context, auth, _) {
-                    final userName = auth.user?.name ?? 'Dede Fernanda';
+                    final userName = auth.user?.name ?? 'Wahyu Akhmad';
                     return Row(
                       children: [
                         CircleAvatar(
